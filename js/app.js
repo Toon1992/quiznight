@@ -176,5 +176,3 @@ document.getElementById("btn-reveal").addEventListener("click", revealAnswer);
 document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
 document.getElementById("btn-next-round").addEventListener("click", nextRound);
 document.getElementById("btn-restart").addEventListener("click", restartQuiz);
-document.getElementById("btn-export").addEventListener("click", exportQuizToJson);
-document.getElementById("btn-export-end").addEventListener("click", exportQuizToJson);
