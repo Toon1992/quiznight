@@ -100,7 +100,7 @@ const QUIZ = {
           options: null,
           answer: "Korhoen",
           points: 3,
-          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Black_Grouse_-_Finland_050068_%2815357063249%29.jpg/330px-Black_Grouse_-_Finland_050068_%2815357063249%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/016_Wild_Black_Grouse_Riederalp_Switzerland_Photo_by_Giles_Laurent.jpg/500px-016_Wild_Black_Grouse_Riederalp_Switzerland_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         },
       ],
     },

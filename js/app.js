@@ -172,3 +172,26 @@ document.getElementById("btn-round-start").addEventListener("click", startRound)
 document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
 document.getElementById("btn-next-round").addEventListener("click", nextRound);
 document.getElementById("btn-restart").addEventListener("click", restartQuiz);
+
+/* Enter/Space trigger the active screen's primary action -- handy for live play. */
+const primaryActionByScreen = {
+  start: startQuiz,
+  "round-intro": startRound,
+  question: nextQuestion,
+  review: nextRound,
+  end: restartQuiz,
+};
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " " && event.code !== "Space") return;
+  // don't hijack space/enter while a button genuinely has focus (native activation already fires)
+  if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
+
+  const activeScreen = document.querySelector(".screen.active");
+  if (!activeScreen) return;
+  const action = primaryActionByScreen[activeScreen.dataset.screen];
+  if (!action) return;
+
+  event.preventDefault();
+  action();
+});
