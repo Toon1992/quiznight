@@ -102,6 +102,16 @@ function nextQuestion() {
   }
 }
 
+function previousQuestion() {
+  if (state.questionIndex > 0) {
+    state.questionIndex -= 1;
+    renderQuestion();
+  } else {
+    // already at the round's first question -- step back to its intro screen
+    renderRoundIntro();
+  }
+}
+
 /* ---------- review ---------- */
 
 function renderReview() {
@@ -183,6 +193,16 @@ const primaryActionByScreen = {
 };
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Backspace") {
+    // Backspace can trigger browser back-navigation -- always prevent that here.
+    event.preventDefault();
+    const activeScreen = document.querySelector(".screen.active");
+    if (activeScreen && activeScreen.dataset.screen === "question") {
+      previousQuestion();
+    }
+    return;
+  }
+
   if (event.key !== "Enter" && event.key !== " " && event.code !== "Space") return;
   // don't hijack space/enter while a button genuinely has focus (native activation already fires)
   if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
