@@ -108,7 +108,7 @@ const QUIZ = {
       id: "round-1",
       kind: "round",
       number: 1,
-      title: "Hoe goed ken je jouw jaar?",
+      title: "Hoe goed ken je dit jaar?",
       subtitle: "Actualiteit 2026",
       questions: [
         {
