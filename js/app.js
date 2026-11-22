@@ -84,19 +84,7 @@ function renderQuestion() {
     });
   }
 
-  document.getElementById("answer-reveal").classList.add("hidden");
-  document.getElementById("answer-text").textContent = question.answer || "";
-  document.getElementById("btn-reveal").disabled = false;
-
   showScreen("question");
-}
-
-function revealAnswer() {
-  const question = currentQuestion();
-  document.getElementById("answer-reveal").classList.remove("hidden");
-  document.querySelectorAll("#question-options .option").forEach((el) => {
-    if (el.dataset.value === question.answer) el.classList.add("is-correct");
-  });
 }
 
 function nextQuestion() {
@@ -172,7 +160,6 @@ function restartQuiz() {
 
 document.getElementById("btn-start").addEventListener("click", startQuiz);
 document.getElementById("btn-round-start").addEventListener("click", startRound);
-document.getElementById("btn-reveal").addEventListener("click", revealAnswer);
 document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
 document.getElementById("btn-next-round").addEventListener("click", nextRound);
 document.getElementById("btn-restart").addEventListener("click", restartQuiz);

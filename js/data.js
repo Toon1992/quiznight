@@ -42,16 +42,16 @@ const QUIZ = {
         {
           question: "Welke vogel is dit?",
           options: null,
-          answer: "Huismus",
+          answer: "Flamingo",
           points: 1,
-          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Huismus%2C_man.jpg/330px-Huismus%2C_man.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Lightmatter_flamingo.jpg/330px-Lightmatter_flamingo.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         },
         {
           question: "Welke vogel is dit?",
           options: null,
-          answer: "Merel",
+          answer: "Kip",
           points: 1,
-          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Solsort.jpg/330px-Solsort.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Male_and_female_chicken_sitting_together.jpg/330px-Male_and_female_chicken_sitting_together.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         },
         {
           question: "Welke vogel is dit? (lastig -- zelfs ervaren vogelaars twijfelen hier)",
@@ -63,16 +63,16 @@ const QUIZ = {
         {
           question: "Welke vogel is dit?",
           options: null,
-          answer: "Koolmees",
+          answer: "Pinguïn",
           points: 1,
-          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Parus_major_m.jpg/330px-Parus_major_m.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg/330px-Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         },
         {
           question: "Welke vogel is dit?",
           options: null,
-          answer: "Ekster",
+          answer: "Kip",
           points: 1,
-          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/%D0%A1%D0%BE%D1%80%D0%BE%D0%BA%D0%B0_%28Pica_pica%29%2C_%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4.jpg/330px-%D0%A1%D0%BE%D1%80%D0%BE%D0%BA%D0%B0_%28Pica_pica%29%2C_%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Male_and_female_chicken_sitting_together.jpg/330px-Male_and_female_chicken_sitting_together.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         },
         {
           question: "Welke vogel is dit? (lastig -- dit is de klassieke 'onmogelijk te onderscheiden van zijn neefje' vogel)",
@@ -84,16 +84,16 @@ const QUIZ = {
         {
           question: "Welke vogel is dit?",
           options: null,
-          answer: "Roodborst",
+          answer: "Duif",
           points: 1,
-          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Erithacus_rubecula%2C_Roodborstje.jpg/330px-Erithacus_rubecula%2C_Roodborstje.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Wood.pigeon.2.arp.750pix.jpg/330px-Wood.pigeon.2.arp.750pix.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         },
         {
           question: "Welke vogel is dit?",
           options: null,
-          answer: "Knobbelzwaan",
+          answer: "Struisvogel",
           points: 1,
-          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Cygnus_olor_2_%28Marek_Szczepanek%29.jpg/330px-Cygnus_olor_2_%28Marek_Szczepanek%29.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Ostriches_cape_point_cropped.jpg/330px-Ostriches_cape_point_cropped.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         },
         {
           question: "Welke vogel is dit? (lastig -- berucht bij vogelaars als bijna onmogelijk op foto te determineren)",
