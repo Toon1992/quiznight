@@ -72,7 +72,7 @@ const QUIZ = {
           options: null,
           answer: "Kip",
           points: 1,
-          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Male_and_female_chicken_sitting_together.jpg/330px-Male_and_female_chicken_sitting_together.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Rooster_portrait2.jpg/500px-Rooster_portrait2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         },
         {
           question: "Welke vogel is dit? (lastig -- dit is de klassieke 'onmogelijk te onderscheiden van zijn neefje' vogel)",
