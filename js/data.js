@@ -108,8 +108,8 @@ const QUIZ = {
       id: "round-1",
       kind: "round",
       number: 1,
-      title: "Ronde 1",
-      subtitle: "Actualiteit -- hoe goed heb jij de voorbije weken opgevolgd?",
+      title: "Hoe goed ken je jouw jaar?",
+      subtitle: "Actualiteit 2026",
       questions: [
         {
           question: "In welke Oekraïense stad vielen minstens 5 doden bij een zware Russische raketaanval deze week, naast een treinstation in Lviv?",
