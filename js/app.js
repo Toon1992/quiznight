@@ -60,7 +60,9 @@ function renderQuestion() {
   document.getElementById("question-progress").textContent =
     `Vraag ${state.questionIndex + 1}/${round.questions.length}`;
   document.getElementById("question-points").textContent =
-    question.points ? `${question.points} ${question.points === 1 ? "punt" : "punten"}` : "";
+    round.kind === "tiebreaker" || !question.points
+      ? ""
+      : `${question.points} ${question.points === 1 ? "punt" : "punten"}`;
   document.getElementById("question-text").textContent = question.question;
 
   const img = document.getElementById("question-image");
@@ -92,6 +94,9 @@ function nextQuestion() {
   if (state.questionIndex < round.questions.length - 1) {
     state.questionIndex += 1;
     renderQuestion();
+  } else if (round.kind === "tiebreaker") {
+    // exception: the tiebreaker has no review page -- straight to the next round
+    nextRound();
   } else {
     renderReview();
   }
@@ -136,8 +141,12 @@ function startRound() {
   state.questionIndex = 0;
   const round = currentRound();
   if (!round.questions.length) {
-    // No questions entered yet for this round -- skip straight to review (empty)
-    renderReview();
+    // No questions entered yet for this round -- skip ahead
+    if (round.kind === "tiebreaker") {
+      nextRound();
+    } else {
+      renderReview();
+    }
     return;
   }
   renderQuestion();
