@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizNight</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="bg-fx" aria-hidden="true"></div>
+
+  <main id="app">
+
+    <!-- START SCREEN -->
+    <section class="screen active" id="screen-start" data-screen="start">
+      <div class="card entrance">
+        <h1 class="title-hero" id="quiz-title">QuizNight</h1>
+        <p class="subtitle">Zet je team klaar. De tiebreaker bepaalt de volgorde niet, maar wint er wel eentje weg.</p>
+        <button class="btn btn-primary" id="btn-start">Start de quiz</button>
+        <button class="btn btn-ghost" id="btn-export">Exporteer vragen (JSON)</button>
+      </div>
+    </section>
+
+    <!-- ROUND INTRO SCREEN -->
+    <section class="screen" id="screen-round-intro" data-screen="round-intro">
+      <div class="card entrance">
+        <p class="round-kicker" id="round-kicker">Ronde</p>
+        <h2 class="title-round" id="round-title">—</h2>
+        <p class="subtitle" id="round-subtitle"></p>
+        <button class="btn btn-primary" id="btn-round-start">Start ronde</button>
+      </div>
+    </section>
+
+    <!-- QUESTION SCREEN -->
+    <section class="screen" id="screen-question" data-screen="question">
+      <div class="question-top">
+        <span class="pill" id="question-round-label">Ronde</span>
+        <span class="pill pill-muted" id="question-progress">Vraag 1/1</span>
+      </div>
+      <div class="card card-question entrance">
+        <p class="question-points" id="question-points"></p>
+        <h2 class="question-text" id="question-text">—</h2>
+        <img id="question-image" class="question-image hidden" alt="" />
+        <div class="options" id="question-options"></div>
+        <div class="answer-reveal hidden" id="answer-reveal">
+          <p class="answer-label">Antwoord</p>
+          <p class="answer-text" id="answer-text">—</p>
+        </div>
+      </div>
+      <div class="question-nav">
+        <button class="btn btn-ghost" id="btn-reveal">Toon antwoord</button>
+        <button class="btn btn-primary" id="btn-next-question">Volgende</button>
+      </div>
+    </section>
+
+    <!-- ROUND REVIEW SCREEN -->
+    <section class="screen" id="screen-review" data-screen="review">
+      <div class="card card-review entrance">
+        <p class="round-kicker" id="review-kicker">Ronde</p>
+        <h2 class="title-round-sm" id="review-title">Overzicht</h2>
+        <ol class="review-list" id="review-list"></ol>
+        <button class="btn btn-primary" id="btn-next-round">Volgende ronde</button>
+      </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section class="screen" id="screen-end" data-screen="end">
+      <div class="card entrance">
+        <h2 class="title-round">Dat was 'm!</h2>
+        <p class="subtitle">Alle rondes zijn gespeeld. Tijd om de scores te tellen.</p>
+        <button class="btn btn-ghost" id="btn-export-end">Exporteer vragen (JSON)</button>
+        <button class="btn btn-primary" id="btn-restart">Opnieuw vanaf start</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
