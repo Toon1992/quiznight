@@ -46,7 +46,9 @@ function roundLabel(round) {
 function renderRoundIntro() {
   const round = currentRound();
   document.getElementById("round-kicker").textContent = roundLabel(round);
-  document.getElementById("round-title").textContent = round.title;
+  const titleEl = document.getElementById("round-title");
+  titleEl.textContent = round.title || "";
+  titleEl.classList.toggle("hidden", !round.title);
   document.getElementById("round-subtitle").textContent = round.subtitle || "";
   showScreen("round-intro");
 }

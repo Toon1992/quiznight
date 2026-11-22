@@ -36,7 +36,7 @@ const QUIZ = {
       id: "tiebreaker",
       kind: "tiebreaker",
       number: null,
-      title: "Tiebreaker",
+      title: "",
       subtitle: "Welke vogel is dit? Negen vogels, drie keer een addertje onder het gras.",
       questions: [
         {
