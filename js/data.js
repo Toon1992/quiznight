@@ -30,7 +30,7 @@
  */
 
 const QUIZ = {
-  title: "QuizNight",
+  title: "De grote 'De True' quiz",
   rounds: [
     {
       id: "tiebreaker",
