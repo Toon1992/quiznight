@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QuizNight -- feestelijke thema's</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #000;
+    color: #fff;
+  }
+  #tabs {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #000;
+    flex-wrap: wrap;
+  }
+  #tabs button {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: #ccc;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  #tabs button.active {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+  }
+  .panel { display: none; position: relative; min-height: calc(100vh - 56px); overflow: hidden; }
+  .panel.active { display: block; }
+
+  .effects { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+
+  .mock-wrap {
+    position: relative;
+    z-index: 3;
+    min-height: calc(100vh - 56px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+  .mock-card {
+    width: 100%;
+    max-width: 620px;
+    text-align: left;
+  }
+  .mock-kicker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin: 0 0 6px; }
+  .mock-q { font-size: 1.55rem; font-weight: 700; margin: 0 0 22px; line-height: 1.35; }
+  .mock-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .mock-opt { padding: 13px 16px; border-radius: 12px; font-weight: 600; }
+  .mock-btn { display: inline-block; font-weight: 700; padding: 13px 28px; border-radius: 999px; border: none; cursor: pointer; font-size: 0.95rem; }
+
+  /* -------- shared particle primitives -------- */
+  .snowflake, .confetto, .spark { position: absolute; top: -20px; }
+  .snowflake { animation: fall linear infinite; color: #fff; }
+  @keyframes fall {
+    from { transform: translateY(0) translateX(0) rotate(0deg); }
+    to   { transform: translateY(115vh) translateX(24px) rotate(360deg); }
+  }
+  .confetto { width: 8px; height: 14px; animation: confetti-fall linear infinite; }
+  @keyframes confetti-fall {
+    0%   { transform: translateY(-20px) rotate(0deg); }
+    100% { transform: translateY(115vh) rotate(720deg); }
+  }
+  .spark { width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: twinkle-pt 2.2s ease-in-out infinite; }
+  @keyframes twinkle-pt { 0%,100% { opacity: 0.15; transform: scale(1); } 50% { opacity: 1; transform: scale(2.2); } }
+  .firework { position: absolute; width: 4px; height: 4px; border-radius: 50%; animation: fw-burst 1.6s ease-out infinite; }
+  @keyframes fw-burst {
+    0%   { transform: scale(0) translate(0,0); opacity: 1; }
+    70%  { opacity: 1; }
+    100% { transform: scale(1) translate(var(--dx), var(--dy)); opacity: 0; }
+  }
+
+  /* ================= 1. KERST GLITTER ================= */
+  #t-kerst { background: radial-gradient(circle at 50% -10%, #3a0d12, #0d1f12 55%, #09130d 100%); }
+  #t-kerst .lights { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; justify-content: space-around; padding-top: 10px; z-index: 2; }
+  #t-kerst .lights span { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 10px 3px currentColor; animation: twinkle 1.6s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
+  #t-kerst .mock-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,214,95,0.35); border-radius: 24px; padding: 42px; backdrop-filter: blur(10px); box-shadow: 0 20px 60px rgba(0,0,0,0.55); }
+  #t-kerst .mock-kicker { color: #ffd65f; font-family: Georgia, serif; letter-spacing: 3px; }
+  #t-kerst .mock-q { color: #fff8ec; font-family: Georgia, serif; }
+  #t-kerst .mock-opt { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff8ec; }
+  #t-kerst .mock-opt.correct { background: rgba(95,255,176,0.18); border-color: #5fffb0; }
+  #t-kerst .mock-btn { background: linear-gradient(90deg, #ffd65f, #ff8f5f); color: #2a0d05; }
+
+  /* ================= 2. NIEUWJAAR VUURWERK ================= */
+  #t-vuurwerk { background: radial-gradient(circle at 50% 100%, #0a0a2a, #02020a 70%); }
+  #t-vuurwerk .mock-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,215,130,0.3); border-radius: 18px; padding: 42px; backdrop-filter: blur(8px); box-shadow: 0 0 60px rgba(255,200,100,0.15); }
+  #t-vuurwerk .mock-kicker { color: #ffcf6e; letter-spacing: 3px; }
+  #t-vuurwerk .mock-q { color: #fff; }
+  #t-vuurwerk .mock-opt { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
+  #t-vuurwerk .mock-opt.correct { background: rgba(255,210,100,0.2); border-color: #ffd26a; }
+  #t-vuurwerk .mock-btn { background: linear-gradient(90deg, #ffd26a, #ff6fae); color: #1a0a1f; }
+
+  /* ================= 3. DISCOBAL GLAM ================= */
+  #t-disco { background: linear-gradient(160deg, #2a0a3d, #0d0320 70%); }
+  #t-disco .mock-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,95,222,0.35); border-radius: 26px; padding: 42px; backdrop-filter: blur(10px); box-shadow: 0 0 50px rgba(255,95,222,0.2); }
+  #t-disco .mock-kicker { color: #ff5fde; letter-spacing: 3px; }
+  #t-disco .mock-q { color: #f6e9ff; }
+  #t-disco .mock-opt { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #f6e9ff; }
+  #t-disco .mock-opt.correct { background: rgba(255,214,95,0.2); border-color: #ffd65f; }
+  #t-disco .mock-btn { background: linear-gradient(90deg, #ff5fde, #5fd4ff, #ffd65f); color: #1a0a1f; }
+
+  /* ================= 4. CONFETTI CARNAVAL ================= */
+  #t-confetti { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+  #t-confetti .mock-card { background: rgba(255,255,255,0.92); border-radius: 26px; padding: 42px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); color: #2a1a1a; }
+  #t-confetti .mock-kicker { color: #ff5f6d; letter-spacing: 3px; }
+  #t-confetti .mock-q { color: #2a1a1a; }
+  #t-confetti .mock-opt { background: #fff3e6; border: 2px solid #ffd3a8; color: #2a1a1a; }
+  #t-confetti .mock-opt.correct { background: #d8f7e3; border-color: #5fd68a; }
+  #t-confetti .mock-btn { background: linear-gradient(90deg, #ff5f6d, #ffc371); color: #fff; }
+
+  /* ================= 5. KERSTMARKT COZY ================= */
+  #t-markt { background: radial-gradient(circle at 50% 0%, #3d2410, #1a0f06 70%); }
+  #t-markt .lights { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; justify-content: space-around; padding-top: 10px; z-index: 2; }
+  #t-markt .lights span { width: 10px; height: 10px; border-radius: 50%; background: #ffcf8a; box-shadow: 0 0 12px 4px #ffcf8a; animation: twinkle 2s ease-in-out infinite; }
+  #t-markt .mock-card { background: rgba(255, 230, 190, 0.08); border: 1px solid rgba(255,207,138,0.3); border-radius: 18px; padding: 42px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+  #t-markt .mock-kicker { color: #ffcf8a; letter-spacing: 3px; }
+  #t-markt .mock-q { color: #fff3e2; font-family: Georgia, serif; }
+  #t-markt .mock-opt { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,207,138,0.25); color: #fff3e2; }
+  #t-markt .mock-opt.correct { background: rgba(140,214,120,0.2); border-color: #8cd678; }
+  #t-markt .mock-btn { background: linear-gradient(90deg, #ffcf8a, #ff9a56); color: #2a1304; }
+
+  /* ================= 6. CHAMPAGNE GALA ================= */
+  #t-gala { background: #0e0e0e; }
+  #t-gala .mock-card { background: #141414; border: 1px solid #d4af37; border-radius: 4px; padding: 48px; box-shadow: 0 0 60px rgba(212,175,55,0.12); }
+  #t-gala .mock-kicker { color: #d4af37; letter-spacing: 4px; font-weight: 700; }
+  #t-gala .mock-q { color: #f3ecd8; font-family: Georgia, serif; font-weight: 400; }
+  #t-gala .mock-opt { background: #1b1b1b; border: 1px solid #3a3326; color: #f3ecd8; border-radius: 2px; }
+  #t-gala .mock-opt.correct { background: #2a2512; border-color: #d4af37; }
+  #t-gala .mock-btn { background: #d4af37; color: #141414; border-radius: 2px; }
+
+  /* ================= 7. WINTER WONDERLAND ================= */
+  #t-winter { background: radial-gradient(circle at 50% 0%, #cfe9ff, #7fb8e6 80%); }
+  #t-winter .mock-card { background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.9); border-radius: 22px; padding: 42px; backdrop-filter: blur(6px); box-shadow: 0 20px 50px rgba(30,70,120,0.25); color: #10324d; }
+  #t-winter .mock-kicker { color: #2f7fc4; letter-spacing: 3px; }
+  #t-winter .mock-q { color: #10324d; }
+  #t-winter .mock-opt { background: rgba(255,255,255,0.6); border: 1px solid rgba(47,127,196,0.3); color: #10324d; }
+  #t-winter .mock-opt.correct { background: rgba(130,220,190,0.4); border-color: #4fbfa0; }
+  #t-winter .mock-btn { background: linear-gradient(90deg, #2f7fc4, #7fe0e0); color: #fff; }
+
+  /* ================= 8. CANDY CANE KERST ================= */
+  #t-candy { background: repeating-linear-gradient(135deg, #c21807 0 24px, #ffffff 24px 48px); }
+  #t-candy .mock-card { background: #fff; border: 6px solid #0f6b3c; border-radius: 20px; padding: 40px; box-shadow: 10px 10px 0 #0f6b3c; color: #2a0a0a; }
+  #t-candy .mock-kicker { color: #c21807; letter-spacing: 2px; font-weight: 800; }
+  #t-candy .mock-q { color: #0f6b3c; font-weight: 800; }
+  #t-candy .mock-opt { background: #fdf2f2; border: 3px solid #c21807; color: #2a0a0a; }
+  #t-candy .mock-opt.correct { background: #e4f7ea; border-color: #0f6b3c; }
+  #t-candy .mock-btn { background: #c21807; color: #fff; }
+
+  /* ================= 9. NEON GLOW PARTY ================= */
+  #t-neon { background: #050507; }
+  #t-neon .mock-card { background: rgba(10,10,15,0.8); border: 1px solid #39ff14; border-radius: 16px; padding: 42px; box-shadow: 0 0 30px rgba(57,255,20,0.25), 0 0 60px rgba(95,212,255,0.15); }
+  #t-neon .mock-kicker { color: #39ff14; letter-spacing: 3px; text-shadow: 0 0 8px #39ff14; }
+  #t-neon .mock-q { color: #fff; }
+  #t-neon .mock-opt { background: rgba(255,255,255,0.04); border: 1px solid #2a2a30; color: #fff; }
+  #t-neon .mock-opt.correct { background: rgba(255,95,212,0.15); border-color: #ff5fd4; box-shadow: 0 0 16px rgba(255,95,212,0.4); }
+  #t-neon .mock-btn { background: #39ff14; color: #050507; box-shadow: 0 0 20px rgba(57,255,20,0.6); }
+</style>
+</head>
+<body>
+
+<div id="tabs">
+  <button data-target="t-kerst" class="active">1. Kerst Glitter</button>
+  <button data-target="t-vuurwerk">2. Nieuwjaar Vuurwerk</button>
+  <button data-target="t-disco">3. Discobal Glam</button>
+  <button data-target="t-confetti">4. Confetti Carnaval</button>
+  <button data-target="t-markt">5. Kerstmarkt Cozy</button>
+  <button data-target="t-gala">6. Champagne Gala</button>
+  <button data-target="t-winter">7. Winter Wonderland</button>
+  <button data-target="t-candy">8. Candy Cane Kerst</button>
+  <button data-target="t-neon">9. Neon Glow Party</button>
+</div>
+
+<div class="panel active" id="t-kerst" data-effect="snow">
+  <div class="lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="effects"></div>
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<div class="panel" id="t-vuurwerk" data-effect="fireworks">
+  <div class="effects"></div>
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<div class="panel" id="t-disco" data-effect="sparkle">
+  <div class="effects"></div>
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<div class="panel" id="t-confetti" data-effect="confetti">
+  <div class="effects"></div>
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<div class="panel" id="t-markt" data-effect="snow-light">
+  <div class="lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="effects"></div>
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<div class="panel" id="t-gala" data-effect="sparkle-gold">
+  <div class="effects"></div>
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<div class="panel" id="t-winter" data-effect="snow-blue">
+  <div class="effects"></div>
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<div class="panel" id="t-candy" data-effect="none">
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<div class="panel" id="t-neon" data-effect="sparkle-neon">
+  <div class="effects"></div>
+  <div class="mock-wrap"><div class="mock-card">
+    <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+    <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+    <div class="mock-opts"><div class="mock-opt">Venus</div><div class="mock-opt correct">Mars</div><div class="mock-opt">Jupiter</div><div class="mock-opt">Saturnus</div></div>
+    <button class="mock-btn">Volgende</button>
+  </div></div>
+</div>
+
+<script>
+  const panelsBuilt = new Set();
+
+  function buildEffect(panel) {
+    if (panelsBuilt.has(panel.id)) return;
+    panelsBuilt.add(panel.id);
+    const effect = panel.dataset.effect;
+    const box = panel.querySelector('.effects');
+    if (!box || effect === 'none') return;
+
+    if (effect === 'snow' || effect === 'snow-light' || effect === 'snow-blue') {
+      const color = effect === 'snow-blue' ? '#2f7fc4' : '#fff';
+      for (let i = 0; i < 36; i++) {
+        const f = document.createElement('span');
+        f.className = 'snowflake';
+        f.textContent = '❄';
+        f.style.left = Math.random() * 100 + '%';
+        f.style.fontSize = 10 + Math.random() * 14 + 'px';
+        f.style.animationDuration = 6 + Math.random() * 8 + 's';
+        f.style.animationDelay = Math.random() * 8 + 's';
+        f.style.opacity = 0.4 + Math.random() * 0.6;
+        f.style.color = color;
+        box.appendChild(f);
+      }
+    } else if (effect === 'confetti') {
+      const colors = ['#ff5f6d', '#ffc371', '#5fd4ff', '#ffd65f', '#8cd678'];
+      for (let i = 0; i < 40; i++) {
+        const c = document.createElement('span');
+        c.className = 'confetto';
+        c.style.left = Math.random() * 100 + '%';
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = 4 + Math.random() * 5 + 's';
+        c.style.animationDelay = Math.random() * 6 + 's';
+        box.appendChild(c);
+      }
+    } else if (effect === 'sparkle' || effect === 'sparkle-gold' || effect === 'sparkle-neon') {
+      const color = effect === 'sparkle-gold' ? '#d4af37' : (effect === 'sparkle-neon' ? '#39ff14' : '#fff');
+      for (let i = 0; i < 50; i++) {
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.background = color;
+        s.style.animationDelay = Math.random() * 2.2 + 's';
+        box.appendChild(s);
+      }
+    } else if (effect === 'fireworks') {
+      const colors = ['#ff6fae', '#ffd26a', '#6fd7ff', '#b06fff', '#6fffb0'];
+      for (let i = 0; i < 5; i++) {
+        const burst = document.createElement('div');
+        burst.style.position = 'absolute';
+        burst.style.left = (15 + i * 18) + '%';
+        burst.style.top = (20 + (i % 3) * 18) + '%';
+        for (let j = 0; j < 14; j++) {
+          const dot = document.createElement('span');
+          dot.className = 'firework';
+          const angle = (Math.PI * 2 * j) / 14;
+          const dist = 50 + Math.random() * 30;
+          dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          dot.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+          dot.style.background = colors[i % colors.length];
+          dot.style.animationDelay = (i * 0.5) + 's';
+          burst.appendChild(dot);
+        }
+        box.appendChild(burst);
+      }
+    }
+  }
+
+  document.querySelectorAll('#tabs button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tabs button').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = document.getElementById(btn.dataset.target);
+      panel.classList.add('active');
+      buildEffect(panel);
+    });
+  });
+
+  buildEffect(document.querySelector('.panel.active'));
+</script>
+
+</body>
+</html>
