@@ -8,6 +8,7 @@
 const state = {
   roundIndex: 0,
   questionIndex: 0,
+  reviewIndex: 0,
 };
 
 const screens = {};
@@ -112,27 +113,52 @@ function previousQuestion() {
   }
 }
 
-/* ---------- review ---------- */
+/* ---------- review (per-question walkthrough with the answer shown) ---------- */
 
 function renderReview() {
   const round = currentRound();
-  document.getElementById("review-kicker").textContent = roundLabel(round);
-  document.getElementById("review-title").textContent = `${round.title} -- antwoorden`;
+  if (!round.questions.length) {
+    nextRound();
+    return;
+  }
+  state.reviewIndex = 0;
+  renderReviewQuestion();
+}
 
-  const list = document.getElementById("review-list");
-  list.innerHTML = "";
-  round.questions.forEach((q, i) => {
-    const li = document.createElement("li");
-    li.className = "review-item";
-    li.style.animationDelay = `${i * 0.06}s`;
-    li.innerHTML = `
-      <p class="review-q">${i + 1}. ${q.question}</p>
-      <p class="review-a">${q.answer || ""}</p>
-    `;
-    list.appendChild(li);
-  });
+function renderReviewQuestion() {
+  const round = currentRound();
+  const question = round.questions[state.reviewIndex];
+
+  document.getElementById("review-round-label").textContent = roundLabel(round);
+  document.getElementById("review-progress").textContent =
+    `Antwoord ${state.reviewIndex + 1}/${round.questions.length}`;
+  document.getElementById("review-question-text").textContent = question.question;
+
+  const img = document.getElementById("review-image");
+  if (question.image) {
+    img.src = question.image;
+    img.classList.remove("hidden");
+  } else {
+    img.classList.add("hidden");
+    img.removeAttribute("src");
+  }
+
+  document.getElementById("review-answer-text").textContent = question.answer || "";
+
+  const isLast = state.reviewIndex === round.questions.length - 1;
+  document.getElementById("btn-review-next").textContent = isLast ? "Volgende ronde" : "Volgende";
 
   showScreen("review");
+}
+
+function reviewNext() {
+  const round = currentRound();
+  if (state.reviewIndex < round.questions.length - 1) {
+    state.reviewIndex += 1;
+    renderReviewQuestion();
+  } else {
+    nextRound();
+  }
 }
 
 function nextRound() {
@@ -180,7 +206,7 @@ function restartQuiz() {
 document.getElementById("btn-start").addEventListener("click", startQuiz);
 document.getElementById("btn-round-start").addEventListener("click", startRound);
 document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
-document.getElementById("btn-next-round").addEventListener("click", nextRound);
+document.getElementById("btn-review-next").addEventListener("click", reviewNext);
 document.getElementById("btn-restart").addEventListener("click", restartQuiz);
 
 /* Enter/Space trigger the active screen's primary action -- handy for live play. */
@@ -188,7 +214,7 @@ const primaryActionByScreen = {
   start: startQuiz,
   "round-intro": startRound,
   question: nextQuestion,
-  review: nextRound,
+  review: reviewNext,
   end: restartQuiz,
 };
 

@@ -54,7 +54,7 @@ const QUIZ = {
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Male_and_female_chicken_sitting_together.jpg/960px-Male_and_female_chicken_sitting_together.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         },
         {
-          question: "Welke vogel is dit? (lastig -- zelfs ervaren vogelaars twijfelen hier)",
+          question: "Welke vogel is dit?",
           options: null,
           answer: "Kleine Karekiet",
           points: 3,
@@ -75,7 +75,7 @@ const QUIZ = {
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Rooster_portrait2.jpg/960px-Rooster_portrait2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         },
         {
-          question: "Welke vogel is dit? (lastig -- dit is de klassieke 'onmogelijk te onderscheiden van zijn neefje' vogel)",
+          question: "Welke vogel is dit?",
           options: null,
           answer: "Fitis",
           points: 3,
@@ -96,7 +96,7 @@ const QUIZ = {
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Ostriches_cape_point_cropped.jpg/960px-Ostriches_cape_point_cropped.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         },
         {
-          question: "Welke vogel is dit? (lastig -- deze zie je bijna nooit in het wild)",
+          question: "Welke vogel is dit?",
           options: null,
           answer: "Korhoen",
           points: 3,

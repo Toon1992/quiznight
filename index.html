@@ -47,13 +47,22 @@
       </div>
     </section>
 
-    <!-- ROUND REVIEW SCREEN -->
+    <!-- ROUND REVIEW SCREEN (per-question walkthrough, with the answer shown) -->
     <section class="screen" id="screen-review" data-screen="review">
-      <div class="card card-review entrance">
-        <p class="round-kicker" id="review-kicker">Ronde</p>
-        <h2 class="title-round-sm" id="review-title">Overzicht</h2>
-        <ol class="review-list" id="review-list"></ol>
-        <button class="btn btn-primary" id="btn-next-round">Volgende ronde</button>
+      <div class="question-top">
+        <span class="pill" id="review-round-label">Ronde</span>
+        <span class="pill pill-muted" id="review-progress">Antwoord 1/1</span>
+      </div>
+      <div class="card card-question entrance">
+        <h2 class="question-text" id="review-question-text">—</h2>
+        <img id="review-image" class="question-image hidden" alt="" />
+        <div class="answer-reveal" id="review-answer-box">
+          <p class="answer-label">Antwoord</p>
+          <p class="answer-text" id="review-answer-text">—</p>
+        </div>
+      </div>
+      <div class="question-nav">
+        <button class="btn btn-primary" id="btn-review-next">Volgende</button>
       </div>
     </section>
 
