@@ -133,6 +133,86 @@
   #style-pastel .mock-opt.correct { background: #d8f7e3; border-color: #9fe3bb; }
   #style-pastel .mock-btn { background: linear-gradient(90deg, #ff8fc6, #8fd3ff); color: #3a2e4d; }
 
+  /* ============ 5. FEESTDAGEN GLITTER (holiday party) ============ */
+  #style-feest {
+    position: relative;
+    background: radial-gradient(circle at 50% -10%, #3a0d12, #0d1f12 55%, #09130d 100%);
+    overflow: hidden;
+  }
+  #style-feest .lights {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 46px;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  #style-feest .lights span {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px 3px currentColor;
+    animation: twinkle 1.6s ease-in-out infinite;
+  }
+  #style-feest .lights span:nth-child(1) { color: #ffd65f; animation-delay: 0s; }
+  #style-feest .lights span:nth-child(2) { color: #ff5f6d; animation-delay: 0.2s; }
+  #style-feest .lights span:nth-child(3) { color: #5fffb0; animation-delay: 0.4s; }
+  #style-feest .lights span:nth-child(4) { color: #5fd4ff; animation-delay: 0.6s; }
+  #style-feest .lights span:nth-child(5) { color: #ffd65f; animation-delay: 0.8s; }
+  #style-feest .lights span:nth-child(6) { color: #ff5f6d; animation-delay: 1s; }
+  #style-feest .lights span:nth-child(7) { color: #5fffb0; animation-delay: 1.2s; }
+  #style-feest .lights span:nth-child(8) { color: #5fd4ff; animation-delay: 1.4s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  #style-feest .snow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  #style-feest .flake {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    opacity: 0.85;
+    animation: fall linear infinite;
+    font-size: 14px;
+  }
+  @keyframes fall {
+    from { transform: translateY(0) translateX(0) rotate(0deg); }
+    to   { transform: translateY(110vh) translateX(20px) rotate(360deg); }
+  }
+  #style-feest .mock-wrap { position: relative; z-index: 3; }
+  #style-feest .mock-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,214,95,0.35);
+    border-radius: 24px;
+    padding: 46px 42px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,214,95,0.08) inset;
+  }
+  #style-feest .mock-kicker {
+    color: #ffd65f;
+    font-family: 'Georgia', serif;
+    letter-spacing: 3px;
+  }
+  #style-feest .mock-q {
+    color: #fff8ec;
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+  }
+  #style-feest .mock-opt { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff8ec; border-radius: 14px; }
+  #style-feest .mock-opt.correct { background: rgba(95,255,176,0.18); border-color: #5fffb0; box-shadow: 0 0 20px rgba(95,255,176,0.25); }
+  #style-feest .mock-btn {
+    background: linear-gradient(90deg, #ffd65f, #ff8f5f);
+    color: #2a0d05;
+    box-shadow: 0 10px 30px rgba(255, 143, 95, 0.4);
+  }
+
 </style>
 </head>
 <body>
@@ -142,6 +222,7 @@
   <button data-target="style-retro">2. Retro Game Show</button>
   <button data-target="style-minimal">3. Minimal Elegant</button>
   <button data-target="style-pastel">4. Playful Pastel</button>
+  <button data-target="style-feest">5. Feestdagen Glitter</button>
 </div>
 
 <div class="panel active" id="style-neon">
@@ -208,6 +289,26 @@
   </div>
 </div>
 
+<div class="panel" id="style-feest">
+  <div class="lights">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="snow" id="snow-container"></div>
+  <div class="mock-wrap">
+    <div class="mock-card">
+      <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+      <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+      <div class="mock-opts">
+        <div class="mock-opt">Venus</div>
+        <div class="mock-opt correct">Mars</div>
+        <div class="mock-opt">Jupiter</div>
+        <div class="mock-opt">Saturnus</div>
+      </div>
+      <button class="mock-btn">Volgende</button>
+    </div>
+  </div>
+</div>
+
 <script>
   document.querySelectorAll('#tabs button').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -217,6 +318,20 @@
       document.getElementById(btn.dataset.target).classList.add('active');
     });
   });
+
+  // generate snowflakes for the holiday style
+  const snowContainer = document.getElementById('snow-container');
+  for (let i = 0; i < 40; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'flake';
+    flake.textContent = '❄';
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.fontSize = 10 + Math.random() * 14 + 'px';
+    flake.style.animationDuration = 6 + Math.random() * 8 + 's';
+    flake.style.animationDelay = Math.random() * 8 + 's';
+    flake.style.opacity = 0.4 + Math.random() * 0.6;
+    snowContainer.appendChild(flake);
+  }
 </script>
 
 </body>
