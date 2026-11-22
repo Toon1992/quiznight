@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QuizNight -- stijlopties</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #111;
+    color: #fff;
+  }
+  #tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    padding: 14px 20px;
+    background: #000;
+    flex-wrap: wrap;
+  }
+  #tabs button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: #ccc;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  #tabs button.active {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+  }
+  .panel { display: none; min-height: calc(100vh - 60px); }
+  .panel.active { display: block; }
+
+  /* shared mock-screen layout used inside every style */
+  .mock-wrap {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+  .mock-card {
+    width: 100%;
+    max-width: 640px;
+    text-align: left;
+  }
+  .mock-kicker { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin: 0 0 6px; }
+  .mock-q { font-size: 1.6rem; font-weight: 700; margin: 0 0 24px; line-height: 1.35; }
+  .mock-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+  .mock-opt { padding: 14px 16px; border-radius: 12px; font-weight: 600; }
+  .mock-btn { display: inline-block; font-weight: 700; padding: 13px 28px; border-radius: 999px; border: none; cursor: pointer; font-size: 0.95rem; }
+
+  /* ============ 1. NEON FESTIVAL (current direction) ============ */
+  #style-neon {
+    background: radial-gradient(circle at 20% 20%, #2a1457, #1a1035 60%);
+  }
+  #style-neon .mock-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding: 44px 40px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  #style-neon .mock-kicker { color: #ffd65f; }
+  #style-neon .mock-q { color: #f5f3ff; }
+  #style-neon .mock-opt { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #f5f3ff; }
+  #style-neon .mock-opt.correct { background: rgba(95,212,255,0.18); border-color: #5fd4ff; }
+  #style-neon .mock-btn { background: linear-gradient(90deg, #ff5fa2, #5fd4ff); color: #140a2b; }
+
+  /* ============ 2. RETRO GAME SHOW ============ */
+  #style-retro {
+    background: #ff3b3b;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 20px, transparent 20px 40px);
+  }
+  #style-retro .mock-card {
+    background: #fff200;
+    border: 6px solid #1a1a1a;
+    border-radius: 0;
+    padding: 36px 32px;
+    box-shadow: 10px 10px 0 #1a1a1a;
+    font-family: 'Arial Black', Impact, sans-serif;
+  }
+  #style-retro .mock-kicker { color: #1a1a1a; letter-spacing: 3px; }
+  #style-retro .mock-q { color: #1a1a1a; text-transform: uppercase; }
+  #style-retro .mock-opt { background: #fff; border: 4px solid #1a1a1a; color: #1a1a1a; border-radius: 0; }
+  #style-retro .mock-opt.correct { background: #35e07a; }
+  #style-retro .mock-btn { background: #1a1a1a; color: #fff200; border-radius: 0; border: 4px solid #1a1a1a; box-shadow: 5px 5px 0 #fff; }
+
+  /* ============ 3. MINIMAL ELEGANT ============ */
+  #style-minimal {
+    background: #f4f1ec;
+    color: #1f1f1f;
+  }
+  #style-minimal .mock-card {
+    background: #fff;
+    border-radius: 4px;
+    padding: 56px 48px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 20px 40px rgba(0,0,0,0.06);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #style-minimal .mock-kicker { color: #9a8c6f; font-family: system-ui, sans-serif; }
+  #style-minimal .mock-q { color: #1f1f1f; font-weight: 400; }
+  #style-minimal .mock-opt { background: #f7f5f0; border: 1px solid #e3ddd0; color: #1f1f1f; font-family: system-ui, sans-serif; }
+  #style-minimal .mock-opt.correct { background: #e9f2ea; border-color: #7fae8d; }
+  #style-minimal .mock-btn { background: #1f1f1f; color: #f4f1ec; font-family: system-ui, sans-serif; }
+
+  /* ============ 4. PLAYFUL PASTEL ============ */
+  #style-pastel {
+    background: linear-gradient(135deg, #ffe3f1 0%, #e3f0ff 50%, #fff6d9 100%);
+    color: #3a2e4d;
+  }
+  #style-pastel .mock-card {
+    background: #ffffffcc;
+    border-radius: 32px;
+    padding: 44px 40px;
+    box-shadow: 0 20px 50px rgba(150,120,200,0.25);
+  }
+  #style-pastel .mock-kicker { color: #ff8fc6; }
+  #style-pastel .mock-q { color: #3a2e4d; }
+  #style-pastel .mock-opt { background: #f4edff; border: 2px solid #e4d6ff; color: #3a2e4d; border-radius: 18px; }
+  #style-pastel .mock-opt.correct { background: #d8f7e3; border-color: #9fe3bb; }
+  #style-pastel .mock-btn { background: linear-gradient(90deg, #ff8fc6, #8fd3ff); color: #3a2e4d; }
+
+</style>
+</head>
+<body>
+
+<div id="tabs">
+  <button data-target="style-neon" class="active">1. Neon Festival</button>
+  <button data-target="style-retro">2. Retro Game Show</button>
+  <button data-target="style-minimal">3. Minimal Elegant</button>
+  <button data-target="style-pastel">4. Playful Pastel</button>
+</div>
+
+<div class="panel active" id="style-neon">
+  <div class="mock-wrap">
+    <div class="mock-card">
+      <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+      <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+      <div class="mock-opts">
+        <div class="mock-opt">Venus</div>
+        <div class="mock-opt correct">Mars</div>
+        <div class="mock-opt">Jupiter</div>
+        <div class="mock-opt">Saturnus</div>
+      </div>
+      <button class="mock-btn">Volgende</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="style-retro">
+  <div class="mock-wrap">
+    <div class="mock-card">
+      <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+      <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+      <div class="mock-opts">
+        <div class="mock-opt">Venus</div>
+        <div class="mock-opt correct">Mars</div>
+        <div class="mock-opt">Jupiter</div>
+        <div class="mock-opt">Saturnus</div>
+      </div>
+      <button class="mock-btn">Volgende</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="style-minimal">
+  <div class="mock-wrap">
+    <div class="mock-card">
+      <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+      <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+      <div class="mock-opts">
+        <div class="mock-opt">Venus</div>
+        <div class="mock-opt correct">Mars</div>
+        <div class="mock-opt">Jupiter</div>
+        <div class="mock-opt">Saturnus</div>
+      </div>
+      <button class="mock-btn">Volgende</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="style-pastel">
+  <div class="mock-wrap">
+    <div class="mock-card">
+      <p class="mock-kicker">Ronde 2 &middot; Vraag 3/6</p>
+      <h2 class="mock-q">Welke planeet staat bekend als de rode planeet?</h2>
+      <div class="mock-opts">
+        <div class="mock-opt">Venus</div>
+        <div class="mock-opt correct">Mars</div>
+        <div class="mock-opt">Jupiter</div>
+        <div class="mock-opt">Saturnus</div>
+      </div>
+      <button class="mock-btn">Volgende</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('#tabs button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tabs button').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
