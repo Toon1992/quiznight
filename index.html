@@ -46,6 +46,24 @@
       </div>
     </section>
 
+    <!-- ROUND END SCREEN (after the last question, before the answers; skipped for the tiebreaker) -->
+    <section class="screen" id="screen-round-end" data-screen="round-end">
+      <div class="card entrance">
+        <p class="round-kicker" id="round-end-kicker">Ronde</p>
+        <h2 class="title-round">Einde van de ronde!</h2>
+        <p class="subtitle">Nog iets te herbekijken? Spring naar een vraag, of wacht op de antwoorden.</p>
+        <div class="jump-grid" id="round-end-jump-grid"></div>
+        <div class="countdown" id="round-end-countdown">
+          <svg class="countdown-ring" viewBox="0 0 120 120">
+            <circle class="countdown-ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="countdown-ring-fg" id="countdown-ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span class="countdown-number" id="countdown-number">10</span>
+        </div>
+        <button class="btn btn-primary" id="btn-round-end-continue" disabled>Naar de antwoorden</button>
+      </div>
+    </section>
+
     <!-- ROUND REVIEW SCREEN (per-question walkthrough, with the answer shown) -->
     <section class="screen" id="screen-review" data-screen="review">
       <div class="question-top">

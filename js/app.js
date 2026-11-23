@@ -101,7 +101,7 @@ function nextQuestion() {
     // exception: the tiebreaker has no review page -- straight to the next round
     nextRound();
   } else {
-    renderReview();
+    renderRoundEnd();
   }
 }
 
@@ -113,6 +113,81 @@ function previousQuestion() {
     // already at the round's first question -- step back to its intro screen
     renderRoundIntro();
   }
+}
+
+/* ---------- round end (shown after the last question, before the answers) ---------- */
+
+const ROUND_END_SECONDS = 10;
+const ROUND_END_RING_CIRCUMFERENCE = 2 * Math.PI * 52;
+let roundEndTimer = null;
+
+function renderRoundEnd() {
+  const round = currentRound();
+  document.getElementById("round-end-kicker").textContent = roundLabel(round);
+
+  const grid = document.getElementById("round-end-jump-grid");
+  grid.innerHTML = "";
+  round.questions.forEach((question, index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-ghost jump-btn";
+    btn.textContent = `Vraag ${index + 1}`;
+    btn.addEventListener("click", () => jumpToQuestion(index));
+    grid.appendChild(btn);
+  });
+
+  showScreen("round-end");
+  startRoundEndCountdown();
+}
+
+function jumpToQuestion(index) {
+  state.questionIndex = index;
+  renderQuestion();
+}
+
+function startRoundEndCountdown() {
+  const numberEl = document.getElementById("countdown-number");
+  const ringEl = document.getElementById("countdown-ring-fg");
+  const continueBtn = document.getElementById("btn-round-end-continue");
+
+  if (roundEndTimer) {
+    clearInterval(roundEndTimer);
+    roundEndTimer = null;
+  }
+
+  continueBtn.disabled = true;
+  numberEl.textContent = String(ROUND_END_SECONDS);
+
+  // reset the ring to "full" with no transition, then kick off the drain animation
+  ringEl.style.transition = "none";
+  ringEl.style.strokeDashoffset = "0";
+  // eslint-disable-next-line no-unused-expressions
+  ringEl.getBoundingClientRect(); // force reflow so the reset above actually applies
+  ringEl.style.transition = `stroke-dashoffset ${ROUND_END_SECONDS}s linear`;
+  ringEl.style.strokeDashoffset = String(ROUND_END_RING_CIRCUMFERENCE);
+
+  let remaining = ROUND_END_SECONDS;
+  roundEndTimer = setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      numberEl.textContent = "0";
+      clearInterval(roundEndTimer);
+      roundEndTimer = null;
+      continueBtn.disabled = false;
+    } else {
+      numberEl.textContent = String(remaining);
+    }
+  }, 1000);
+}
+
+function continueFromRoundEnd() {
+  const continueBtn = document.getElementById("btn-round-end-continue");
+  if (continueBtn.disabled) return;
+  if (roundEndTimer) {
+    clearInterval(roundEndTimer);
+    roundEndTimer = null;
+  }
+  renderReview();
 }
 
 /* ---------- review (per-question walkthrough with the answer shown) ---------- */
@@ -208,6 +283,7 @@ function restartQuiz() {
 document.getElementById("btn-start").addEventListener("click", startQuiz);
 document.getElementById("btn-round-start").addEventListener("click", startRound);
 document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
+document.getElementById("btn-round-end-continue").addEventListener("click", continueFromRoundEnd);
 document.getElementById("btn-review-next").addEventListener("click", reviewNext);
 document.getElementById("btn-restart").addEventListener("click", restartQuiz);
 
@@ -216,6 +292,7 @@ const primaryActionByScreen = {
   start: startQuiz,
   "round-intro": startRound,
   question: nextQuestion,
+  "round-end": continueFromRoundEnd,
   review: reviewNext,
   end: restartQuiz,
 };
