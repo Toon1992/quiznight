@@ -404,10 +404,10 @@ const QUIZ = {
         {
           question: "Uit welke film komt dit geluidsfragment?",
           options: null,
-          answer: "Rain Man",
+          answer: "No Country for Old Men",
           points: 1,
           image: null,
-          audio: "audio/rainman.wav",
+          audio: "audio/nocountry.mp3",
         },
         {
           question: "Uit welke film komt dit geluidsfragment?",
