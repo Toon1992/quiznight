@@ -436,10 +436,10 @@ const QUIZ = {
         {
           question: "Uit welke film komt dit geluidsfragment?",
           options: null,
-          answer: "Casablanca",
+          answer: "Gone with the Wind",
           points: 1,
           image: null,
-          audio: "audio/casablanca.wav",
+          audio: "audio/gonewiththewind.wav",
         },
         {
           question: "Uit welke film komt dit geluidsfragment?",
