@@ -114,12 +114,12 @@ const QUIZ = {
         {
           question: "In welk land vonden begin 2026 de Olympische Winterspelen plaats?",
           options: null,
-          answer: "Italië (Milaan-Cortina)",
+          answer: "Italië",
           points: 1,
           image: null,
         },
         {
-          question: "Dit jaar (2026) ging het WK voetbal naar Canada, Mexico en de Verenigde Staten. Welke drie landen organiseren samen het WK voetbal van 2030?",
+          question: "Dit jaar, 2026, ging het WK voetbal naar Canada, Mexico en de Verenigde Staten. Welke drie landen organiseren samen het WK voetbal van 2030?",
           options: null,
           answer: "Spanje, Portugal en Marokko",
           points: 1,
@@ -133,7 +133,7 @@ const QUIZ = {
           image: null,
         },
         {
-          question: "Welk bedrijf haalde in november 2026 met ongeveer 81 miljard dollar de grootste beursgang (IPO) ooit op, en stootte daarmee SpaceX van de troon?",
+          question: "Welk bedrijf haalde in november 2026 met ongeveer 81 miljard dollar de grootste beursgang ooit op, en stootte daarmee SpaceX van de troon?",
           options: null,
           answer: "Anthropic",
           points: 1,
@@ -147,9 +147,9 @@ const QUIZ = {
           image: null,
         },
         {
-          question: "Welke Britse royal werd in 2025 gestript van zijn titels (waaronder prins en Hertog van York) na duidelijke connecties met Jeffrey Epstein?",
+          question: "Welke Britse royal werd in 2025 gestript van al zijn titels, waaronder prins en Hertog van York, na duidelijke connecties met Jeffrey Epstein?",
           options: null,
-          answer: "Prins Andrew (nu Andrew Mountbatten-Windsor)",
+          answer: "Andrew Mountbatten-Windsor",
           points: 1,
           image: null,
         },
@@ -177,7 +177,7 @@ const QUIZ = {
         {
           question: "Tot hoeveel jaar cel werd de Britse komiek Russell Brand deze maand veroordeeld voor verkrachting en aanranding?",
           options: null,
-          answer: "10,5 jaar (10 jaar en 6 maanden)",
+          answer: "10 jaar en 6 maanden",
           points: 1,
           image: null,
         },
@@ -193,13 +193,13 @@ const QUIZ = {
         {
           question: "Welke van deze vier is GEEN AI-agent?",
           options: ["Astra", "Sonnet", "Fable", "Pixel"],
-          answer: "Pixel (dat is Google's telefoonlijn, geen AI-agent)",
+          answer: "Pixel",
           points: 1,
           image: null,
         },
         {
           question:
-            "Verbind elk AI-bedrijf (1-4) met het juiste logo (A-D). 1. OpenAI, 2. Anthropic, 3. Alphabet, 4. Meta AI",
+            "Verbind elk AI-bedrijf, genummerd 1 tot 4, met het juiste logo, gelabeld A tot D. 1. OpenAI, 2. Anthropic, 3. Alphabet, 4. Meta AI",
           options: ["1. OpenAI", "2. Anthropic", "3. Alphabet", "4. Meta AI"],
           matchImages: [
             {
@@ -226,7 +226,7 @@ const QUIZ = {
         {
           question: "Waar staat Si -- de naam van deze ronde -- voor?",
           options: null,
-          answer: "Super Intelligentie (Super Intelligence)",
+          answer: "Super Intelligentie / Super Intelligence",
           points: 1,
           image: null,
         },
@@ -234,23 +234,23 @@ const QUIZ = {
           question:
             "Welk LLM uit China zorgde begin 2025 voor de eerste grote beurscrash in de AI-sector, goed voor zo'n 600 miljard dollar verlies aan beurswaarde bij Nvidia op één dag?",
           options: null,
-          answer: "DeepSeek (R1)",
+          answer: "DeepSeek R1",
           points: 1,
           image: null,
         },
         {
           question:
-            "Welke CEO moest in november 2026 (tijdelijk) aftreden nadat bleek dat hij een relatie had met een vermoedelijke Chinese spion?",
+            "Welke CEO moest in november 2026 aftreden nadat bleek dat hij een relatie had met een vermoedelijke Chinese spion?",
           options: null,
-          answer: "Jensen Huang (CEO van Nvidia)",
+          answer: "Jensen Huang, CEO van Nvidia",
           points: 1,
           image: null,
         },
         {
           question:
-            "Welk Frans AI-bedrijf (bekend van de chatbot Le Chat) is het bekendste Europese alternatief voor de Amerikaanse en Chinese taalmodellen?",
+            "Welk Frans AI-bedrijf is het bekendste Europese alternatief voor de Amerikaanse en Chinese taalmodellen?",
           options: null,
-          answer: "Mistral (AI)",
+          answer: "Mistral AI",
           points: 1,
           image: null,
         },
@@ -267,7 +267,7 @@ const QUIZ = {
             "Wat was de AI-blunder van Google die wereldwijd voor controverse zorgde en waardoor de beeldgenerator van Gemini tijdelijk offline werd gehaald?",
           options: null,
           answer:
-            "De beeldgenerator toonde zwarte en Aziatische mensen in nazi-uniformen bij historische prompts (overdreven 'diversiteit' in historisch incorrecte context)",
+            "De beeldgenerator toonde zwarte en Aziatische mensen in nazi-uniformen bij historische prompts",
           points: 1,
           image: null,
         },
@@ -281,7 +281,7 @@ const QUIZ = {
         },
         {
           question:
-            "Hoe heet het krachtige, nog beperkt beschikbare Anthropic AI-model dat in maart 2026 uitlekte en dat speciaal gemaakt is om softwarekwetsbaarheden op te sporen (ingezet via 'Project Glasswing')?",
+            "Hoe heet het krachtige, nog beperkt beschikbare Anthropic AI-model dat in maart 2026 uitlekte en dat speciaal gemaakt is om softwarekwetsbaarheden op te sporen, ingezet via 'Project Glasswing'?",
           options: null,
           answer: "Claude Mythos",
           points: 1,
@@ -299,25 +299,24 @@ const QUIZ = {
       questions: [
         {
           question:
-            "Welke Belgische stripreeks (Van Hamme & Rosinski) volgt een jongen die opgevoed werd door Vikingen maar een buitenaardse afkomst heeft?",
+            "Welke Belgische stripreeks volgt een jongen die opgevoed werd door Vikingen maar een buitenaardse afkomst heeft?",
           options: null,
-          answer: "Thorgal (7 letters)",
+          answer: "Thorgal -- 7 letters",
           points: 1,
           image: null,
         },
         {
           question:
-            "Welk ouderwets/literair woord (denk Shakespeare) betekent 'vrouw die tegen betaling seks heeft'?",
+            "Welk ouderwets/literair woord betekent 'vrouw die tegen betaling seks heeft'?",
           options: null,
-          answer: "Harlot (6 letters)",
+          answer: "Harlot -- 6 letters",
           points: 1,
           image: null,
         },
         {
-          question:
-            "Hoe wordt de Thora, het heiligste geschrift van het jodendom (de eerste vijf boeken van de Hebreeuwse Bijbel), ook wel gespeld?",
+          question: "Hoe wordt het heiligste geschrift van het jodendom genoemd?",
           options: null,
-          answer: "Thora (5 letters)",
+          answer: "Thora -- 5 letters",
           points: 1,
           image: null,
         },
@@ -325,7 +324,7 @@ const QUIZ = {
           question:
             "Welk woord betekent 'plechtige belofte of eed', zoals afgelegd door een getuige in de rechtbank?",
           options: null,
-          answer: "Oath (4 letters)",
+          answer: "Oath -- 4 letters",
           points: 1,
           image: null,
         },
@@ -333,15 +332,15 @@ const QUIZ = {
           question:
             "Wat is het centrale begrip in het taoïsme, dat de natuurlijke orde/weg van het universum voorstelt?",
           options: null,
-          answer: "Tao (3 letters)",
+          answer: "Tao -- 3 letters",
           points: 1,
           image: null,
         },
         {
           question:
-            "Welk Mexicaans gerecht bestaat uit een opgevouwen (of harde) tortilla gevuld met vlees, groenten en saus?",
+            "Welk Mexicaans gerecht bestaat uit een opgevouwen tortilla gevuld met vlees, groenten en saus?",
           options: null,
-          answer: "Taco (4 letters)",
+          answer: "Taco -- 4 letters",
           points: 1,
           image: null,
         },
@@ -349,7 +348,7 @@ const QUIZ = {
           question:
             "Welke Spaanse/Portugese term voor 'kust' duikt op in plaatsnamen zoals Costa del Sol en Costa Rica?",
           options: null,
-          answer: "Costa (5 letters)",
+          answer: "Costa -- 5 letters",
           points: 1,
           image: null,
         },
@@ -357,23 +356,23 @@ const QUIZ = {
           question:
             "Welke Cubaanse revolutionair en latere dictator leidde zijn land van 1959 tot 2008?",
           options: null,
-          answer: "(Fidel) Castro (6 letters)",
+          answer: "Fidel Castro -- 6 letters",
           points: 1,
           image: null,
         },
         {
           question:
-            "Hoe noem je een onderzetter voor je glas, of (in het Engels) een attractie met wagentjes op rails in een pretpark?",
+            "Hoe noem je een onderzetter voor je glas, of een attractie met wagentjes op rails in een pretpark?",
           options: null,
-          answer: "Coaster (7 letters)",
+          answer: "Coaster -- 7 letters",
           points: 1,
           image: null,
         },
         {
           question:
-            "Welke Griekse filosoof uit Athene (leermeester van Plato) is bekend van de uitspraak 'Ik weet dat ik niets weet'?",
+            "Welke Griekse filosoof uit Athene is bekend van de uitspraak 'Ik weet dat ik niets weet'?",
           options: null,
-          answer: "Socrates (8 letters)",
+          answer: "Socrates -- 8 letters",
           points: 1,
           image: null,
         },

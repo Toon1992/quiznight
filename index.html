@@ -16,8 +16,6 @@
       <div class="card entrance">
         <h1 class="title-hero" id="quiz-title">De grote 'De True' quiz</h1>
         <button class="btn btn-primary" id="btn-start">Start de quiz</button>
-        <p class="subtitle shortcut-label">Snel naar een ronde</p>
-        <div class="jump-grid" id="start-round-shortcuts"></div>
       </div>
     </section>
 
@@ -27,7 +25,10 @@
         <p class="round-kicker" id="round-kicker">Ronde</p>
         <h2 class="title-round" id="round-title">—</h2>
         <p class="subtitle" id="round-subtitle"></p>
-        <button class="btn btn-primary" id="btn-round-start">Start ronde</button>
+        <div class="question-nav">
+          <button class="btn btn-ghost" id="btn-round-intro-back">Vorige</button>
+          <button class="btn btn-primary" id="btn-round-start">Start ronde</button>
+        </div>
       </div>
     </section>
 
@@ -45,6 +46,7 @@
         <div class="match-images hidden" id="question-match-images"></div>
       </div>
       <div class="question-nav">
+        <button class="btn btn-ghost" id="btn-question-back">Vorige</button>
         <button class="btn btn-primary" id="btn-next-question">Volgende</button>
       </div>
     </section>
@@ -63,7 +65,10 @@
           </svg>
           <span class="countdown-number" id="countdown-number">10</span>
         </div>
-        <button class="btn btn-primary" id="btn-round-end-continue" disabled>Naar de antwoorden</button>
+        <div class="question-nav">
+          <button class="btn btn-ghost" id="btn-round-end-back">Vorige</button>
+          <button class="btn btn-primary" id="btn-round-end-continue" disabled>Naar de antwoorden</button>
+        </div>
       </div>
     </section>
 
@@ -83,6 +88,7 @@
         </div>
       </div>
       <div class="question-nav">
+        <button class="btn btn-ghost" id="btn-review-back">Vorige</button>
         <button class="btn btn-primary" id="btn-review-next">Volgende</button>
       </div>
     </section>
@@ -92,7 +98,10 @@
       <div class="card entrance">
         <h2 class="title-round">Dat was 'm!</h2>
         <p class="subtitle">Alle rondes zijn gespeeld. Tijd om de scores te tellen.</p>
-        <button class="btn btn-primary" id="btn-restart">Opnieuw vanaf start</button>
+        <div class="question-nav">
+          <button class="btn btn-ghost" id="btn-end-back">Vorige</button>
+          <button class="btn btn-primary" id="btn-restart">Opnieuw vanaf start</button>
+        </div>
       </div>
     </section>
 

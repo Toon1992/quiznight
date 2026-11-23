@@ -11,6 +11,12 @@ const state = {
   reviewIndex: 0,
 };
 
+/* Back navigation ("Vorige") is a simple undo stack: every forward action
+ * pushes a snapshot of {screen, roundIndex, questionIndex, reviewIndex}
+ * before it changes anything; goBack() pops it and re-renders that exact
+ * screen/state without pushing a new entry. */
+const navHistory = [];
+
 const screens = {};
 document.querySelectorAll(".screen").forEach((el) => {
   screens[el.dataset.screen] = el;
@@ -39,6 +45,68 @@ function currentQuestion() {
 function roundLabel(round) {
   if (round.kind === "tiebreaker") return "Tiebreaker";
   return `Ronde ${round.number}`;
+}
+
+/* ---------- back navigation (undo stack) ---------- */
+
+function pushHistory() {
+  const activeScreen = document.querySelector(".screen.active");
+  if (!activeScreen) return;
+  navHistory.push({
+    screen: activeScreen.dataset.screen,
+    roundIndex: state.roundIndex,
+    questionIndex: state.questionIndex,
+    reviewIndex: state.reviewIndex,
+  });
+}
+
+function renderScreenByName(name) {
+  switch (name) {
+    case "start":
+      showScreen("start");
+      break;
+    case "round-intro":
+      renderRoundIntro();
+      break;
+    case "question":
+      renderQuestion();
+      break;
+    case "round-end":
+      renderRoundEnd();
+      break;
+    case "review":
+      renderReviewQuestion();
+      break;
+    case "end":
+      showScreen("end");
+      break;
+    default:
+      break;
+  }
+}
+
+function goBack() {
+  const prev = navHistory.pop();
+  if (!prev) return;
+  state.roundIndex = prev.roundIndex;
+  state.questionIndex = prev.questionIndex;
+  state.reviewIndex = prev.reviewIndex;
+  renderScreenByName(prev.screen);
+}
+
+/* ---------- "Volgende"-knoppen pas na 3 seconden actief ---------- */
+
+const NEXT_BUTTON_DELAY_MS = 3000;
+const pendingButtonTimers = {};
+
+function armDelayedButton(btnId, delayMs = NEXT_BUTTON_DELAY_MS) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.disabled = true;
+  if (pendingButtonTimers[btnId]) clearTimeout(pendingButtonTimers[btnId]);
+  pendingButtonTimers[btnId] = setTimeout(() => {
+    btn.disabled = false;
+  }, delayMs);
 }
 
 /* ---------- round intro ---------- */
@@ -111,9 +179,12 @@ function renderQuestion() {
   }
 
   showScreen("question");
+  armDelayedButton("btn-next-question");
 }
 
 function nextQuestion() {
+  if (document.getElementById("btn-next-question").disabled) return;
+  pushHistory();
   const round = currentRound();
   if (state.questionIndex < round.questions.length - 1) {
     state.questionIndex += 1;
@@ -123,16 +194,6 @@ function nextQuestion() {
     nextRound();
   } else {
     renderRoundEnd();
-  }
-}
-
-function previousQuestion() {
-  if (state.questionIndex > 0) {
-    state.questionIndex -= 1;
-    renderQuestion();
-  } else {
-    // already at the round's first question -- step back to its intro screen
-    renderRoundIntro();
   }
 }
 
@@ -162,6 +223,7 @@ function renderRoundEnd() {
 }
 
 function jumpToQuestion(index) {
+  pushHistory();
   state.questionIndex = index;
   renderQuestion();
 }
@@ -204,6 +266,7 @@ function startRoundEndCountdown() {
 function continueFromRoundEnd() {
   const continueBtn = document.getElementById("btn-round-end-continue");
   if (continueBtn.disabled) return;
+  pushHistory();
   if (roundEndTimer) {
     clearInterval(roundEndTimer);
     roundEndTimer = null;
@@ -268,9 +331,12 @@ function renderReviewQuestion() {
   document.getElementById("btn-review-next").textContent = isLast ? "Volgende ronde" : "Volgende";
 
   showScreen("review");
+  armDelayedButton("btn-review-next");
 }
 
 function reviewNext() {
+  if (document.getElementById("btn-review-next").disabled) return;
+  pushHistory();
   const round = currentRound();
   if (state.reviewIndex < round.questions.length - 1) {
     state.reviewIndex += 1;
@@ -293,6 +359,7 @@ function nextRound() {
 /* ---------- round start ---------- */
 
 function startRound() {
+  pushHistory();
   state.questionIndex = 0;
   const round = currentRound();
   if (!round.questions.length) {
@@ -310,6 +377,7 @@ function startRound() {
 /* ---------- global start / restart ---------- */
 
 function startQuiz() {
+  pushHistory();
   state.roundIndex = 0;
   state.questionIndex = 0;
   document.getElementById("quiz-title").textContent = QUIZ.title;
@@ -325,12 +393,13 @@ function restartQuiz() {
  *   ?round=2          -> round 2
  *   ?round=round-2     -> round 2 (id)
  *   ?round=tiebreaker  -> the tiebreaker
- * Also powers the quick-jump buttons on the start screen, and updates the
- * URL on use so the current round can be bookmarked/shared/refreshed into.
+ * No UI buttons for this (deliberately not shown on the start screen) --
+ * it's a convenience for the host to open/bookmark a specific round by URL.
  */
 
 function jumpToRound(index) {
   if (index < 0 || index >= QUIZ.rounds.length) return;
+  pushHistory();
   state.roundIndex = index;
   state.questionIndex = 0;
   document.getElementById("quiz-title").textContent = QUIZ.title;
@@ -340,19 +409,6 @@ function jumpToRound(index) {
   url.hash = "";
   history.replaceState(null, "", url);
   renderRoundIntro();
-}
-
-function renderStartShortcuts() {
-  const wrap = document.getElementById("start-round-shortcuts");
-  wrap.innerHTML = "";
-  QUIZ.rounds.forEach((round, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn btn-ghost jump-btn";
-    btn.textContent = roundLabel(round);
-    btn.addEventListener("click", () => jumpToRound(index));
-    wrap.appendChild(btn);
-  });
 }
 
 function findRoundIndexFromUrl() {
@@ -370,7 +426,6 @@ function findRoundIndexFromUrl() {
   });
 }
 
-renderStartShortcuts();
 const deepLinkRoundIndex = findRoundIndexFromUrl();
 if (deepLinkRoundIndex >= 0) {
   jumpToRound(deepLinkRoundIndex);
@@ -380,10 +435,15 @@ if (deepLinkRoundIndex >= 0) {
 
 document.getElementById("btn-start").addEventListener("click", startQuiz);
 document.getElementById("btn-round-start").addEventListener("click", startRound);
+document.getElementById("btn-round-intro-back").addEventListener("click", goBack);
 document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
+document.getElementById("btn-question-back").addEventListener("click", goBack);
 document.getElementById("btn-round-end-continue").addEventListener("click", continueFromRoundEnd);
+document.getElementById("btn-round-end-back").addEventListener("click", goBack);
 document.getElementById("btn-review-next").addEventListener("click", reviewNext);
+document.getElementById("btn-review-back").addEventListener("click", goBack);
 document.getElementById("btn-restart").addEventListener("click", restartQuiz);
+document.getElementById("btn-end-back").addEventListener("click", goBack);
 
 /* Enter/Space trigger the active screen's primary action -- handy for live play. */
 const primaryActionByScreen = {
@@ -399,10 +459,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Backspace") {
     // Backspace can trigger browser back-navigation -- always prevent that here.
     event.preventDefault();
-    const activeScreen = document.querySelector(".screen.active");
-    if (activeScreen && activeScreen.dataset.screen === "question") {
-      previousQuestion();
-    }
+    goBack();
     return;
   }
 
