@@ -23,6 +23,7 @@ document.querySelectorAll(".screen").forEach((el) => {
 });
 
 function showScreen(name) {
+  document.querySelectorAll("audio").forEach((a) => a.pause());
   Object.values(screens).forEach((el) => el.classList.remove("active"));
   screens[name].classList.add("active");
   // restart entrance animation on the newly shown card(s)
@@ -143,6 +144,18 @@ function renderQuestion() {
   } else {
     img.classList.add("hidden");
     img.removeAttribute("src");
+  }
+
+  const audioWrap = document.getElementById("question-audio");
+  const audioPlayer = document.getElementById("audio-player");
+  audioPlayer.pause();
+  if (question.audio) {
+    audioPlayer.src = question.audio;
+    audioPlayer.currentTime = 0;
+    audioWrap.classList.remove("hidden");
+  } else {
+    audioWrap.classList.add("hidden");
+    audioPlayer.removeAttribute("src");
   }
 
   const optionsEl = document.getElementById("question-options");
@@ -304,6 +317,18 @@ function renderReviewQuestion() {
     img.removeAttribute("src");
   }
 
+  const reviewAudioWrap = document.getElementById("review-audio");
+  const reviewAudioPlayer = document.getElementById("review-audio-player");
+  reviewAudioPlayer.pause();
+  if (question.audio) {
+    reviewAudioPlayer.src = question.audio;
+    reviewAudioPlayer.currentTime = 0;
+    reviewAudioWrap.classList.remove("hidden");
+  } else {
+    reviewAudioWrap.classList.add("hidden");
+    reviewAudioPlayer.removeAttribute("src");
+  }
+
   document.getElementById("review-answer-text").textContent = question.answer || "";
 
   const reviewMatchImagesEl = document.getElementById("review-match-images");
@@ -444,6 +469,12 @@ document.getElementById("btn-review-next").addEventListener("click", reviewNext)
 document.getElementById("btn-review-back").addEventListener("click", goBack);
 document.getElementById("btn-restart").addEventListener("click", restartQuiz);
 document.getElementById("btn-end-back").addEventListener("click", goBack);
+document.getElementById("btn-play-audio").addEventListener("click", () => {
+  document.getElementById("audio-player").play();
+});
+document.getElementById("btn-review-play-audio").addEventListener("click", () => {
+  document.getElementById("review-audio-player").play();
+});
 
 /* Enter/Space trigger the active screen's primary action -- handy for live play. */
 const primaryActionByScreen = {

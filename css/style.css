@@ -257,6 +257,17 @@ html, body {
   object-fit: contain;
 }
 
+.question-audio {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 24px auto;
+}
+
+.btn-audio-play {
+  font-size: 1.1rem;
+  padding: 18px 32px;
+}
+
 .options {
   display: grid;
   grid-template-columns: 1fr 1fr;

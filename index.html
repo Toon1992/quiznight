@@ -42,6 +42,10 @@
         <p class="question-points" id="question-points"></p>
         <h2 class="question-text" id="question-text">—</h2>
         <img id="question-image" class="question-image hidden" alt="" />
+        <div class="question-audio hidden" id="question-audio">
+          <button class="btn btn-primary btn-audio-play" id="btn-play-audio" type="button">&#9658; Speel geluidsfragment</button>
+          <audio id="audio-player" preload="auto"></audio>
+        </div>
         <div class="options" id="question-options"></div>
         <div class="match-images hidden" id="question-match-images"></div>
       </div>
@@ -81,6 +85,10 @@
       <div class="card card-question entrance">
         <h2 class="question-text" id="review-question-text">—</h2>
         <img id="review-image" class="question-image hidden" alt="" />
+        <div class="question-audio hidden" id="review-audio">
+          <button class="btn btn-primary btn-audio-play" id="btn-review-play-audio" type="button">&#9658; Speel geluidsfragment</button>
+          <audio id="review-audio-player" preload="auto"></audio>
+        </div>
         <div class="match-images hidden" id="review-match-images"></div>
         <div class="answer-reveal" id="review-answer-box">
           <p class="answer-label">Antwoord</p>
