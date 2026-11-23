@@ -428,10 +428,10 @@ const QUIZ = {
         {
           question: "Uit welke film komt dit geluidsfragment?",
           options: null,
-          answer: "The Godfather",
+          answer: "Dead Poets Society",
           points: 1,
           image: null,
-          audio: "audio/godfather.wav",
+          audio: "audio/deadpoets.mp3",
         },
         {
           question: "Uit welke film komt dit geluidsfragment?",
