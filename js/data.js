@@ -293,9 +293,91 @@ const QUIZ = {
       id: "round-3",
       kind: "round",
       number: 3,
-      title: "Ronde 3",
-      subtitle: "",
-      questions: [],
+      title: "Watteuh??",
+      subtitle:
+        "Woordslinger algemene kennis -- elk volgend antwoord bestaat uit dezelfde letters als het vorige antwoord, plus of min 1 letter",
+      questions: [
+        {
+          question:
+            "Welke Belgische stripreeks (Van Hamme & Rosinski) volgt een jongen die opgevoed werd door Vikingen maar een buitenaardse afkomst heeft?",
+          options: null,
+          answer: "Thorgal (7 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welk ouderwets/literair woord (denk Shakespeare) betekent 'vrouw die tegen betaling seks heeft'?",
+          options: null,
+          answer: "Harlot (6 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Hoe wordt de Thora, het heiligste geschrift van het jodendom (de eerste vijf boeken van de Hebreeuwse Bijbel), ook wel gespeld?",
+          options: null,
+          answer: "Thora (5 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welk woord betekent 'plechtige belofte of eed', zoals afgelegd door een getuige in de rechtbank?",
+          options: null,
+          answer: "Oath (4 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Wat is het centrale begrip in het taoïsme, dat de natuurlijke orde/weg van het universum voorstelt?",
+          options: null,
+          answer: "Tao (3 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welk Mexicaans gerecht bestaat uit een opgevouwen (of harde) tortilla gevuld met vlees, groenten en saus?",
+          options: null,
+          answer: "Taco (4 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke Spaanse/Portugese term voor 'kust' duikt op in plaatsnamen zoals Costa del Sol en Costa Rica?",
+          options: null,
+          answer: "Costa (5 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke Cubaanse revolutionair en latere dictator leidde zijn land van 1959 tot 2008?",
+          options: null,
+          answer: "(Fidel) Castro (6 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Hoe noem je een onderzetter voor je glas, of (in het Engels) een attractie met wagentjes op rails in een pretpark?",
+          options: null,
+          answer: "Coaster (7 letters)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke Griekse filosoof uit Athene (leermeester van Plato) is bekend van de uitspraak 'Ik weet dat ik niets weet'?",
+          options: null,
+          answer: "Socrates (8 letters)",
+          points: 1,
+          image: null,
+        },
+      ],
     },
     {
       id: "round-4",
