@@ -147,9 +147,9 @@ const QUIZ = {
           image: null,
         },
         {
-          question: "Welke van deze vier is GEEN AI-model?",
-          options: ["Claude", "Gemini", "Muse Wonder", "Waze"],
-          answer: "Waze",
+          question: "Welke Britse royal werd in 2025 gestript van zijn titels (waaronder prins en Hertog van York) na duidelijke connecties met Jeffrey Epstein?",
+          options: null,
+          answer: "Prins Andrew (nu Andrew Mountbatten-Windsor)",
           points: 1,
           image: null,
         },
