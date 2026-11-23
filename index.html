@@ -16,6 +16,8 @@
       <div class="card entrance">
         <h1 class="title-hero" id="quiz-title">De grote 'De True' quiz</h1>
         <button class="btn btn-primary" id="btn-start">Start de quiz</button>
+        <p class="subtitle shortcut-label">Snel naar een ronde</p>
+        <div class="jump-grid" id="start-round-shortcuts"></div>
       </div>
     </section>
 
@@ -40,6 +42,7 @@
         <h2 class="question-text" id="question-text">—</h2>
         <img id="question-image" class="question-image hidden" alt="" />
         <div class="options" id="question-options"></div>
+        <div class="match-images hidden" id="question-match-images"></div>
       </div>
       <div class="question-nav">
         <button class="btn btn-primary" id="btn-next-question">Volgende</button>
@@ -73,6 +76,7 @@
       <div class="card card-question entrance">
         <h2 class="question-text" id="review-question-text">—</h2>
         <img id="review-image" class="question-image hidden" alt="" />
+        <div class="match-images hidden" id="review-match-images"></div>
         <div class="answer-reveal" id="review-answer-box">
           <p class="answer-label">Antwoord</p>
           <p class="answer-text" id="review-answer-text">—</p>

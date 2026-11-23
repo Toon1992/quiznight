@@ -309,6 +309,47 @@ html, body {
   width: 100%;
 }
 
+.match-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.match-image-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 16px 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+}
+
+.match-image-card img {
+  max-width: 85%;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+.match-image-label {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.shortcut-label {
+  margin: 20px 0 10px;
+}
+
 /* ---------- round end screen ---------- */
 
 .jump-grid {

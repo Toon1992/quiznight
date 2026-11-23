@@ -89,6 +89,27 @@ function renderQuestion() {
     });
   }
 
+  const matchImagesEl = document.getElementById("question-match-images");
+  matchImagesEl.innerHTML = "";
+  if (question.matchImages && question.matchImages.length) {
+    matchImagesEl.classList.remove("hidden");
+    question.matchImages.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "match-image-card";
+      const label = document.createElement("span");
+      label.className = "match-image-label";
+      label.textContent = item.label;
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = item.label;
+      card.appendChild(label);
+      card.appendChild(img);
+      matchImagesEl.appendChild(card);
+    });
+  } else {
+    matchImagesEl.classList.add("hidden");
+  }
+
   showScreen("question");
 }
 
@@ -222,6 +243,27 @@ function renderReviewQuestion() {
 
   document.getElementById("review-answer-text").textContent = question.answer || "";
 
+  const reviewMatchImagesEl = document.getElementById("review-match-images");
+  reviewMatchImagesEl.innerHTML = "";
+  if (question.matchImages && question.matchImages.length) {
+    reviewMatchImagesEl.classList.remove("hidden");
+    question.matchImages.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "match-image-card";
+      const label = document.createElement("span");
+      label.className = "match-image-label";
+      label.textContent = item.label;
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = item.label;
+      card.appendChild(label);
+      card.appendChild(img);
+      reviewMatchImagesEl.appendChild(card);
+    });
+  } else {
+    reviewMatchImagesEl.classList.add("hidden");
+  }
+
   const isLast = state.reviewIndex === round.questions.length - 1;
   document.getElementById("btn-review-next").textContent = isLast ? "Volgende ronde" : "Volgende";
 
@@ -276,6 +318,62 @@ function startQuiz() {
 
 function restartQuiz() {
   startQuiz();
+}
+
+/* ---------- URL shortcuts: jump straight to a round ----------
+ * Works via ?round=<id|number> or #<id|number>, e.g.:
+ *   ?round=2          -> round 2
+ *   ?round=round-2     -> round 2 (id)
+ *   ?round=tiebreaker  -> the tiebreaker
+ * Also powers the quick-jump buttons on the start screen, and updates the
+ * URL on use so the current round can be bookmarked/shared/refreshed into.
+ */
+
+function jumpToRound(index) {
+  if (index < 0 || index >= QUIZ.rounds.length) return;
+  state.roundIndex = index;
+  state.questionIndex = 0;
+  document.getElementById("quiz-title").textContent = QUIZ.title;
+  const round = QUIZ.rounds[index];
+  const url = new URL(location.href);
+  url.search = `?round=${round.id}`;
+  url.hash = "";
+  history.replaceState(null, "", url);
+  renderRoundIntro();
+}
+
+function renderStartShortcuts() {
+  const wrap = document.getElementById("start-round-shortcuts");
+  wrap.innerHTML = "";
+  QUIZ.rounds.forEach((round, index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-ghost jump-btn";
+    btn.textContent = roundLabel(round);
+    btn.addEventListener("click", () => jumpToRound(index));
+    wrap.appendChild(btn);
+  });
+}
+
+function findRoundIndexFromUrl() {
+  const params = new URLSearchParams(location.search);
+  let value = params.get("round");
+  if (!value && location.hash) value = location.hash.slice(1);
+  if (!value) return -1;
+  value = value.trim().toLowerCase();
+  return QUIZ.rounds.findIndex((round) => {
+    const id = round.id.toLowerCase();
+    if (id === value || id === `round-${value}`) return true;
+    if (round.number != null && String(round.number) === value) return true;
+    if (round.kind === "tiebreaker" && (value === "tiebreaker" || value === "tie")) return true;
+    return false;
+  });
+}
+
+renderStartShortcuts();
+const deepLinkRoundIndex = findRoundIndexFromUrl();
+if (deepLinkRoundIndex >= 0) {
+  jumpToRound(deepLinkRoundIndex);
 }
 
 /* ---------- wiring ---------- */

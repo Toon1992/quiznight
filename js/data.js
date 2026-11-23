@@ -187,9 +187,107 @@ const QUIZ = {
       id: "round-2",
       kind: "round",
       number: 2,
-      title: "Ronde 2",
-      subtitle: "",
-      questions: [],
+      title: "AI? Je bedoelt Si zeker?",
+      subtitle: "De AI-ronde",
+      questions: [
+        {
+          question: "Welke van deze vier is GEEN AI-agent?",
+          options: ["Astra", "Sonnet", "Fable", "Pixel"],
+          answer: "Pixel (dat is Google's telefoonlijn, geen AI-agent)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Verbind elk AI-bedrijf (1-4) met het juiste logo (A-D). 1. OpenAI, 2. Anthropic, 3. Alphabet, 4. Meta AI",
+          options: ["1. OpenAI", "2. Anthropic", "3. Alphabet", "4. Meta AI"],
+          matchImages: [
+            {
+              label: "A",
+              url: "https://commons.wikimedia.org/wiki/Special:FilePath/Claude%20AI%20symbol.svg",
+            },
+            {
+              label: "B",
+              url: "https://commons.wikimedia.org/wiki/Special:FilePath/Meta%20AI%20logo.png",
+            },
+            {
+              label: "C",
+              url: "https://commons.wikimedia.org/wiki/Special:FilePath/OpenAI_logo_2025_%28symbol%29.svg",
+            },
+            {
+              label: "D",
+              url: "https://commons.wikimedia.org/wiki/Special:FilePath/Google-gemini-icon.svg",
+            },
+          ],
+          answer: "1-C, 2-A, 3-D, 4-B",
+          points: 1,
+          image: null,
+        },
+        {
+          question: "Waar staat Si -- de naam van deze ronde -- voor?",
+          options: null,
+          answer: "Super Intelligentie (Super Intelligence)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welk LLM uit China zorgde begin 2025 voor de eerste grote beurscrash in de AI-sector, goed voor zo'n 600 miljard dollar verlies aan beurswaarde bij Nvidia op één dag?",
+          options: null,
+          answer: "DeepSeek (R1)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke CEO moest in november 2026 (tijdelijk) aftreden nadat bleek dat hij een relatie had met een vermoedelijke Chinese spion?",
+          options: null,
+          answer: "Jensen Huang (CEO van Nvidia)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welk Frans AI-bedrijf (bekend van de chatbot Le Chat) is het bekendste Europese alternatief voor de Amerikaanse en Chinese taalmodellen?",
+          options: null,
+          answer: "Mistral (AI)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke chatbot bereikte in 2022 als eerste 1 miljoen gebruikers in slechts 5 dagen tijd?",
+          options: null,
+          answer: "ChatGPT",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Wat was de AI-blunder van Google die wereldwijd voor controverse zorgde en waardoor de beeldgenerator van Gemini tijdelijk offline werd gehaald?",
+          options: null,
+          answer:
+            "De beeldgenerator toonde zwarte en Aziatische mensen in nazi-uniformen bij historische prompts (overdreven 'diversiteit' in historisch incorrecte context)",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Hoe noemt men het fenomeen waarbij een AI-chatbot overtuigend klinkende, maar volledig verzonnen informatie geeft?",
+          options: null,
+          answer: "Hallucineren / een hallucinatie",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Hoe heet het krachtige, nog beperkt beschikbare Anthropic AI-model dat in maart 2026 uitlekte en dat speciaal gemaakt is om softwarekwetsbaarheden op te sporen (ingezet via 'Project Glasswing')?",
+          options: null,
+          answer: "Claude Mythos",
+          points: 1,
+          image: null,
+        },
+      ],
     },
     {
       id: "round-3",
