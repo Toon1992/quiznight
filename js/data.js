@@ -626,17 +626,22 @@ const QUIZ = {
         },
         {
           question:
-            "Welke Amerikaanse president startte in 2003 de invasie van Irak, op zoek naar massavernietigingswapens die nooit gevonden werden?",
-          options: ["George W. Bush", "Bill Clinton", "Barack Obama", "George H.W. Bush"],
-          answer: "George W. Bush",
+            "Op 26 december 2004 trof een verwoestende vloedgolf de kusten van onder meer Indonesië, Thailand en Sri Lanka, met meer dan 200.000 slachtoffers. Hoe wordt deze natuurramp genoemd?",
+          options: [
+            "De Tsunami in de Indische Oceaan",
+            "Orkaan Katrina",
+            "De aardbeving van Haïti",
+            "Orkaan Sandy",
+          ],
+          answer: "De Tsunami in de Indische Oceaan",
           points: 1,
           image: null,
         },
         {
           question:
-            "Tijdens de Olympische Spelen van 2008 in Peking won welke Amerikaanse zwemmer een record van acht gouden medailles op één editie?",
-          options: ["Michael Phelps", "Mark Spitz", "Ryan Lochte", "Ian Thorpe"],
-          answer: "Michael Phelps",
+            "Tijdens de WK-finale van 2006 kopte een Franse aanvoerder een Italiaanse verdediger omver, wat hem een rode kaart opleverde in wat zijn laatste interland zou worden. Wie was deze Franse sterspeler?",
+          options: ["Zinédine Zidane", "Thierry Henry", "Franck Ribéry", "Patrick Vieira"],
+          answer: "Zinédine Zidane",
           points: 1,
           image: null,
         },
