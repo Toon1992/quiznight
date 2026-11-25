@@ -550,7 +550,7 @@ const QUIZ = {
         },
         {
           question:
-            "Welk West-Duits voetbalelftal verraste in 1954 de wereld door tegen alle verwachtingen in wereldkampioen te worden, een moment dat bekend staat als 'Das Wunder von Bern'?",
+            "Welk Europees voetbalelftal verraste in 1954 de wereld door tegen alle verwachtingen in wereldkampioen te worden, een moment dat bekend staat als 'Das Wunder von Bern'?",
           options: ["West-Duitsland", "Hongarije", "Brazilië", "Uruguay"],
           answer: "West-Duitsland",
           points: 1,
