@@ -24,8 +24,8 @@ document.querySelectorAll(".screen").forEach((el) => {
 
 function showScreen(name) {
   document.querySelectorAll("audio").forEach((a) => a.pause());
-  if (name !== "decade-intro" && ytPlayer && ytPlayer.pauseVideo) {
-    try { ytPlayer.pauseVideo(); } catch (e) { /* ignore */ }
+  if (name !== "decade-intro" && typeof stopDecadeYoutube === "function") {
+    stopDecadeYoutube();
   }
   Object.values(screens).forEach((el) => el.classList.remove("active"));
   screens[name].classList.add("active");
@@ -237,59 +237,54 @@ function nextQuestion() {
 /* ---------- decade showcase (festive interlude, not a scored question) ---------- */
 
 const decadeThemeClasses = [];
-let ytPlayer = null;
-let ytApiReady = false;
-let pendingYoutubeId = null;
+let decadeYoutubePlaying = false;
+let currentDecadeYoutubeId = null;
 
-window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
-  ytApiReady = true;
-  ytPlayer = new YT.Player("decade-yt-player", {
-    height: "2",
-    width: "2",
-    host: "https://www.youtube-nocookie.com",
-    playerVars: {
-      autoplay: 0,
-      controls: 0,
-      modestbranding: 1,
-      rel: 0,
-      iv_load_policy: 3,
-      disablekb: 1,
-      playsinline: 1,
-    },
-    events: {
-      onReady: () => {
-        if (pendingYoutubeId) {
-          const id = pendingYoutubeId;
-          pendingYoutubeId = null;
-          loadAndPlayYoutube(id);
-        }
-      },
-      onStateChange: onYtStateChange,
-    },
-  });
-};
+function buildYoutubeEmbedSrc(videoId) {
+  const params = [
+    "autoplay=1",
+    "start=0",
+    "controls=0",
+    "modestbranding=1",
+    "rel=0",
+    "iv_load_policy=3",
+    "disablekb=1",
+    "playsinline=1",
+    `origin=${encodeURIComponent(location.origin)}`,
+  ].join("&");
+  return `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+}
 
-function onYtStateChange(event) {
+function startDecadeYoutube(videoId) {
+  const container = document.getElementById("decade-yt-player");
+  container.innerHTML = "";
+  const iframe = document.createElement("iframe");
+  iframe.width = "2";
+  iframe.height = "2";
+  iframe.allow = "autoplay; encrypted-media";
+  iframe.src = buildYoutubeEmbedSrc(videoId);
+  container.appendChild(iframe);
+  decadeYoutubePlaying = true;
+  updateDecadeToggleIcon();
+}
+
+function stopDecadeYoutube() {
+  const container = document.getElementById("decade-yt-player");
+  container.innerHTML = "";
+  decadeYoutubePlaying = false;
+  updateDecadeToggleIcon();
+}
+
+function updateDecadeToggleIcon() {
   const toggleBtn = document.getElementById("btn-decade-toggle");
   if (!toggleBtn) return;
-  if (event.data === YT.PlayerState.PLAYING) {
+  if (decadeYoutubePlaying) {
     toggleBtn.innerHTML = "&#10074;&#10074;";
     toggleBtn.setAttribute("aria-label", "Stop");
   } else {
     toggleBtn.innerHTML = "&#9658;";
     toggleBtn.setAttribute("aria-label", "Afspelen");
   }
-}
-
-function loadAndPlayYoutube(videoId) {
-  if (!ytPlayer || !ytPlayer.loadVideoById) {
-    pendingYoutubeId = videoId;
-    return;
-  }
-  ytPlayer.loadVideoById({ videoId, startSeconds: 0 });
-  // Browsers may block autoplay-with-sound until the host has interacted
-  // with the page at least once -- the toggle button is the fallback.
-  ytPlayer.playVideo?.();
 }
 
 function renderDecadeIntro(decade) {
@@ -304,26 +299,24 @@ function renderDecadeIntro(decade) {
   document.getElementById("decade-title").textContent = decade.label || "";
   document.getElementById("decade-emoji").textContent = decade.emoji || "";
 
-  const toggleBtn = document.getElementById("btn-decade-toggle");
-  toggleBtn.innerHTML = "&#9658;";
-  toggleBtn.setAttribute("aria-label", "Afspelen");
+  currentDecadeYoutubeId = decade.youtube || null;
+  stopDecadeYoutube();
 
   showScreen("decade-intro");
   armDelayedButton("btn-decade-next");
   armDelayedButton("btn-decade-toggle", 1000);
 
-  if (decade.youtube) {
-    loadAndPlayYoutube(decade.youtube);
+  if (currentDecadeYoutubeId) {
+    startDecadeYoutube(currentDecadeYoutubeId);
   }
 }
 
 function toggleDecadeAudio() {
-  if (!ytPlayer || !ytPlayer.getPlayerState) return;
-  const playerState = ytPlayer.getPlayerState();
-  if (playerState === YT.PlayerState.PLAYING) {
-    ytPlayer.pauseVideo();
+  if (!currentDecadeYoutubeId) return;
+  if (decadeYoutubePlaying) {
+    stopDecadeYoutube();
   } else {
-    ytPlayer.playVideo();
+    startDecadeYoutube(currentDecadeYoutubeId);
   }
 }
 
