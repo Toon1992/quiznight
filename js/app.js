@@ -246,6 +246,7 @@ window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player("decade-yt-player", {
     height: "2",
     width: "2",
+    host: "https://www.youtube-nocookie.com",
     playerVars: {
       autoplay: 0,
       controls: 0,
