@@ -479,7 +479,7 @@ const QUIZ = {
           label: "Jaren '50",
           theme: "50s",
           emoji: "📻 🎙️ 🕰️",
-          youtube: "pek4i5FOgdw",
+          audio: "audio/decades/50s.m4a",
           song: "Rock Around the Clock -- Bill Haley & His Comets",
         },
         {
@@ -487,7 +487,7 @@ const QUIZ = {
           label: "Jaren '60",
           theme: "60s",
           emoji: "☮️ 🌼 🎸",
-          youtube: "v1HDt1tknTc",
+          audio: "audio/decades/60s.m4a",
           song: "I Want to Hold Your Hand -- The Beatles",
         },
         {
@@ -495,7 +495,7 @@ const QUIZ = {
           label: "Jaren '70",
           theme: "70s",
           emoji: "🪩 🕺 ✨",
-          youtube: "I_izvAbhExY",
+          audio: "audio/decades/70s.m4a",
           song: "Stayin' Alive -- Bee Gees",
         },
         {
@@ -503,7 +503,7 @@ const QUIZ = {
           label: "Jaren '80",
           theme: "80s",
           emoji: "📼 🕹️ 💾",
-          youtube: "Zi_XLOBDo_Y",
+          audio: "audio/decades/80s.m4a",
           song: "Billie Jean -- Michael Jackson",
         },
         {
@@ -511,7 +511,7 @@ const QUIZ = {
           label: "Jaren '90",
           theme: "90s",
           emoji: "📟 💿 📠",
-          youtube: "xVAoXXVijUY",
+          audio: "audio/decades/90s.m4a",
           song: "I Will Always Love You -- Whitney Houston",
         },
         {
@@ -519,7 +519,7 @@ const QUIZ = {
           label: "Jaren '00",
           theme: "00s",
           emoji: "📱 🖥️ 💽",
-          youtube: "clctiRyeXrI",
+          audio: "audio/decades/00s.m4a",
           song: "Crazy in Love -- Beyoncé",
         },
         {
@@ -527,7 +527,7 @@ const QUIZ = {
           label: "Jaren '10",
           theme: "10s",
           emoji: "🤳 📲 ✨",
-          youtube: "OPf0YbXqDm0",
+          audio: "audio/decades/10s.m4a",
           song: "Uptown Funk -- Mark Ronson ft. Bruno Mars",
         },
         {
@@ -535,7 +535,7 @@ const QUIZ = {
           label: "Jaren '20",
           theme: "20s",
           emoji: "🤖 🎧 📺",
-          youtube: "4NRXx6U8ABQ",
+          audio: "audio/decades/20s.m4a",
           song: "Blinding Lights -- The Weeknd",
         },
       ],

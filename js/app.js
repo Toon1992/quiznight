@@ -24,9 +24,6 @@ document.querySelectorAll(".screen").forEach((el) => {
 
 function showScreen(name) {
   document.querySelectorAll("audio").forEach((a) => a.pause());
-  if (name !== "decade-intro" && typeof stopDecadeYoutube === "function") {
-    stopDecadeYoutube();
-  }
   Object.values(screens).forEach((el) => el.classList.remove("active"));
   screens[name].classList.add("active");
   // restart entrance animation on the newly shown card(s)
@@ -237,55 +234,6 @@ function nextQuestion() {
 /* ---------- decade showcase (festive interlude, not a scored question) ---------- */
 
 const decadeThemeClasses = [];
-let decadeYoutubePlaying = false;
-let currentDecadeYoutubeId = null;
-
-function buildYoutubeEmbedSrc(videoId) {
-  const params = [
-    "autoplay=1",
-    "start=0",
-    "controls=0",
-    "modestbranding=1",
-    "rel=0",
-    "iv_load_policy=3",
-    "disablekb=1",
-    "playsinline=1",
-    `origin=${encodeURIComponent(location.origin)}`,
-  ].join("&");
-  return `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
-}
-
-function startDecadeYoutube(videoId) {
-  const container = document.getElementById("decade-yt-player");
-  container.innerHTML = "";
-  const iframe = document.createElement("iframe");
-  iframe.width = "2";
-  iframe.height = "2";
-  iframe.allow = "autoplay; encrypted-media";
-  iframe.src = buildYoutubeEmbedSrc(videoId);
-  container.appendChild(iframe);
-  decadeYoutubePlaying = true;
-  updateDecadeToggleIcon();
-}
-
-function stopDecadeYoutube() {
-  const container = document.getElementById("decade-yt-player");
-  container.innerHTML = "";
-  decadeYoutubePlaying = false;
-  updateDecadeToggleIcon();
-}
-
-function updateDecadeToggleIcon() {
-  const toggleBtn = document.getElementById("btn-decade-toggle");
-  if (!toggleBtn) return;
-  if (decadeYoutubePlaying) {
-    toggleBtn.innerHTML = "&#10074;&#10074;";
-    toggleBtn.setAttribute("aria-label", "Stop");
-  } else {
-    toggleBtn.innerHTML = "&#9658;";
-    toggleBtn.setAttribute("aria-label", "Afspelen");
-  }
-}
 
 function renderDecadeIntro(decade) {
   const screen = document.getElementById("screen-decade");
@@ -299,20 +247,31 @@ function renderDecadeIntro(decade) {
   document.getElementById("decade-title").textContent = decade.label || "";
   document.getElementById("decade-emoji").textContent = decade.emoji || "";
 
-  currentDecadeYoutubeId = decade.youtube || null;
-  stopDecadeYoutube();
+  const audio = document.getElementById("decade-audio-player");
+  const toggleBtn = document.getElementById("btn-decade-toggle");
+  audio.pause();
+  audio.src = decade.audio || "";
+  audio.currentTime = 0;
+  toggleBtn.textContent = "\u25B6";
+  toggleBtn.setAttribute("aria-label", "Afspelen");
 
   showScreen("decade-intro");
   armDelayedButton("btn-decade-next");
   armDelayedButton("btn-decade-toggle", 1000);
+
+  if (decade.audio) {
+    // Browsers may block autoplay-with-sound until the host has interacted
+    // with the page at least once -- the toggle button is the fallback.
+    audio.play()?.catch(() => {});
+  }
 }
 
 function toggleDecadeAudio() {
-  if (!currentDecadeYoutubeId) return;
-  if (decadeYoutubePlaying) {
-    stopDecadeYoutube();
+  const audio = document.getElementById("decade-audio-player");
+  if (audio.paused) {
+    audio.play();
   } else {
-    startDecadeYoutube(currentDecadeYoutubeId);
+    audio.pause();
   }
 }
 
@@ -595,6 +554,22 @@ document.getElementById("btn-review-play-audio").addEventListener("click", () =>
 document.getElementById("btn-decade-toggle").addEventListener("click", toggleDecadeAudio);
 document.getElementById("btn-decade-back").addEventListener("click", goBack);
 document.getElementById("btn-decade-next").addEventListener("click", continueFromDecade);
+(() => {
+  const audio = document.getElementById("decade-audio-player");
+  const toggleBtn = document.getElementById("btn-decade-toggle");
+  audio.addEventListener("play", () => {
+    toggleBtn.textContent = "\u25A0";
+    toggleBtn.setAttribute("aria-label", "Stop");
+  });
+  audio.addEventListener("pause", () => {
+    toggleBtn.textContent = "\u25B6";
+    toggleBtn.setAttribute("aria-label", "Afspelen");
+  });
+  audio.addEventListener("ended", () => {
+    toggleBtn.textContent = "\u25B6";
+    toggleBtn.setAttribute("aria-label", "Afspelen");
+  });
+})();
 
 /* Enter/Space trigger the active screen's primary action -- handy for live play. */
 const primaryActionByScreen = {
