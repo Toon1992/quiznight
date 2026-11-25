@@ -611,9 +611,9 @@ const QUIZ = {
         },
         {
           question:
-            "In 1991 maakte een Britse wetenschapper het World Wide Web publiek toegankelijk. Wie was deze uitvinder?",
-          options: ["Tim Berners-Lee", "Vint Cerf", "Marc Andreessen", "Bill Gates"],
-          answer: "Tim Berners-Lee",
+            "In 1991 viel een wereldmacht na decennia van Koude Oorlog uiteen in vijftien onafhankelijke staten. Welke wereldmacht?",
+          options: ["Sovjet-Unie", "Joegoslavië", "Tsjecho-Slowakije", "Duitsland"],
+          answer: "Sovjet-Unie",
           points: 1,
           image: null,
         },
