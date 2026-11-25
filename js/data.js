@@ -667,17 +667,23 @@ const QUIZ = {
           image: null,
         },
         {
-          question: "Wie werd in januari 2021 beëdigd als 46e president van de Verenigde Staten?",
-          options: ["Joe Biden", "Donald Trump", "Kamala Harris", "Mike Pence"],
-          answer: "Joe Biden",
+          question:
+            "Welk land viel in februari 2022 Ukraine binnen, wat leidde tot de grootste oorlog in Europa sinds de Tweede Wereldoorlog?",
+          options: ["Rusland", "Wit-Rusland", "Polen", "Hongarije"],
+          answer: "Rusland",
           points: 1,
           image: null,
         },
         {
           question:
-            "Welke Amerikaanse popzangeres brak in 2023-2024 record na record met haar 'The Eras Tour', de best verkopende concerttour ooit?",
-          options: ["Taylor Swift", "Beyoncé", "Adele", "Ariana Grande"],
-          answer: "Taylor Swift",
+            "In september 2022 overleed, na 70 jaar op de troon, het langst regerende Britse staatshoofd ooit. Wie was dit?",
+          options: [
+            "Koningin Elizabeth II",
+            "Koning Charles III",
+            "Koningin Margrethe II",
+            "Koningin Beatrix",
+          ],
+          answer: "Koningin Elizabeth II",
           points: 1,
           image: null,
         },
