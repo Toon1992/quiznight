@@ -263,16 +263,6 @@ html, body {
   margin: 0 auto 24px auto;
 }
 
-.decade-label {
-  display: block;
-  text-align: center;
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--accent, #e0b84c);
-  margin: 0 0 12px 0;
-}
-
 .btn-audio-play {
   font-size: 1.1rem;
   padding: 18px 32px;
@@ -470,6 +460,131 @@ html, body {
 .hidden {
   display: none !important;
 }
+
+/* ---------- decade showcase screen (festive, not a scored question) ---------- */
+
+.screen-decade {
+  background: radial-gradient(
+    circle at 50% 20%,
+    rgba(255, 210, 106, 0.25),
+    transparent 60%
+  );
+}
+
+.card-decade {
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 110, 174, 0.18),
+    rgba(111, 215, 255, 0.18) 50%,
+    rgba(255, 210, 106, 0.18)
+  );
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 80px rgba(255, 180, 90, 0.35), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.decade-emoji {
+  font-size: 2.4rem;
+  margin: 0 0 8px 0;
+  animation: decade-bounce 1.6s ease-in-out infinite;
+}
+
+.decade-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 40px rgba(255, 210, 106, 0.4);
+}
+
+.decade-sub {
+  color: var(--text-dim);
+  font-size: 1.15rem;
+  margin: 0 0 28px 0;
+}
+
+.btn-decade-toggle {
+  font-size: 1.3rem;
+  padding: 22px 44px;
+  border-radius: 999px;
+}
+
+@keyframes decade-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Each decade gets its own distinct color palette/vibe. */
+.screen-decade.theme-50s { background: radial-gradient(circle at 50% 20%, rgba(255, 90, 90, 0.3), transparent 60%); }
+.screen-decade.theme-50s .card-decade {
+  background: linear-gradient(135deg, rgba(255, 90, 90, 0.22), rgba(255, 244, 214, 0.15) 50%, rgba(80, 180, 210, 0.2));
+  border-color: #ff6b6b;
+  box-shadow: 0 0 80px rgba(255, 107, 107, 0.35), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.screen-decade.theme-50s .decade-title { background: linear-gradient(90deg, #ff6b6b, #ffe0a3, #5ec8e0); -webkit-background-clip: text; background-clip: text; }
+
+.screen-decade.theme-60s { background: radial-gradient(circle at 50% 20%, rgba(170, 100, 220, 0.3), transparent 60%); }
+.screen-decade.theme-60s .card-decade {
+  background: linear-gradient(135deg, rgba(255, 150, 60, 0.2), rgba(170, 100, 220, 0.2) 50%, rgba(110, 200, 110, 0.2));
+  border-color: #c77dff;
+  box-shadow: 0 0 80px rgba(199, 125, 255, 0.35), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.screen-decade.theme-60s .decade-title { background: linear-gradient(90deg, #ff9f43, #c77dff, #6ee06e); -webkit-background-clip: text; background-clip: text; }
+
+.screen-decade.theme-70s { background: radial-gradient(circle at 50% 20%, rgba(255, 196, 0, 0.3), transparent 60%); }
+.screen-decade.theme-70s .card-decade {
+  background: linear-gradient(135deg, rgba(255, 196, 0, 0.22), rgba(140, 50, 90, 0.2) 50%, rgba(20, 20, 20, 0.3));
+  border-color: #ffc400;
+  box-shadow: 0 0 80px rgba(255, 196, 0, 0.35), 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.screen-decade.theme-70s .decade-title { background: linear-gradient(90deg, #ffc400, #ff4da6, #8c325a); -webkit-background-clip: text; background-clip: text; }
+
+.screen-decade.theme-80s { background: radial-gradient(circle at 50% 20%, rgba(255, 0, 170, 0.3), transparent 60%); }
+.screen-decade.theme-80s .card-decade {
+  background: linear-gradient(135deg, rgba(255, 0, 170, 0.22), rgba(0, 230, 255, 0.2) 50%, rgba(120, 50, 255, 0.2));
+  border-color: #ff2fd6;
+  box-shadow: 0 0 80px rgba(255, 47, 214, 0.35), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.screen-decade.theme-80s .decade-title { background: linear-gradient(90deg, #ff2fd6, #00e6ff, #7832ff); -webkit-background-clip: text; background-clip: text; }
+
+.screen-decade.theme-90s { background: radial-gradient(circle at 50% 20%, rgba(0, 200, 180, 0.3), transparent 60%); }
+.screen-decade.theme-90s .card-decade {
+  background: linear-gradient(135deg, rgba(0, 200, 180, 0.2), rgba(150, 90, 220, 0.2) 50%, rgba(255, 220, 0, 0.18));
+  border-color: #00c8b4;
+  box-shadow: 0 0 80px rgba(0, 200, 180, 0.35), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.screen-decade.theme-90s .decade-title { background: linear-gradient(90deg, #00c8b4, #965adc, #ffdc00); -webkit-background-clip: text; background-clip: text; }
+
+.screen-decade.theme-00s { background: radial-gradient(circle at 50% 20%, rgba(130, 190, 255, 0.3), transparent 60%); }
+.screen-decade.theme-00s .card-decade {
+  background: linear-gradient(135deg, rgba(130, 190, 255, 0.22), rgba(200, 220, 230, 0.15) 50%, rgba(180, 255, 100, 0.18));
+  border-color: #82beff;
+  box-shadow: 0 0 80px rgba(130, 190, 255, 0.35), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.screen-decade.theme-00s .decade-title { background: linear-gradient(90deg, #82beff, #d6e4ea, #b4ff64); -webkit-background-clip: text; background-clip: text; }
+
+.screen-decade.theme-10s { background: radial-gradient(circle at 50% 20%, rgba(255, 110, 150, 0.3), transparent 60%); }
+.screen-decade.theme-10s .card-decade {
+  background: linear-gradient(135deg, rgba(255, 110, 150, 0.2), rgba(255, 170, 70, 0.2) 50%, rgba(190, 70, 220, 0.2));
+  border-color: #ff6e96;
+  box-shadow: 0 0 80px rgba(255, 110, 150, 0.35), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.screen-decade.theme-10s .decade-title { background: linear-gradient(90deg, #ff6e96, #ffaa46, #be46dc); -webkit-background-clip: text; background-clip: text; }
+
+.screen-decade.theme-20s { background: radial-gradient(circle at 50% 20%, rgba(80, 255, 170, 0.3), transparent 60%); }
+.screen-decade.theme-20s .card-decade {
+  background: linear-gradient(135deg, rgba(80, 255, 170, 0.18), rgba(60, 60, 120, 0.25) 50%, rgba(80, 160, 255, 0.2));
+  border-color: #50ffaa;
+  box-shadow: 0 0 80px rgba(80, 255, 170, 0.35), 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.screen-decade.theme-20s .decade-title { background: linear-gradient(90deg, #50ffaa, #6a7bff, #a050ff); -webkit-background-clip: text; background-clip: text; }
 
 @media (max-width: 560px) {
   .card {

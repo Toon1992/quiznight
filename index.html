@@ -32,6 +32,23 @@
       </div>
     </section>
 
+    <!-- DECADE SHOWCASE SCREEN (festive interlude -- not a scored question) -->
+    <section class="screen screen-decade" id="screen-decade" data-screen="decade-intro">
+      <div class="card card-decade entrance">
+        <p class="decade-emoji" id="decade-emoji" aria-hidden="true"></p>
+        <h2 class="decade-title" id="decade-title">Jaren '50</h2>
+        <p class="decade-sub">Raad het nummer 1-nummer van deze periode!</p>
+        <button class="btn btn-primary btn-decade-toggle" id="btn-decade-toggle" type="button">
+          &#9658; Afspelen
+        </button>
+        <audio id="decade-audio-player" preload="auto"></audio>
+        <div class="question-nav">
+          <button class="btn btn-ghost" id="btn-decade-back">Vorige</button>
+          <button class="btn btn-primary" id="btn-decade-next">Volgende</button>
+        </div>
+      </div>
+    </section>
+
     <!-- QUESTION SCREEN -->
     <section class="screen" id="screen-question" data-screen="question">
       <div class="question-top">
@@ -39,7 +56,6 @@
         <span class="pill pill-muted" id="question-progress">Vraag 1/1</span>
       </div>
       <div class="card card-question entrance">
-        <p class="decade-label hidden" id="question-decade-label"></p>
         <p class="question-points" id="question-points"></p>
         <h2 class="question-text" id="question-text">—</h2>
         <img id="question-image" class="question-image hidden" alt="" />
@@ -84,7 +100,6 @@
         <span class="pill pill-muted" id="review-progress">Antwoord 1/1</span>
       </div>
       <div class="card card-question entrance">
-        <p class="decade-label hidden" id="review-decade-label"></p>
         <h2 class="question-text" id="review-question-text">—</h2>
         <img id="review-image" class="question-image hidden" alt="" />
         <div class="question-audio hidden" id="review-audio">

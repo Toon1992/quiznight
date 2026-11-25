@@ -473,17 +473,73 @@ const QUIZ = {
       number: 5,
       title: "We Didn't Start the Fire",
       subtitle: "Van de jaren '50 tot de jaren '20 -- twee vragen per decennium.",
-      questions: [
+      decades: [
         {
-          question: "Welke nummer 1-hit was dit, en van welke artiest?",
-          decadeLabel: "Jaren '50",
-          options: null,
-          answer: "Rock Around the Clock -- Bill Haley & His Comets",
-          points: 1,
-          image: null,
+          beforeIndex: 0,
+          label: "Jaren '50",
+          theme: "50s",
+          emoji: "📻 🎙️ 🕰️",
           audio: "audio/decades/50s.m4a",
-          autoplay: true,
+          song: "Rock Around the Clock -- Bill Haley & His Comets",
         },
+        {
+          beforeIndex: 2,
+          label: "Jaren '60",
+          theme: "60s",
+          emoji: "☮️ 🌼 🎸",
+          audio: "audio/decades/60s.m4a",
+          song: "I Want to Hold Your Hand -- The Beatles",
+        },
+        {
+          beforeIndex: 4,
+          label: "Jaren '70",
+          theme: "70s",
+          emoji: "🪩 🕺 ✨",
+          audio: "audio/decades/70s.m4a",
+          song: "Stayin' Alive -- Bee Gees",
+        },
+        {
+          beforeIndex: 6,
+          label: "Jaren '80",
+          theme: "80s",
+          emoji: "📼 🕹️ 💾",
+          audio: "audio/decades/80s.m4a",
+          song: "Billie Jean -- Michael Jackson",
+        },
+        {
+          beforeIndex: 8,
+          label: "Jaren '90",
+          theme: "90s",
+          emoji: "📟 💿 📠",
+          audio: "audio/decades/90s.m4a",
+          song: "I Will Always Love You -- Whitney Houston",
+        },
+        {
+          beforeIndex: 10,
+          label: "Jaren '00",
+          theme: "00s",
+          emoji: "📱 🖥️ 💽",
+          audio: "audio/decades/00s.m4a",
+          song: "Crazy in Love -- Beyoncé",
+        },
+        {
+          beforeIndex: 12,
+          label: "Jaren '10",
+          theme: "10s",
+          emoji: "🤳 📲 ✨",
+          audio: "audio/decades/10s.m4a",
+          song: "Uptown Funk -- Mark Ronson ft. Bruno Mars",
+        },
+        {
+          beforeIndex: 14,
+          label: "Jaren '20",
+          theme: "20s",
+          emoji: "🤖 🎧 📺",
+          audio: "audio/decades/20s.m4a",
+          song: "Blinding Lights -- The Weeknd",
+        },
+      ],
+      questions: [
         {
           question:
             "In 1953 overleed de Sovjetleider die de Sovjet-Unie decennialang met harde hand had geregeerd. Wie was dit?",
@@ -499,16 +555,6 @@ const QUIZ = {
           answer: "West-Duitsland",
           points: 1,
           image: null,
-        },
-        {
-          question: "Welke nummer 1-hit was dit, en van welke artiest?",
-          decadeLabel: "Jaren '60",
-          options: null,
-          answer: "I Want to Hold Your Hand -- The Beatles",
-          points: 1,
-          image: null,
-          audio: "audio/decades/60s.m4a",
-          autoplay: true,
         },
         {
           question:
@@ -532,16 +578,6 @@ const QUIZ = {
           image: null,
         },
         {
-          question: "Welke nummer 1-hit was dit, en van welke artiest?",
-          decadeLabel: "Jaren '70",
-          options: null,
-          answer: "Stayin' Alive -- Bee Gees",
-          points: 1,
-          image: null,
-          audio: "audio/decades/70s.m4a",
-          autoplay: true,
-        },
-        {
           question:
             "Welke film van Steven Spielberg uit 1975, over een gigantische haai, wordt vaak gezien als de eerste echte Hollywood-blockbuster?",
           options: ["Jaws", "Close Encounters of the Third Kind", "E.T.", "Duel"],
@@ -556,16 +592,6 @@ const QUIZ = {
           answer: "Margaret Thatcher",
           points: 1,
           image: null,
-        },
-        {
-          question: "Welke nummer 1-hit was dit, en van welke artiest?",
-          decadeLabel: "Jaren '80",
-          options: null,
-          answer: "Billie Jean -- Michael Jackson",
-          points: 1,
-          image: null,
-          audio: "audio/decades/80s.m4a",
-          autoplay: true,
         },
         {
           question:
@@ -584,16 +610,6 @@ const QUIZ = {
           image: null,
         },
         {
-          question: "Welke nummer 1-hit was dit, en van welke artiest?",
-          decadeLabel: "Jaren '90",
-          options: null,
-          answer: "I Will Always Love You -- Whitney Houston",
-          points: 1,
-          image: null,
-          audio: "audio/decades/90s.m4a",
-          autoplay: true,
-        },
-        {
           question:
             "In 1991 maakte een Britse wetenschapper het World Wide Web publiek toegankelijk. Wie was deze uitvinder?",
           options: ["Tim Berners-Lee", "Vint Cerf", "Marc Andreessen", "Bill Gates"],
@@ -607,16 +623,6 @@ const QUIZ = {
           answer: "Kurt Cobain",
           points: 1,
           image: null,
-        },
-        {
-          question: "Welke nummer 1-hit was dit, en van welke artiest?",
-          decadeLabel: "Jaren '00",
-          options: null,
-          answer: "Crazy in Love -- Beyoncé",
-          points: 1,
-          image: null,
-          audio: "audio/decades/00s.m4a",
-          autoplay: true,
         },
         {
           question:
@@ -633,16 +639,6 @@ const QUIZ = {
           answer: "Michael Phelps",
           points: 1,
           image: null,
-        },
-        {
-          question: "Welke nummer 1-hit was dit, en van welke artiest?",
-          decadeLabel: "Jaren '10",
-          options: null,
-          answer: "Uptown Funk -- Mark Ronson ft. Bruno Mars",
-          points: 1,
-          image: null,
-          audio: "audio/decades/10s.m4a",
-          autoplay: true,
         },
         {
           question:
@@ -664,16 +660,6 @@ const QUIZ = {
           answer: "Parasite",
           points: 1,
           image: null,
-        },
-        {
-          question: "Welke nummer 1-hit was dit, en van welke artiest?",
-          decadeLabel: "Jaren '20",
-          options: null,
-          answer: "Blinding Lights -- The Weeknd",
-          points: 1,
-          image: null,
-          audio: "audio/decades/20s.m4a",
-          autoplay: true,
         },
         {
           question: "Wie werd in januari 2021 beëdigd als 46e president van de Verenigde Staten?",

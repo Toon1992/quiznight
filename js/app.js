@@ -43,6 +43,10 @@ function currentQuestion() {
   return currentRound().questions[state.questionIndex];
 }
 
+function decadeBefore(round, questionIndex) {
+  return (round.decades || []).find((d) => d.beforeIndex === questionIndex);
+}
+
 function roundLabel(round) {
   if (round.kind === "tiebreaker") return "Tiebreaker";
   return `Ronde ${round.number}`;
@@ -71,6 +75,9 @@ function renderScreenByName(name) {
       break;
     case "question":
       renderQuestion();
+      break;
+    case "decade-intro":
+      renderDecadeIntro(decadeBefore(currentRound(), state.questionIndex));
       break;
     case "round-end":
       renderRoundEnd();
@@ -137,14 +144,6 @@ function renderQuestion() {
       : `${question.points} ${question.points === 1 ? "punt" : "punten"}`;
   document.getElementById("question-text").textContent = question.question;
 
-  const decadeLabelEl = document.getElementById("question-decade-label");
-  if (question.decadeLabel) {
-    decadeLabelEl.textContent = question.decadeLabel;
-    decadeLabelEl.classList.remove("hidden");
-  } else {
-    decadeLabelEl.classList.add("hidden");
-  }
-
   const img = document.getElementById("question-image");
   if (question.image) {
     img.src = question.image;
@@ -164,7 +163,7 @@ function renderQuestion() {
     if (question.autoplay) {
       // Browsers may block autoplay-with-sound until the host has interacted
       // with the page at least once -- the manual play button is the fallback.
-      audioPlayer.play().catch(() => {});
+      audioPlayer.play()?.catch(() => {});
     }
   } else {
     audioWrap.classList.add("hidden");
@@ -208,19 +207,76 @@ function renderQuestion() {
   armDelayedButton("btn-next-question");
 }
 
+function goToQuestionOrDecade(index) {
+  state.questionIndex = index;
+  const decade = decadeBefore(currentRound(), index);
+  if (decade) {
+    renderDecadeIntro(decade);
+  } else {
+    renderQuestion();
+  }
+}
+
 function nextQuestion() {
   if (document.getElementById("btn-next-question").disabled) return;
   pushHistory();
   const round = currentRound();
   if (state.questionIndex < round.questions.length - 1) {
-    state.questionIndex += 1;
-    renderQuestion();
+    goToQuestionOrDecade(state.questionIndex + 1);
   } else if (round.kind === "tiebreaker") {
     // exception: the tiebreaker has no review page -- straight to the next round
     nextRound();
   } else {
     renderRoundEnd();
   }
+}
+
+/* ---------- decade showcase (festive interlude, not a scored question) ---------- */
+
+const decadeThemeClasses = [];
+
+function renderDecadeIntro(decade) {
+  const screen = document.getElementById("screen-decade");
+  decadeThemeClasses.forEach((cls) => screen.classList.remove(cls));
+  if (decade.theme) {
+    const cls = `theme-${decade.theme}`;
+    screen.classList.add(cls);
+    if (!decadeThemeClasses.includes(cls)) decadeThemeClasses.push(cls);
+  }
+
+  document.getElementById("decade-title").textContent = decade.label || "";
+  document.getElementById("decade-emoji").textContent = decade.emoji || "";
+
+  const audio = document.getElementById("decade-audio-player");
+  const toggleBtn = document.getElementById("btn-decade-toggle");
+  audio.pause();
+  audio.src = decade.audio || "";
+  audio.currentTime = 0;
+  toggleBtn.textContent = "\u25B6 Afspelen";
+
+  showScreen("decade-intro");
+  armDelayedButton("btn-decade-next");
+
+  if (decade.audio) {
+    // Browsers may block autoplay-with-sound until the host has interacted
+    // with the page at least once -- the toggle button is the fallback.
+    audio.play()?.catch(() => {});
+  }
+}
+
+function toggleDecadeAudio() {
+  const audio = document.getElementById("decade-audio-player");
+  if (audio.paused) {
+    audio.play();
+  } else {
+    audio.pause();
+  }
+}
+
+function continueFromDecade() {
+  if (document.getElementById("btn-decade-next").disabled) return;
+  pushHistory();
+  renderQuestion();
 }
 
 /* ---------- round end (shown after the last question, before the answers) ---------- */
@@ -321,14 +377,6 @@ function renderReviewQuestion() {
     `Antwoord ${state.reviewIndex + 1}/${round.questions.length}`;
   document.getElementById("review-question-text").textContent = question.question;
 
-  const reviewDecadeLabelEl = document.getElementById("review-decade-label");
-  if (question.decadeLabel) {
-    reviewDecadeLabelEl.textContent = question.decadeLabel;
-    reviewDecadeLabelEl.classList.remove("hidden");
-  } else {
-    reviewDecadeLabelEl.classList.add("hidden");
-  }
-
   const img = document.getElementById("review-image");
   if (question.image) {
     img.src = question.image;
@@ -417,7 +465,7 @@ function startRound() {
     }
     return;
   }
-  renderQuestion();
+  goToQuestionOrDecade(0);
 }
 
 /* ---------- global start / restart ---------- */
@@ -496,12 +544,29 @@ document.getElementById("btn-play-audio").addEventListener("click", () => {
 document.getElementById("btn-review-play-audio").addEventListener("click", () => {
   document.getElementById("review-audio-player").play();
 });
+document.getElementById("btn-decade-toggle").addEventListener("click", toggleDecadeAudio);
+document.getElementById("btn-decade-back").addEventListener("click", goBack);
+document.getElementById("btn-decade-next").addEventListener("click", continueFromDecade);
+(() => {
+  const audio = document.getElementById("decade-audio-player");
+  const toggleBtn = document.getElementById("btn-decade-toggle");
+  audio.addEventListener("play", () => {
+    toggleBtn.textContent = "\u25A0 Stop";
+  });
+  audio.addEventListener("pause", () => {
+    toggleBtn.textContent = "\u25B6 Afspelen";
+  });
+  audio.addEventListener("ended", () => {
+    toggleBtn.textContent = "\u25B6 Afspelen";
+  });
+})();
 
 /* Enter/Space trigger the active screen's primary action -- handy for live play. */
 const primaryActionByScreen = {
   start: startQuiz,
   "round-intro": startRound,
   question: nextQuestion,
+  "decade-intro": continueFromDecade,
   "round-end": continueFromRoundEnd,
   review: reviewNext,
   end: restartQuiz,
