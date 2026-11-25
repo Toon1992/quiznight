@@ -471,9 +471,146 @@ const QUIZ = {
       id: "round-5",
       kind: "round",
       number: 5,
-      title: "Ronde 5",
-      subtitle: "",
-      questions: [],
+      title: "We Didn't Start the Fire",
+      subtitle: "Van de jaren '50 tot de jaren '20 -- twee vragen per decennium.",
+      questions: [
+        {
+          question:
+            "In 1954 brak een Britse atleet als eerste de mythische grens van de mijl onder de 4 minuten. Wie was dit?",
+          options: ["Roger Bannister", "Jesse Owens", "Emil Zátopek", "Chris Chataway"],
+          answer: "Roger Bannister",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "In 1956 escaleerde een conflict tussen Egypte enerzijds en Groot-Brittannië, Frankrijk en Israël anderzijds over een strategisch scheepvaartkanaal. Om welk kanaal ging het?",
+          options: ["Suezkanaal", "Panamakanaal", "Kielkanaal", "Corinthekanaal"],
+          answer: "Suezkanaal",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "In oktober 1962 stonden de VS en de Sovjet-Unie op de rand van een kernoorlog door de plaatsing van Sovjetraketten op een Caribisch eiland. Welk eiland?",
+          options: ["Cuba", "Jamaica", "Puerto Rico", "Haïti"],
+          answer: "Cuba",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Op welk legendarisch festival in de staat New York trad in augustus 1969 onder meer Jimi Hendrix op voor een half miljoen bezoekers?",
+          options: [
+            "Woodstock",
+            "Monterey Pop Festival",
+            "Isle of Wight Festival",
+            "Altamont Free Concert",
+          ],
+          answer: "Woodstock",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke film van Steven Spielberg uit 1975, over een gigantische haai, wordt vaak gezien als de eerste echte Hollywood-blockbuster?",
+          options: ["Jaws", "Close Encounters of the Third Kind", "E.T.", "Duel"],
+          answer: "Jaws",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Wie werd in 1979 de eerste vrouwelijke premier van het Verenigd Koninkrijk?",
+          options: ["Margaret Thatcher", "Golda Meir", "Indira Gandhi", "Angela Merkel"],
+          answer: "Margaret Thatcher",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Tijdens het WK voetbal van 1986 in Mexico scoorde Diego Maradona een van de beroemdste doelpunten ooit, na zowat het hele veld afgelegd te hebben. Tegen welk land was dat?",
+          options: ["Engeland", "Duitsland", "Brazilië", "Italië"],
+          answer: "Engeland",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "In 1986 explodeerde kort na de lancering een Amerikaanse spaceshuttle, met het verlies van alle zeven bemanningsleden. Hoe heette deze shuttle?",
+          options: ["Challenger", "Columbia", "Discovery", "Atlantis"],
+          answer: "Challenger",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "In 1991 maakte een Britse wetenschapper het World Wide Web publiek toegankelijk. Wie was deze uitvinder?",
+          options: ["Tim Berners-Lee", "Vint Cerf", "Marc Andreessen", "Bill Gates"],
+          answer: "Tim Berners-Lee",
+          points: 1,
+          image: null,
+        },
+        {
+          question: "Welke Amerikaanse grunge-zanger van Nirvana overleed in 1994?",
+          options: ["Kurt Cobain", "Chris Cornell", "Scott Weiland", "Layne Staley"],
+          answer: "Kurt Cobain",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke Amerikaanse president startte in 2003 de invasie van Irak, op zoek naar massavernietigingswapens die nooit gevonden werden?",
+          options: ["George W. Bush", "Bill Clinton", "Barack Obama", "George H.W. Bush"],
+          answer: "George W. Bush",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Tijdens de Olympische Spelen van 2008 in Peking won welke Amerikaanse zwemmer een record van acht gouden medailles op één editie?",
+          options: ["Michael Phelps", "Mark Spitz", "Ryan Lochte", "Ian Thorpe"],
+          answer: "Michael Phelps",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "In 2010 ontstond in Tunesië een golf van opstanden tegen autoritaire regimes die zich over de hele Arabische regio verspreidde. Hoe wordt deze periode genoemd?",
+          options: [
+            "De Arabische Lente",
+            "De Jasmijnrevolutie",
+            "De Perzische Opstand",
+            "De Koude Herfst",
+          ],
+          answer: "De Arabische Lente",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke Zuid-Koreaanse film won in 2020 als eerste niet-Engelstalige film de Oscar voor Beste Film?",
+          options: ["Parasite", "Oldboy", "Train to Busan", "The Handmaiden"],
+          answer: "Parasite",
+          points: 1,
+          image: null,
+        },
+        {
+          question: "Wie werd in januari 2021 beëdigd als 46e president van de Verenigde Staten?",
+          options: ["Joe Biden", "Donald Trump", "Kamala Harris", "Mike Pence"],
+          answer: "Joe Biden",
+          points: 1,
+          image: null,
+        },
+        {
+          question:
+            "Welke Amerikaanse popzangeres brak in 2023-2024 record na record met haar 'The Eras Tour', de best verkopende concerttour ooit?",
+          options: ["Taylor Swift", "Beyoncé", "Adele", "Ariana Grande"],
+          answer: "Taylor Swift",
+          points: 1,
+          image: null,
+        },
+      ],
     },
   ],
 };
