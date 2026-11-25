@@ -475,20 +475,40 @@ const QUIZ = {
       subtitle: "Van de jaren '50 tot de jaren '20 -- twee vragen per decennium.",
       questions: [
         {
+          question: "Welke nummer 1-hit was dit, en van welke artiest?",
+          decadeLabel: "Jaren '50",
+          options: null,
+          answer: "Rock Around the Clock -- Bill Haley & His Comets",
+          points: 1,
+          image: null,
+          audio: "audio/decades/50s.m4a",
+          autoplay: true,
+        },
+        {
           question:
-            "In 1954 brak een Britse atleet als eerste de mythische grens van de mijl onder de 4 minuten. Wie was dit?",
-          options: ["Roger Bannister", "Jesse Owens", "Emil Zátopek", "Chris Chataway"],
-          answer: "Roger Bannister",
+            "In 1953 overleed de Sovjetleider die de Sovjet-Unie decennialang met harde hand had geregeerd. Wie was dit?",
+          options: ["Jozef Stalin", "Vladimir Lenin", "Nikita Chroesjtsjov", "Leonid Brezjnev"],
+          answer: "Jozef Stalin",
           points: 1,
           image: null,
         },
         {
           question:
-            "In 1956 escaleerde een conflict tussen Egypte enerzijds en Groot-Brittannië, Frankrijk en Israël anderzijds over een strategisch scheepvaartkanaal. Om welk kanaal ging het?",
-          options: ["Suezkanaal", "Panamakanaal", "Kielkanaal", "Corinthekanaal"],
-          answer: "Suezkanaal",
+            "Welk West-Duits voetbalelftal verraste in 1954 de wereld door tegen alle verwachtingen in wereldkampioen te worden, een moment dat bekend staat als 'Das Wunder von Bern'?",
+          options: ["West-Duitsland", "Hongarije", "Brazilië", "Uruguay"],
+          answer: "West-Duitsland",
           points: 1,
           image: null,
+        },
+        {
+          question: "Welke nummer 1-hit was dit, en van welke artiest?",
+          decadeLabel: "Jaren '60",
+          options: null,
+          answer: "I Want to Hold Your Hand -- The Beatles",
+          points: 1,
+          image: null,
+          audio: "audio/decades/60s.m4a",
+          autoplay: true,
         },
         {
           question:
@@ -512,6 +532,16 @@ const QUIZ = {
           image: null,
         },
         {
+          question: "Welke nummer 1-hit was dit, en van welke artiest?",
+          decadeLabel: "Jaren '70",
+          options: null,
+          answer: "Stayin' Alive -- Bee Gees",
+          points: 1,
+          image: null,
+          audio: "audio/decades/70s.m4a",
+          autoplay: true,
+        },
+        {
           question:
             "Welke film van Steven Spielberg uit 1975, over een gigantische haai, wordt vaak gezien als de eerste echte Hollywood-blockbuster?",
           options: ["Jaws", "Close Encounters of the Third Kind", "E.T.", "Duel"],
@@ -526,6 +556,16 @@ const QUIZ = {
           answer: "Margaret Thatcher",
           points: 1,
           image: null,
+        },
+        {
+          question: "Welke nummer 1-hit was dit, en van welke artiest?",
+          decadeLabel: "Jaren '80",
+          options: null,
+          answer: "Billie Jean -- Michael Jackson",
+          points: 1,
+          image: null,
+          audio: "audio/decades/80s.m4a",
+          autoplay: true,
         },
         {
           question:
@@ -544,6 +584,16 @@ const QUIZ = {
           image: null,
         },
         {
+          question: "Welke nummer 1-hit was dit, en van welke artiest?",
+          decadeLabel: "Jaren '90",
+          options: null,
+          answer: "I Will Always Love You -- Whitney Houston",
+          points: 1,
+          image: null,
+          audio: "audio/decades/90s.m4a",
+          autoplay: true,
+        },
+        {
           question:
             "In 1991 maakte een Britse wetenschapper het World Wide Web publiek toegankelijk. Wie was deze uitvinder?",
           options: ["Tim Berners-Lee", "Vint Cerf", "Marc Andreessen", "Bill Gates"],
@@ -557,6 +607,16 @@ const QUIZ = {
           answer: "Kurt Cobain",
           points: 1,
           image: null,
+        },
+        {
+          question: "Welke nummer 1-hit was dit, en van welke artiest?",
+          decadeLabel: "Jaren '00",
+          options: null,
+          answer: "Crazy in Love -- Beyoncé",
+          points: 1,
+          image: null,
+          audio: "audio/decades/00s.m4a",
+          autoplay: true,
         },
         {
           question:
@@ -573,6 +633,16 @@ const QUIZ = {
           answer: "Michael Phelps",
           points: 1,
           image: null,
+        },
+        {
+          question: "Welke nummer 1-hit was dit, en van welke artiest?",
+          decadeLabel: "Jaren '10",
+          options: null,
+          answer: "Uptown Funk -- Mark Ronson ft. Bruno Mars",
+          points: 1,
+          image: null,
+          audio: "audio/decades/10s.m4a",
+          autoplay: true,
         },
         {
           question:
@@ -594,6 +664,16 @@ const QUIZ = {
           answer: "Parasite",
           points: 1,
           image: null,
+        },
+        {
+          question: "Welke nummer 1-hit was dit, en van welke artiest?",
+          decadeLabel: "Jaren '20",
+          options: null,
+          answer: "Blinding Lights -- The Weeknd",
+          points: 1,
+          image: null,
+          audio: "audio/decades/20s.m4a",
+          autoplay: true,
         },
         {
           question: "Wie werd in januari 2021 beëdigd als 46e president van de Verenigde Staten?",

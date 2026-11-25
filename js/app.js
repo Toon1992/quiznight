@@ -137,6 +137,14 @@ function renderQuestion() {
       : `${question.points} ${question.points === 1 ? "punt" : "punten"}`;
   document.getElementById("question-text").textContent = question.question;
 
+  const decadeLabelEl = document.getElementById("question-decade-label");
+  if (question.decadeLabel) {
+    decadeLabelEl.textContent = question.decadeLabel;
+    decadeLabelEl.classList.remove("hidden");
+  } else {
+    decadeLabelEl.classList.add("hidden");
+  }
+
   const img = document.getElementById("question-image");
   if (question.image) {
     img.src = question.image;
@@ -153,6 +161,11 @@ function renderQuestion() {
     audioPlayer.src = question.audio;
     audioPlayer.currentTime = 0;
     audioWrap.classList.remove("hidden");
+    if (question.autoplay) {
+      // Browsers may block autoplay-with-sound until the host has interacted
+      // with the page at least once -- the manual play button is the fallback.
+      audioPlayer.play().catch(() => {});
+    }
   } else {
     audioWrap.classList.add("hidden");
     audioPlayer.removeAttribute("src");
@@ -307,6 +320,14 @@ function renderReviewQuestion() {
   document.getElementById("review-progress").textContent =
     `Antwoord ${state.reviewIndex + 1}/${round.questions.length}`;
   document.getElementById("review-question-text").textContent = question.question;
+
+  const reviewDecadeLabelEl = document.getElementById("review-decade-label");
+  if (question.decadeLabel) {
+    reviewDecadeLabelEl.textContent = question.decadeLabel;
+    reviewDecadeLabelEl.classList.remove("hidden");
+  } else {
+    reviewDecadeLabelEl.classList.add("hidden");
+  }
 
   const img = document.getElementById("review-image");
   if (question.image) {
