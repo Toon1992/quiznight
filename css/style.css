@@ -42,6 +42,13 @@ html, body {
   animation: fw-burst 1.7s ease-out infinite;
 }
 
+#bg-fx .firework-big {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 10px 2px currentColor;
+  animation: fw-burst 2.1s ease-out infinite;
+}
+
 @keyframes fw-burst {
   0%   { transform: scale(0) translate(0, 0); opacity: 1; }
   65%  { opacity: 1; }
@@ -590,6 +597,15 @@ html, body {
   box-shadow: 0 0 80px rgba(80, 255, 170, 0.35), 0 20px 60px rgba(0, 0, 0, 0.6);
 }
 .screen-decade.theme-20s .decade-title { background: linear-gradient(90deg, #50ffaa, #6a7bff, #a050ff); -webkit-background-clip: text; background-clip: text; }
+
+.screen-end-finale { background: radial-gradient(circle at 50% 20%, rgba(255, 215, 0, 0.35), transparent 60%); }
+.card-end {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 110, 174, 0.18) 50%, rgba(111, 215, 255, 0.2));
+  border-color: #ffd700;
+  box-shadow: 0 0 100px rgba(255, 215, 0, 0.4), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.card-end .decade-title { background: linear-gradient(90deg, #ffd700, #ff6fae, #6fd7ff); -webkit-background-clip: text; background-clip: text; }
+.card-end .decade-emoji { font-size: 3rem; animation: decade-bounce 1.2s ease-in-out infinite; }
 
 @media (max-width: 560px) {
   .card {

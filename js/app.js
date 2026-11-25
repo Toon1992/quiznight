@@ -86,7 +86,7 @@ function renderScreenByName(name) {
       renderReviewQuestion();
       break;
     case "end":
-      showScreen("end");
+      renderEnd();
       break;
     default:
       break;
@@ -448,8 +448,13 @@ function nextRound() {
     state.questionIndex = 0;
     renderRoundIntro();
   } else {
-    showScreen("end");
+    renderEnd();
   }
+}
+
+function renderEnd() {
+  showScreen("end");
+  if (window.triggerFireworksFinale) window.triggerFireworksFinale();
 }
 
 /* ---------- round start ---------- */
