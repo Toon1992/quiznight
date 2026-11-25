@@ -599,6 +599,7 @@ html, body {
 .screen-decade.theme-20s .decade-title { background: linear-gradient(90deg, #50ffaa, #6a7bff, #a050ff); -webkit-background-clip: text; background-clip: text; }
 
 .screen-end-finale { background: radial-gradient(circle at 50% 20%, rgba(255, 215, 0, 0.35), transparent 60%); }
+#decade-yt-player { position: absolute; width: 2px; height: 2px; opacity: 0; overflow: hidden; pointer-events: none; }
 .card-end {
   background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 110, 174, 0.18) 50%, rgba(111, 215, 255, 0.2));
   border-color: #ffd700;
