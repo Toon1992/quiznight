@@ -579,7 +579,7 @@ const QUIZ = {
         },
         {
           question:
-            "Welke film van Steven Spielberg uit 1975, over een gigantische haai, wordt vaak gezien als de eerste echte Hollywood-blockbuster?",
+            "Welke film van Steven Spielberg uit 1975 wordt vaak gezien als de eerste echte Hollywood-blockbuster?",
           options: ["Jaws", "Close Encounters of the Third Kind", "E.T.", "Duel"],
           answer: "Jaws",
           points: 1,

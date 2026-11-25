@@ -252,10 +252,12 @@ function renderDecadeIntro(decade) {
   audio.pause();
   audio.src = decade.audio || "";
   audio.currentTime = 0;
-  toggleBtn.textContent = "\u25B6 Afspelen";
+  toggleBtn.textContent = "\u25B6";
+  toggleBtn.setAttribute("aria-label", "Afspelen");
 
   showScreen("decade-intro");
   armDelayedButton("btn-decade-next");
+  armDelayedButton("btn-decade-toggle", 1000);
 
   if (decade.audio) {
     // Browsers may block autoplay-with-sound until the host has interacted
@@ -551,13 +553,16 @@ document.getElementById("btn-decade-next").addEventListener("click", continueFro
   const audio = document.getElementById("decade-audio-player");
   const toggleBtn = document.getElementById("btn-decade-toggle");
   audio.addEventListener("play", () => {
-    toggleBtn.textContent = "\u25A0 Stop";
+    toggleBtn.textContent = "\u25A0";
+    toggleBtn.setAttribute("aria-label", "Stop");
   });
   audio.addEventListener("pause", () => {
-    toggleBtn.textContent = "\u25B6 Afspelen";
+    toggleBtn.textContent = "\u25B6";
+    toggleBtn.setAttribute("aria-label", "Afspelen");
   });
   audio.addEventListener("ended", () => {
-    toggleBtn.textContent = "\u25B6 Afspelen";
+    toggleBtn.textContent = "\u25B6";
+    toggleBtn.setAttribute("aria-label", "Afspelen");
   });
 })();
 
