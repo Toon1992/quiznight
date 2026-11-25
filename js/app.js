@@ -305,10 +305,6 @@ function renderDecadeIntro(decade) {
   showScreen("decade-intro");
   armDelayedButton("btn-decade-next");
   armDelayedButton("btn-decade-toggle", 1000);
-
-  if (currentDecadeYoutubeId) {
-    startDecadeYoutube(currentDecadeYoutubeId);
-  }
 }
 
 function toggleDecadeAudio() {
