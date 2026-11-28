@@ -162,9 +162,6 @@ async function loadAndRender() {
       if (q.matchImages && q.matchImages.length) {
         html += `<p class="q-media">Koppel-afbeeldingen: ${q.matchImages.map((m) => esc(m.label)).join(", ")}</p>`;
       }
-      if (q.image) {
-        html += `<p class="q-media">Afbeelding: ${esc(q.image)}</p>`;
-      }
       if (q.audio) {
         html += `<p class="q-media">Audiofragment: ${esc(q.audio)}</p>`;
       }
