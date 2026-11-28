@@ -175,9 +175,9 @@ const QUIZ = {
           image: null,
         },
         {
-          question: "Tot hoeveel jaar cel werd de Britse komiek Russell Brand deze maand veroordeeld voor verkrachting en aanranding?",
+          question: "Welke Britse komiek werd deze maand veroordeeld voor verkrachting en aanranding, en kreeg daarvoor 10 jaar en 6 maanden cel?",
           options: null,
-          answer: "10 jaar en 6 maanden",
+          answer: "Russell Brand",
           points: 1,
           image: null,
         },
