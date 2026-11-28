@@ -455,7 +455,7 @@ const QUIZ = {
           answer: "Se7en",
           points: 1,
           image: null,
-          audio: "audio/seven.mp3",
+          audio: "audio/seven_v2.mp3",
         },
         {
           question: "Uit welke film komt dit geluidsfragment?",
