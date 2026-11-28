@@ -281,7 +281,7 @@ const QUIZ = {
         },
         {
           question:
-            "Hoe heet het krachtige, nog beperkt beschikbare Anthropic AI-model dat in maart 2026 uitlekte en dat speciaal gemaakt is om softwarekwetsbaarheden op te sporen, ingezet via 'Project Glasswing'?",
+            "Hoe heet het krachtige, nog beperkt beschikbare Anthropic AI-model dat in maart 2026 uitlekte en dat speciaal gemaakt is om softwarekwetsbaarheden op te sporen?",
           options: null,
           answer: "Claude Mythos",
           points: 1,
