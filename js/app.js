@@ -107,18 +107,44 @@ function goBack() {
 const NEXT_BUTTON_DELAY_MS = 3000;
 const pendingButtonTimers = {};
 
-function armDelayedButton(btnId, delayMs = NEXT_BUTTON_DELAY_MS) {
+function armDelayedButton(btnId, delayMs = NEXT_BUTTON_DELAY_MS, options = {}) {
   const btn = document.getElementById(btnId);
   if (!btn) return;
-  if (pendingButtonTimers[btnId]) clearTimeout(pendingButtonTimers[btnId]);
+  const showCountdown = options.showCountdown !== false;
+
+  if (pendingButtonTimers[btnId]) {
+    clearTimeout(pendingButtonTimers[btnId].timeout);
+    clearInterval(pendingButtonTimers[btnId].interval);
+  }
+  if (!btn.dataset.originalLabel) {
+    btn.dataset.originalLabel = btn.textContent;
+  }
+  const originalLabel = btn.dataset.originalLabel;
+
   if (typeof SKIP_DELAY !== "undefined" && SKIP_DELAY) {
+    btn.textContent = originalLabel;
     btn.disabled = false;
     return;
   }
+
   btn.disabled = true;
-  pendingButtonTimers[btnId] = setTimeout(() => {
+  let remaining = Math.ceil(delayMs / 1000);
+  if (showCountdown) btn.textContent = `${originalLabel} (${remaining})`;
+
+  const interval = showCountdown
+    ? setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) btn.textContent = `${originalLabel} (${remaining})`;
+      }, 1000)
+    : null;
+
+  const timeout = setTimeout(() => {
+    if (interval) clearInterval(interval);
+    btn.textContent = originalLabel;
     btn.disabled = false;
   }, delayMs);
+
+  pendingButtonTimers[btnId] = { timeout, interval };
 }
 
 /* ---------- round intro ---------- */
@@ -261,7 +287,7 @@ function renderDecadeIntro(decade) {
 
   showScreen("decade-intro");
   armDelayedButton("btn-decade-next");
-  armDelayedButton("btn-decade-toggle", 1000);
+  armDelayedButton("btn-decade-toggle", 1000, { showCountdown: false });
 
   if (decade.audio) {
     // Browsers may block autoplay-with-sound until the host has interacted
