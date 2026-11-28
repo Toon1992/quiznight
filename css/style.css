@@ -34,6 +34,46 @@ html, body {
   overflow: hidden;
 }
 
+/* ---------- festive side decoration (echoes the poster's photographic border) ---------- */
+
+.side-deco {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 64px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0 14px, transparent 14px 28px),
+    linear-gradient(180deg, #8c1d1d, #6e1414);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+.side-deco::before,
+.side-deco::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle at 35% 30%, #ffe9a0, #4fae79 60%, #1f5436);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(79, 174, 121, 0.5);
+}
+
+.side-deco::before { top: 14%; }
+.side-deco::after { top: 58%; }
+
+.side-deco-left { left: 0; }
+.side-deco-right { right: 0; }
+
+@media (max-width: 1100px) {
+  .side-deco {
+    display: none;
+  }
+}
+
 #bg-fx .firework {
   position: absolute;
   width: 4px;
@@ -113,6 +153,7 @@ html, body {
 
 .card {
   width: 100%;
+  min-height: 300px;
   background: var(--card);
   border: 2px dashed var(--card-border);
   border-radius: var(--radius);
@@ -120,6 +161,11 @@ html, body {
   padding: 48px 40px;
   text-align: center;
   backdrop-filter: blur(6px);
+}
+
+.card-question,
+.card-review {
+  min-height: 360px;
 }
 
 .card-question {
