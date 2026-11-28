@@ -539,7 +539,7 @@ function restartQuiz() {
 
 function jumpToRound(index, questionIndex) {
   if (index < 0 || index >= QUIZ.rounds.length) return;
-  pushHistory();
+  pushNaturalHistoryTo(index, questionIndex);
   state.roundIndex = index;
   state.questionIndex = 0;
   document.getElementById("quiz-title").textContent = QUIZ.title;
@@ -560,6 +560,44 @@ function jumpToRound(index, questionIndex) {
     goToQuestionOrDecade(questionIndex);
   } else {
     renderRoundIntro();
+  }
+}
+
+/* Rebuilds the undo stack as if the host had played through normally up to
+ * (targetRoundIndex, targetQuestionIndex), instead of just remembering
+ * whatever screen happened to be active before the URL jump -- so "Vorige"
+ * from a deep-linked spot walks back one natural step at a time (previous
+ * question/decade/round-end/review/...), not straight back to the start. */
+function pushNaturalHistoryTo(targetRoundIndex, targetQuestionIndex) {
+  navHistory.length = 0;
+  navHistory.push({ screen: "start", roundIndex: 0, questionIndex: 0, reviewIndex: 0 });
+
+  for (let r = 0; r <= targetRoundIndex; r++) {
+    const round = QUIZ.rounds[r];
+    const isTargetRound = r === targetRoundIndex;
+    navHistory.push({ screen: "round-intro", roundIndex: r, questionIndex: 0, reviewIndex: 0 });
+
+    const qCount = round.questions ? round.questions.length : 0;
+    const walkUpTo = isTargetRound
+      ? targetQuestionIndex != null && targetQuestionIndex >= 0 && targetQuestionIndex < qCount
+        ? targetQuestionIndex
+        : 0
+      : qCount;
+
+    for (let q = 0; q < walkUpTo; q++) {
+      const decade = decadeBefore(round, q);
+      if (decade) {
+        navHistory.push({ screen: "decade-intro", roundIndex: r, questionIndex: q, reviewIndex: 0 });
+      }
+      navHistory.push({ screen: "question", roundIndex: r, questionIndex: q, reviewIndex: 0 });
+    }
+
+    if (!isTargetRound && round.kind !== "tiebreaker" && qCount > 0) {
+      navHistory.push({ screen: "round-end", roundIndex: r, questionIndex: qCount - 1, reviewIndex: 0 });
+      for (let q = 0; q < qCount; q++) {
+        navHistory.push({ screen: "review", roundIndex: r, questionIndex: qCount - 1, reviewIndex: q });
+      }
+    }
   }
 }
 
