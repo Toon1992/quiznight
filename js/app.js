@@ -131,29 +131,26 @@ function armDelayedButton(btnId, delayMs = NEXT_BUTTON_DELAY_MS, options = {}) {
   const originalLabel = btn.dataset.originalLabel;
 
   if (typeof SKIP_DELAY !== "undefined" && SKIP_DELAY) {
-    if (showCountdown) btn.textContent = originalLabel;
+    if (showCountdown) btn.innerHTML = originalLabel;
     btn.disabled = false;
     return;
   }
 
   btn.disabled = true;
-  let remaining = Math.ceil(delayMs / 1000);
-  if (showCountdown) btn.textContent = `${originalLabel} (${remaining})`;
-
-  const interval = showCountdown
-    ? setInterval(() => {
-        remaining -= 1;
-        if (remaining > 0) btn.textContent = `${originalLabel} (${remaining})`;
-      }, 1000)
-    : null;
+  if (showCountdown) {
+    btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span>';
+    btn.setAttribute("aria-label", `${originalLabel} -- nog even wachten`);
+  }
 
   const timeout = setTimeout(() => {
-    if (interval) clearInterval(interval);
-    if (showCountdown) btn.textContent = originalLabel;
+    if (showCountdown) {
+      btn.innerHTML = originalLabel;
+      btn.removeAttribute("aria-label");
+    }
     btn.disabled = false;
   }, delayMs);
 
-  pendingButtonTimers[btnId] = { timeout, interval };
+  pendingButtonTimers[btnId] = { timeout, interval: null };
 }
 
 /* ---------- round intro ---------- */
