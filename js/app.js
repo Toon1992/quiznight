@@ -18,6 +18,15 @@ const state = {
 const navHistory = [];
 
 const screens = {};
+
+/* Crisp SVG play/pause icons for the icon-only toggle buttons (decade audio,
+ * question/review sound fragments) -- a plain unicode glyph (e.g. "▶")
+ * renders squished/off-center depending on the font, an inline SVG always
+ * looks right. */
+const ICON_PLAY_SVG =
+  '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const ICON_PAUSE_SVG =
+  '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>';
 document.querySelectorAll(".screen").forEach((el) => {
   screens[el.dataset.screen] = el;
 });
@@ -116,13 +125,13 @@ function armDelayedButton(btnId, delayMs = NEXT_BUTTON_DELAY_MS, options = {}) {
     clearTimeout(pendingButtonTimers[btnId].timeout);
     clearInterval(pendingButtonTimers[btnId].interval);
   }
-  if (!btn.dataset.originalLabel) {
+  if (showCountdown && !btn.dataset.originalLabel) {
     btn.dataset.originalLabel = btn.textContent;
   }
   const originalLabel = btn.dataset.originalLabel;
 
   if (typeof SKIP_DELAY !== "undefined" && SKIP_DELAY) {
-    btn.textContent = originalLabel;
+    if (showCountdown) btn.textContent = originalLabel;
     btn.disabled = false;
     return;
   }
@@ -140,7 +149,7 @@ function armDelayedButton(btnId, delayMs = NEXT_BUTTON_DELAY_MS, options = {}) {
 
   const timeout = setTimeout(() => {
     if (interval) clearInterval(interval);
-    btn.textContent = originalLabel;
+    if (showCountdown) btn.textContent = originalLabel;
     btn.disabled = false;
   }, delayMs);
 
@@ -190,7 +199,7 @@ function renderQuestion() {
     audioPlayer.src = question.audio;
     audioPlayer.currentTime = 0;
     audioWrap.classList.remove("hidden");
-    document.getElementById("btn-play-audio").innerHTML = "&#9658;";
+    document.getElementById("btn-play-audio").innerHTML = ICON_PLAY_SVG;
     document.getElementById("btn-play-audio").setAttribute("aria-label", "Afspelen");
     if (question.autoplay) {
       // Browsers may block autoplay-with-sound until the host has interacted
@@ -284,7 +293,7 @@ function renderDecadeIntro(decade) {
   audio.pause();
   audio.src = decade.audio || "";
   audio.currentTime = 0;
-  toggleBtn.textContent = "\u25B6";
+  toggleBtn.innerHTML = ICON_PLAY_SVG;
   toggleBtn.setAttribute("aria-label", "Afspelen");
 
   showScreen("decade-intro");
@@ -427,7 +436,7 @@ function renderReviewQuestion() {
     reviewAudioPlayer.src = question.audio;
     reviewAudioPlayer.currentTime = 0;
     reviewAudioWrap.classList.remove("hidden");
-    document.getElementById("btn-review-play-audio").innerHTML = "&#9658;";
+    document.getElementById("btn-review-play-audio").innerHTML = ICON_PLAY_SVG;
     document.getElementById("btn-review-play-audio").setAttribute("aria-label", "Afspelen");
   } else {
     reviewAudioWrap.classList.add("hidden");
@@ -660,11 +669,11 @@ function setupAudioToggle(toggleBtnId, audioId) {
     }
   });
   const setPlaying = () => {
-    btn.innerHTML = "&#10074;&#10074;";
+    btn.innerHTML = ICON_PAUSE_SVG;
     btn.setAttribute("aria-label", "Stop");
   };
   const setStopped = () => {
-    btn.innerHTML = "&#9658;";
+    btn.innerHTML = ICON_PLAY_SVG;
     btn.setAttribute("aria-label", "Afspelen");
   };
   audio.addEventListener("play", setPlaying);
@@ -680,15 +689,15 @@ document.getElementById("btn-decade-next").addEventListener("click", continueFro
   const audio = document.getElementById("decade-audio-player");
   const toggleBtn = document.getElementById("btn-decade-toggle");
   audio.addEventListener("play", () => {
-    toggleBtn.textContent = "\u25A0";
+    toggleBtn.innerHTML = ICON_PAUSE_SVG;
     toggleBtn.setAttribute("aria-label", "Stop");
   });
   audio.addEventListener("pause", () => {
-    toggleBtn.textContent = "\u25B6";
+    toggleBtn.innerHTML = ICON_PLAY_SVG;
     toggleBtn.setAttribute("aria-label", "Afspelen");
   });
   audio.addEventListener("ended", () => {
-    toggleBtn.textContent = "\u25B6";
+    toggleBtn.innerHTML = ICON_PLAY_SVG;
     toggleBtn.setAttribute("aria-label", "Afspelen");
   });
 })();
