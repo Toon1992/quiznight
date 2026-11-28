@@ -287,7 +287,7 @@ function continueFromDecade() {
 
 /* ---------- round end (shown after the last question, before the answers) ---------- */
 
-const ROUND_END_SECONDS = 10;
+const ROUND_END_SECONDS = 3;
 const ROUND_END_RING_CIRCUMFERENCE = 2 * Math.PI * 52;
 let roundEndTimer = null;
 
