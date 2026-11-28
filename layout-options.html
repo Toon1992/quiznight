@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiznight -- Layout-opties (vergelijking)</title>
+<style>
+  :root {
+    /* one shared Christmas palette for every layout below -- the thing
+       being compared here is STRUCTURE/COMPOSITION, not color. */
+    --bg-deep: #0b1f12;
+    --bg-mid: #163a22;
+    --cream: #f7efdc;
+    --gold: #e3c06a;
+    --crimson: #b5302f;
+    --pine: #1c3a24;
+    --ink: #2a2015;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #101114;
+    color: #eee;
+  }
+
+  #picker {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 14px 18px;
+    background: #0c0d10;
+    border-bottom: 1px solid #2a2b31;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  #picker button {
+    font-family: inherit;
+    font-size: 0.82rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #383943;
+    background: #1c1d22;
+    color: #cfd0d6;
+    cursor: pointer;
+  }
+  #picker button.active {
+    background: #eee; color: #111; border-color: #eee; font-weight: 600;
+  }
+  #meta {
+    padding: 10px 18px 0;
+    color: #9a9ba3;
+    font-size: 0.85rem;
+    max-width: 900px;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  #meta b { color: #eee; }
+
+  #stage {
+    min-height: 760px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 50px 24px 90px;
+    position: relative;
+    overflow: hidden;
+  }
+  .layout { }
+
+  .q-title { font-size: 1.3rem; line-height: 1.35; margin: 0 0 16px; color: var(--ink); }
+  .q-meta { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.65; margin: 0 0 10px; }
+  .q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .q-opt { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 0.85rem; padding: 10px 8px; border-radius: 8px; text-align: center; }
+  .q-nav { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+  .q-btn { font-family: -apple-system, 'Segoe UI', sans-serif; font-weight: 600; font-size: 0.85rem; padding: 10px 20px; border-radius: 999px; border: none; cursor: default; }
+
+  /* ================= 1. Floating Card (baseline) ================= */
+  #l-card { background: radial-gradient(circle at 50% 0%, var(--bg-mid), var(--bg-deep) 70%); border-radius: 24px; padding: 60px 24px; }
+  #l-card .box {
+    width: 380px; margin: 0 auto; padding: 36px 32px; border-radius: 20px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(227,192,106,0.3);
+    text-align: center;
+  }
+  #l-card .q-title, #l-card .q-meta { color: var(--cream); text-align: center; }
+  #l-card .q-opt { background: rgba(255,255,255,0.06); color: var(--cream); border: 1px solid rgba(227,192,106,0.2); }
+  #l-card .q-btn { background: var(--gold); color: var(--ink); }
+
+  /* ================= 2. Ornament Frame ================= */
+  #l-frame { background: linear-gradient(180deg, #0f2416, #06120a 70%); padding: 70px 24px; }
+  #l-frame .frame-outer {
+    width: 420px; margin: 0 auto; padding: 14px;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    position: relative;
+  }
+  #l-frame .frame-outer::before, #l-frame .frame-outer::after,
+  #l-frame .corner-tl, #l-frame .corner-br { content: ""; }
+  #l-frame .corner { position: absolute; font-size: 1.4rem; color: var(--gold); }
+  #l-frame .corner.tl { top: -14px; left: -10px; }
+  #l-frame .corner.tr { top: -14px; right: -10px; transform: scaleX(-1); }
+  #l-frame .corner.bl { bottom: -14px; left: -10px; transform: scaleY(-1); }
+  #l-frame .corner.br { bottom: -14px; right: -10px; transform: scale(-1,-1); }
+  #l-frame .inner { border: 1px solid rgba(227,192,106,0.4); padding: 30px 26px; text-align: center; }
+  #l-frame .q-title, #l-frame .q-meta { color: var(--cream); }
+  #l-frame .q-opt { background: rgba(227,192,106,0.08); color: var(--cream); border: 1px solid rgba(227,192,106,0.25); }
+  #l-frame .q-btn { background: var(--crimson); color: var(--cream); }
+
+  /* ================= 3. Ticket Stub ================= */
+  #l-ticket { background: linear-gradient(180deg, #16321d, #081108 70%); padding: 70px 24px; }
+  #l-ticket .ticket { width: 440px; margin: 0 auto; display: flex; background: var(--cream); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+  #l-ticket .stub { width: 90px; background: var(--crimson); color: var(--cream); display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; text-orientation: mixed; font-family: -apple-system, 'Segoe UI', sans-serif; font-weight: 700; letter-spacing: 0.1em; position: relative; }
+  #l-ticket .stub::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 0; border-right: 2px dashed rgba(255,255,255,0.5); }
+  #l-ticket .main { flex: 1; padding: 28px 24px; text-align: left; }
+  #l-ticket .q-opt { background: #eadfc2; color: var(--ink); }
+  #l-ticket .q-btn { background: var(--pine); color: var(--cream); }
+  #l-ticket .q-nav { justify-content: flex-start; }
+
+  /* ================= 4. Ribbon Banner ================= */
+  #l-ribbon { background: radial-gradient(circle at 50% 10%, #1c3a24, #081108 75%); padding: 90px 24px 70px; }
+  #l-ribbon .box { width: 380px; margin: 0 auto; position: relative; padding: 40px 30px 30px; border-radius: 14px; background: var(--cream); text-align: center; }
+  #l-ribbon .ribbon { position: absolute; top: -16px; left: -16px; background: var(--crimson); color: var(--cream); font-family: -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; padding: 8px 18px; transform: rotate(-8deg); border-radius: 4px; box-shadow: 0 6px 12px rgba(0,0,0,0.35); }
+  #l-ribbon .q-title { color: var(--ink); }
+  #l-ribbon .q-opt { background: #eee0bc; color: var(--ink); }
+  #l-ribbon .q-btn { background: var(--crimson); color: var(--cream); }
+
+  /* ================= 5. Polaroid Photo ================= */
+  #l-polaroid { background: linear-gradient(180deg, #132a1a, #060d07 70%); padding: 70px 24px; }
+  #l-polaroid .photo { width: 360px; margin: 0 auto; background: #fff; padding: 18px 18px 54px; border-radius: 2px; box-shadow: 0 25px 45px rgba(0,0,0,0.5); transform: rotate(-1.5deg); position: relative; }
+  #l-polaroid .tape { position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(3deg); width: 90px; height: 26px; background: rgba(227,192,106,0.75); opacity: 0.85; }
+  #l-polaroid .q-title, #l-polaroid .q-meta { color: #333; }
+  #l-polaroid .q-opt { background: #f1f1f1; color: #222; }
+  #l-polaroid .q-btn { background: var(--pine); color: var(--cream); }
+  #l-polaroid .caption { text-align: center; font-family: 'Comic Sans MS', cursive; color: #555; margin-top: 10px; }
+
+  /* ================= 6. Snow Globe ================= */
+  #l-globe { background: radial-gradient(circle at 50% 30%, #14304a, #050b14 75%); padding: 50px 24px 90px; display: flex; flex-direction: column; align-items: center; }
+  #l-globe .globe { width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.1), rgba(255,255,255,0.02)); border: 3px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; position: relative; overflow: hidden; }
+  #l-globe .globe::before { content: "❄"; position: absolute; font-size: 10rem; opacity: 0.05; }
+  #l-globe .base { width: 220px; height: 34px; background: linear-gradient(180deg,#5c3b1e,#2e1c0c); border-radius: 0 0 16px 16px; margin-top: -8px; box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+  #l-globe .q-title, #l-globe .q-meta { color: #eaf3ff; }
+  #l-globe .q-opts { grid-template-columns: 1fr; gap: 6px; }
+  #l-globe .q-opt { background: rgba(255,255,255,0.08); color: #eaf3ff; font-size: 0.75rem; padding: 6px; }
+  #l-globe .q-btn { background: #eaf3ff; color: #14304a; padding: 8px 16px; font-size: 0.75rem; }
+  #l-globe .q-nav { margin-top: 10px; }
+
+  /* ================= 7. Houten Uithangbord ================= */
+  #l-sign { background: linear-gradient(180deg, #1a1410, #0a0806 70%); padding: 80px 24px 70px; }
+  #l-sign .rope { width: 2px; height: 50px; background: #8a7a5c; margin: 0 auto; }
+  #l-sign .plank { width: 400px; margin: -2px auto 0; background: #4a3420; border: 6px solid #2e2010; border-radius: 6px; padding: 30px 28px; text-align: center; box-shadow: 0 25px 40px rgba(0,0,0,0.5); }
+  #l-sign .q-title { font-family: 'Comic Sans MS', cursive; color: #f4ece0; }
+  #l-sign .q-meta { color: #d2b98a; }
+  #l-sign .q-opt { background: rgba(255,255,255,0.08); color: #f4ece0; border: 1px dashed rgba(244,236,224,0.4); }
+  #l-sign .q-btn { background: #c9a35a; color: #2a1c0c; }
+
+  /* ================= 8. Cadeaudoos ================= */
+  #l-gift { background: radial-gradient(circle at 50% 10%, #2a1230, #0c0410 75%); padding: 70px 24px; }
+  #l-gift .box { width: 380px; margin: 0 auto; position: relative; }
+  #l-gift .lid { height: 26px; background: var(--crimson); border-radius: 8px 8px 0 0; position: relative; }
+  #l-gift .lid::after { content: ""; position: absolute; left: 50%; top: -14px; transform: translateX(-50%); width: 36px; height: 36px; background: var(--gold); border-radius: 50%; }
+  #l-gift .body { background: #fff; padding: 34px 28px 28px; border-radius: 0 0 14px 14px; text-align: center; box-shadow: 0 25px 45px rgba(0,0,0,0.45); position: relative; }
+  #l-gift .ribbon-v { position: absolute; top: -26px; bottom: 0; left: 50%; width: 14px; transform: translateX(-50%); background: var(--gold); }
+  #l-gift .q-title, #l-gift .q-meta { color: var(--ink); }
+  #l-gift .q-opt { background: #f3e9d6; color: var(--ink); }
+  #l-gift .q-btn { background: var(--pine); color: var(--cream); }
+
+  /* ================= 9. Kerstkrant (newspaper) ================= */
+  #l-news { background: #0e1b12; padding: 60px 24px; }
+  #l-news .paper { width: 460px; margin: 0 auto; background: var(--cream); padding: 24px 30px 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+  #l-news .masthead { text-align: center; border-bottom: 3px double var(--ink); padding-bottom: 8px; margin-bottom: 16px; font-family: 'Times New Roman', serif; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); font-size: 1rem; }
+  #l-news .cols { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 18px; }
+  #l-news .rule { background: var(--ink); opacity: 0.25; }
+  #l-news .q-title { text-align: left; font-size: 1.05rem; color: var(--ink); }
+  #l-news .q-meta { text-align: left; color: var(--crimson); }
+  #l-news .q-opt { background: transparent; border-bottom: 1px solid rgba(42,32,21,0.25); border-radius: 0; color: var(--ink); text-align: left; padding: 6px 2px; }
+  #l-news .q-opts { grid-template-columns: 1fr; gap: 0; }
+  #l-news .q-btn { background: var(--ink); color: var(--cream); border-radius: 2px; }
+  #l-news .q-nav { justify-content: flex-start; margin-top: 14px; }
+
+  /* ================= 10. Split Diagonal ================= */
+  #l-split { position: relative; min-height: 640px; overflow: hidden; background: #0a0f0a; }
+  #l-split::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--pine) 0 48%, var(--crimson) 48% 52%, #10100c 52% 100%); }
+  #l-split .box { position: relative; z-index: 1; width: 380px; margin: 100px auto 0; background: var(--cream); border-radius: 18px; padding: 34px 28px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+  #l-split .q-title, #l-split .q-meta { color: var(--ink); }
+  #l-split .q-opt { background: #f0e4c8; color: var(--ink); }
+  #l-split .q-btn { background: var(--gold); color: var(--ink); }
+
+  footer {
+    padding: 20px 24px 60px; color: #74757e; font-size: 0.8rem; max-width: 900px;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div id="picker"></div>
+<div id="meta"></div>
+<div id="stage">
+
+  <div class="layout" id="l-card">
+    <div class="box">
+      <p class="q-meta">Ronde 2 -- Vraag 3</p>
+      <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+      <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+      <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid rgba(227,192,106,0.4);color:var(--cream)">Vorige</button><button class="q-btn">Volgende</button></div>
+    </div>
+  </div>
+
+  <div class="layout" id="l-frame">
+    <div class="frame-outer">
+      <span class="corner tl">❆</span><span class="corner tr">❆</span><span class="corner bl">❆</span><span class="corner br">❆</span>
+      <div class="inner">
+        <p class="q-meta">Ronde 2 -- Vraag 3</p>
+        <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+        <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+        <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid rgba(227,192,106,0.4);color:var(--cream)">Vorige</button><button class="q-btn">Volgende</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout" id="l-ticket">
+    <div class="ticket">
+      <div class="stub">RONDE 2</div>
+      <div class="main">
+        <p class="q-meta">Vraag 3/10</p>
+        <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+        <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+        <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid var(--pine);color:var(--pine)">Vorige</button><button class="q-btn">Volgende</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout" id="l-ribbon">
+    <div class="box">
+      <span class="ribbon">Vraag 3/10</span>
+      <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+      <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+      <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid var(--crimson);color:var(--crimson)">Vorige</button><button class="q-btn">Volgende</button></div>
+    </div>
+  </div>
+
+  <div class="layout" id="l-polaroid">
+    <div class="photo">
+      <div class="tape"></div>
+      <p class="q-meta">Ronde 2 -- Vraag 3</p>
+      <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+      <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+      <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid #999;color:#555">Vorige</button><button class="q-btn">Volgende</button></div>
+      <p class="caption">-- kerstquiz 2026 --</p>
+    </div>
+  </div>
+
+  <div class="layout" id="l-globe" data-display="flex">
+    <div class="globe">
+      <div>
+        <p class="q-meta">Vraag 3/10</p>
+        <h2 class="q-title" style="font-size:1rem;">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+        <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+        <div class="q-nav"><button class="q-btn">Volgende</button></div>
+      </div>
+    </div>
+    <div class="base"></div>
+  </div>
+
+  <div class="layout" id="l-sign">
+    <div class="rope"></div>
+    <div class="plank">
+      <p class="q-meta">Ronde 2 -- Vraag 3</p>
+      <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+      <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+      <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid #d2b98a;color:#f4ece0">Vorige</button><button class="q-btn">Volgende</button></div>
+    </div>
+  </div>
+
+  <div class="layout" id="l-gift">
+    <div class="box">
+      <div class="lid"></div>
+      <div class="ribbon-v"></div>
+      <div class="body">
+        <p class="q-meta">Ronde 2 -- Vraag 3</p>
+        <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+        <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+        <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid var(--pine);color:var(--pine)">Vorige</button><button class="q-btn">Volgende</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout" id="l-news">
+    <div class="paper">
+      <div class="masthead">DE GROTE 'DE TRUE' KERSTKRANT</div>
+      <div class="cols">
+        <div>
+          <p class="q-meta">Ronde 2</p>
+          <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+          <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid var(--ink);color:var(--ink)">Vorige</button><button class="q-btn">Volgende</button></div>
+        </div>
+        <div class="rule"></div>
+        <div>
+          <p class="q-meta">Vraag 3/10</p>
+          <div class="q-opts"><div class="q-opt">A. 2005</div><div class="q-opt">B. 2007</div><div class="q-opt">C. 2009</div><div class="q-opt">D. 2011</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout" id="l-split">
+    <div class="box">
+      <p class="q-meta">Ronde 2 -- Vraag 3</p>
+      <h2 class="q-title">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+      <div class="q-opts"><div class="q-opt">2005</div><div class="q-opt">2007</div><div class="q-opt">2009</div><div class="q-opt">2011</div></div>
+      <div class="q-nav"><button class="q-btn" style="background:transparent;border:1px solid var(--pine);color:var(--pine)">Vorige</button><button class="q-btn">Volgende</button></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Hier staat bij elke optie dezelfde kerstpalet (dennengroen/crème/goud/rood) vast -- het verschil
+  is puur de <b>compositie/structuur</b> van het kaartje: vorm, kader, verdeling, "voorwerp"-metafoor.
+  Kleur en typografie kunnen we nog los daarvan verder verfijnen eens de structuur staat.
+</footer>
+
+<script>
+const layouts = [
+  { id: "l-card", name: "1. Zwevende kaart (huidig)", blurb: "De huidige basis: gecentreerde afgeronde kaart, minimale chrome. Referentiepunt." },
+  { id: "l-frame", name: "2. Ornament-kader", blurb: "Dubbel kader met sneeuwvlok-hoekornamenten, als een ingelijste kerstkaart." },
+  { id: "l-ticket", name: "3. Ticket-stub", blurb: "Kaart als een evenemententicket: aparte 'stub' met rondenummer, geperforeerde scheidingslijn." },
+  { id: "l-ribbon", name: "4. Lint-banner", blurb: "Diagonaal lint-label in de hoek toont het vraagnummer, kaart zelf blijft rustig." },
+  { id: "l-polaroid", name: "5. Polaroid-foto", blurb: "Inhoud in een polaroid-fotolijst, licht gedraaid, met stukje tape -- speels/scrapbook." },
+  { id: "l-globe", name: "6. Sneeuwbol", blurb: "Ronde 'glazen bol' op een houten voetje, inhoud gevat in een cirkel i.p.v. rechthoek." },
+  { id: "l-sign", name: "7. Houten uithangbord", blurb: "Hangend plankenbord aan een touw, krijt/stift-achtige titel -- kerstmarkt-kraampje gevoel." },
+  { id: "l-gift", name: "8. Cadeaudoos", blurb: "Kaart als ingepakt cadeau: deksel + verticaal lint boven de 'inhoud'." },
+  { id: "l-news", name: "9. Kerstkrant", blurb: "Twee kolommen met een krantenkop/masthead en een verdeellijn -- editorial, veel info tegelijk." },
+  { id: "l-split", name: "10. Diagonale split", blurb: "Achtergrond in twee kleurbanden diagonaal gesplitst achter de kaart -- dynamischer, moderner." },
+];
+
+const picker = document.getElementById("picker");
+const meta = document.getElementById("meta");
+
+function render() {
+  picker.innerHTML = "";
+  layouts.forEach((l) => {
+    const btn = document.createElement("button");
+    btn.textContent = l.name;
+    btn.dataset.id = l.id;
+    btn.addEventListener("click", () => select(l.id));
+    picker.appendChild(btn);
+  });
+  select(layouts[0].id);
+}
+
+function select(id) {
+  const layout = layouts.find((l) => l.id === id);
+  [...picker.children].forEach((b) => b.classList.toggle("active", b.dataset.id === id));
+  document.querySelectorAll(".layout").forEach((el) => {
+    el.style.display = el.id === id ? (el.dataset.display || "block") : "none";
+  });
+  meta.innerHTML = `<b>${layout.name}</b> -- ${layout.blurb}`;
+}
+
+render();
+</script>
+</body>
+</html>
