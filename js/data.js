@@ -301,7 +301,7 @@ const QUIZ = {
           question:
             "Welke Belgische stripreeks volgt een jongen die opgevoed werd door Vikingen maar een buitenaardse afkomst heeft?",
           options: null,
-          answer: "Thorgal -- 7 letters",
+          answer: "Thorgal",
           points: 1,
           image: null,
         },
@@ -309,14 +309,14 @@ const QUIZ = {
           question:
             "Welk ouderwets/literair woord betekent 'vrouw die tegen betaling seks heeft'?",
           options: null,
-          answer: "Harlot -- 6 letters",
+          answer: "Harlot",
           points: 1,
           image: null,
         },
         {
           question: "Hoe wordt het heiligste geschrift van het jodendom genoemd?",
           options: null,
-          answer: "Thora -- 5 letters",
+          answer: "Thora",
           points: 1,
           image: null,
         },
@@ -324,7 +324,7 @@ const QUIZ = {
           question:
             "Welk woord betekent 'plechtige belofte of eed', zoals afgelegd door een getuige in de rechtbank?",
           options: null,
-          answer: "Oath -- 4 letters",
+          answer: "Oath",
           points: 1,
           image: null,
         },
@@ -332,7 +332,7 @@ const QUIZ = {
           question:
             "Welk kort Chinees begrip staat voor de natuurlijke, onderliggende orde of weg van het universum, en vormt de basis van een eeuwenoude Chinese filosofische stroming?",
           options: null,
-          answer: "Tao -- 3 letters",
+          answer: "Tao",
           points: 1,
           image: null,
         },
@@ -340,7 +340,7 @@ const QUIZ = {
           question:
             "Welk Mexicaans gerecht bestaat uit een opgevouwen tortilla gevuld met vlees, groenten en saus?",
           options: null,
-          answer: "Taco -- 4 letters",
+          answer: "Taco",
           points: 1,
           image: null,
         },
@@ -348,7 +348,7 @@ const QUIZ = {
           question:
             "Welke Spaanse/Portugese term voor 'kust' duikt op in de naam van tal van zonnige vakantiebestemmingen aan de Spaanse en Midden-Amerikaanse kust?",
           options: null,
-          answer: "Costa -- 5 letters",
+          answer: "Costa",
           points: 1,
           image: null,
         },
@@ -356,7 +356,7 @@ const QUIZ = {
           question:
             "Welke Cubaanse revolutionair en latere dictator leidde zijn land van 1959 tot 2008?",
           options: null,
-          answer: "Fidel Castro -- 6 letters",
+          answer: "Fidel Castro",
           points: 1,
           image: null,
         },
@@ -364,7 +364,7 @@ const QUIZ = {
           question:
             "Hoe noem je een onderzetter voor je glas, of een attractie met wagentjes op rails in een pretpark?",
           options: null,
-          answer: "Coaster -- 7 letters",
+          answer: "Coaster",
           points: 1,
           image: null,
         },
@@ -372,7 +372,7 @@ const QUIZ = {
           question:
             "Welke Griekse filosoof uit Athene is bekend van de uitspraak 'Ik weet dat ik niets weet'?",
           options: null,
-          answer: "Socrates -- 8 letters",
+          answer: "Socrates",
           points: 1,
           image: null,
         },
