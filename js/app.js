@@ -166,6 +166,51 @@ function armDelayedButton(btnId, delayMs = NEXT_BUTTON_DELAY_MS, options = {}) {
 
 /* ---------- round intro ---------- */
 
+const GIFT_SHAPES = [
+  { shape: "shape-box", html: '<div class="wrap"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="knot"></div>' },
+  { shape: "shape-ball", html: '<div class="wrap"></div><div class="rv"></div><div class="rh"></div><div class="cap"></div>' },
+  { shape: "shape-cyl", html: '<div class="wrap"></div><div class="band"></div><div class="bow"></div>' },
+  { shape: "shape-sack", html: '<div class="wrap"></div><div class="neck"></div><div class="tie"></div>' },
+  { shape: "shape-hat", html: '<div class="wrap"></div><div class="lid"></div><div class="bow"></div>' },
+];
+
+function giftShapeForRound(round) {
+  const index = round.number != null ? (round.number - 1) % GIFT_SHAPES.length : 1;
+  return GIFT_SHAPES[index];
+}
+
+function spawnGiftBurstAndConfetti() {
+  const giftEl = document.getElementById("ri-gift");
+  const burst = document.createElement("div");
+  burst.className = "ri-burst";
+  giftEl.appendChild(burst);
+  setTimeout(() => burst.remove(), 650);
+  const colors = ["#ffd26a", "#ff6fae", "#f7efdc", "#6fd7ff"];
+  for (let i = 0; i < 24; i++) {
+    const c = document.createElement("div");
+    c.className = "ri-confetti";
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 70 + Math.random() * 140;
+    c.style.setProperty("--cx", (Math.cos(angle) * dist) + "px");
+    c.style.setProperty("--cr", (Math.random() * 540 - 270) + "deg");
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (0.9 + Math.random() * 0.6) + "s";
+    c.style.left = (48 + Math.random() * 4) + "%";
+    giftEl.appendChild(c);
+    setTimeout(() => c.remove(), 1700);
+  }
+}
+
+function openRoundGift() {
+  const heroFly = document.getElementById("ri-hero-fly");
+  const heroTilt = document.getElementById("ri-hero-tilt");
+  if (heroFly.classList.contains("ri-opening")) return;
+  heroFly.classList.add("ri-opening", "ri-disabled");
+  heroTilt.classList.add("ri-open");
+  document.getElementById("ri-hint").style.opacity = "0";
+  spawnGiftBurstAndConfetti();
+}
+
 function renderRoundIntro() {
   const round = currentRound();
   document.getElementById("round-kicker").textContent = roundLabel(round);
@@ -173,6 +218,21 @@ function renderRoundIntro() {
   titleEl.textContent = round.title || "";
   titleEl.classList.toggle("hidden", !round.title);
   document.getElementById("round-subtitle").textContent = round.subtitle || "";
+
+  // reset the gift to its unopened state every time this screen renders
+  // (first visit, or "Vorige" back into it) and re-skin it for this round.
+  const heroFly = document.getElementById("ri-hero-fly");
+  const heroTilt = document.getElementById("ri-hero-tilt");
+  const giftEl = document.getElementById("ri-gift");
+  const hint = document.getElementById("ri-hint");
+  heroFly.classList.remove("ri-opening", "ri-disabled");
+  heroTilt.classList.remove("ri-open");
+  giftEl.querySelectorAll(".ri-burst, .ri-confetti").forEach((n) => n.remove());
+  const skin = giftShapeForRound(round);
+  giftEl.className = "ri-gift ri-glow gift " + skin.shape;
+  giftEl.innerHTML = skin.html;
+  hint.style.opacity = "0.9";
+
   showScreen("round-intro");
 }
 
@@ -657,6 +717,7 @@ if (deepLinkRoundIndex >= 0) {
 document.getElementById("btn-start").addEventListener("click", startQuiz);
 document.getElementById("btn-round-start").addEventListener("click", startRound);
 document.getElementById("btn-round-intro-back").addEventListener("click", goBack);
+document.getElementById("ri-gift").addEventListener("click", openRoundGift);
 document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
 document.getElementById("btn-question-back").addEventListener("click", goBack);
 document.getElementById("btn-round-end-continue").addEventListener("click", continueFromRoundEnd);
