@@ -330,7 +330,7 @@ const QUIZ = {
         },
         {
           question:
-            "Wat is het centrale begrip in het taoïsme, dat de natuurlijke orde/weg van het universum voorstelt?",
+            "Welk kort Chinees begrip staat voor de natuurlijke, onderliggende orde of weg van het universum, en vormt de basis van een eeuwenoude Chinese filosofische stroming?",
           options: null,
           answer: "Tao -- 3 letters",
           points: 1,
