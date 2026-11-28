@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiznight -- Kerstboom cadeau-concept</title>
+<style>
+  :root {
+    --pine: #0c2a18; --pine-deep: #04120a;
+    --cream: #f7efdc; --gold: #e3c06a; --crimson: #b5302f; --ink: #2a2015;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(circle at 50% 100%, var(--pine), var(--pine-deep) 75%);
+    color: var(--cream);
+    overflow: hidden;
+  }
+
+  #stage { position: relative; min-height: 100vh; }
+
+  /* ---------------- the tree scene ---------------- */
+  #treeScene {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 640px; height: 520px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .tree-tier {
+    width: 0; height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 150px solid #1f5436;
+    margin-top: -46px;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+  }
+  .tree-tier:nth-child(1) { border-left-width: 60px; border-right-width: 60px; border-bottom-width: 90px; margin-top: 0; }
+  .tree-tier:nth-child(2) { border-left-width: 85px; border-right-width: 85px; border-bottom-width: 115px; }
+  .tree-tier:nth-child(3) { border-left-width: 110px; border-right-width: 110px; border-bottom-width: 140px; }
+  .tree-star {
+    font-size: 1.6rem; margin-bottom: -10px; filter: drop-shadow(0 0 10px rgba(255,220,140,0.8));
+    animation: star-twinkle 2s ease-in-out infinite;
+  }
+  @keyframes star-twinkle { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+  .tree-trunk { width: 34px; height: 36px; background: #5c3b1e; border-radius: 3px; margin-top: -4px; }
+
+  .tree-slots {
+    position: relative;
+    width: 560px; height: 90px;
+    margin-top: -10px;
+  }
+  .tree-slot {
+    position: absolute; bottom: 0;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .tree-slot .mini-box { width: 54px; height: 50px; position: relative; opacity: 0.55; filter: saturate(0.6); transition: opacity 0.25s, filter 0.25s; }
+  .tree-slot.current .mini-box { opacity: 1; filter: saturate(1); animation: slot-glow 1.6s ease-in-out infinite; }
+  @keyframes slot-glow { 0%, 100% { filter: saturate(1) drop-shadow(0 0 0px rgba(227,192,106,0)); } 50% { filter: saturate(1) drop-shadow(0 0 14px rgba(227,192,106,0.8)); } }
+  .tree-slot .mini-label { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 0.62rem; margin-top: 6px; opacity: 0.7; letter-spacing: 0.04em; }
+
+  /* ---------------- box skins (shared shape, different wrap per round) ---------------- */
+  .box-face { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border-radius: 8%; }
+  .box-lid-face { position: absolute; left: 50%; border-radius: 8%; transform-origin: 50% 100%; z-index: 3; }
+  .ribbon-v-face { position: absolute; left: 50%; top: 0; bottom: 0; transform: translateX(-50%); z-index: 2; }
+  .ribbon-h-face { position: absolute; left: 50%; transform: translateX(-50%); z-index: 4; }
+  .bow-face { position: absolute; left: 50%; transform: translateX(-50%); z-index: 5; }
+  .bow-face .bl, .bow-face .br { position: absolute; border-radius: 50% 50% 50% 0; top: 0; }
+
+  .skin-stripes .box-face, .skin-stripes .box-lid-face { background: repeating-linear-gradient(45deg, #b5302f 0 14px, #e8dcc0 14px 28px); }
+  .skin-stripes .ribbon-v-face, .skin-stripes .ribbon-h-face, .skin-stripes .bow-face .bl, .skin-stripes .bow-face .br { background: var(--gold); }
+
+  .skin-dots .box-face, .skin-dots .box-lid-face { background: radial-gradient(circle, #f7efdc 18%, transparent 20%) 0 0/22px 22px, #1f5436; }
+  .skin-dots .ribbon-v-face, .skin-dots .ribbon-h-face, .skin-dots .bow-face .bl, .skin-dots .bow-face .br { background: var(--crimson); }
+
+  .skin-foil .box-face, .skin-foil .box-lid-face { background: linear-gradient(135deg, #e3c06a, #a3812f); }
+  .skin-foil .ribbon-v-face, .skin-foil .ribbon-h-face, .skin-foil .bow-face .bl, .skin-foil .bow-face .br { background: #2f6b4f; }
+
+  .skin-damask .box-face, .skin-damask .box-lid-face {
+    background: repeating-linear-gradient(45deg, rgba(227,192,106,0.35) 0 10px, transparent 10px 20px),
+                repeating-linear-gradient(-45deg, rgba(227,192,106,0.35) 0 10px, transparent 10px 20px),
+                #7a1f2b;
+  }
+  .skin-damask .ribbon-v-face, .skin-damask .ribbon-h-face, .skin-damask .bow-face .bl, .skin-damask .bow-face .br { background: #c9ccd4; }
+
+  .skin-grand .box-face, .skin-grand .box-lid-face { background: linear-gradient(135deg, #eef1f4, #c3c9d2); }
+  .skin-grand .ribbon-v-face, .skin-grand .ribbon-h-face, .skin-grand .bow-face .bl, .skin-grand .bow-face .br { background: linear-gradient(135deg, #f5d98a, #c9972f); }
+
+  /* ---------------- mini tree gifts (scaled-down box skins) ---------------- */
+  .mini-box .box-face { width: 44px; height: 32px; bottom: 0; }
+  .mini-box .box-lid-face { width: 48px; height: 9px; top: 11px; }
+  .mini-box .ribbon-v-face { width: 6px; }
+  .mini-box .ribbon-h-face { width: 44px; height: 5px; top: 13px; }
+  .mini-box .bow-face { width: 18px; height: 10px; top: 4px; }
+  .mini-box .bow-face .bl, .mini-box .bow-face .br { width: 9px; height: 9px; }
+  .mini-box .bow-face .bl { left: 0; transform: rotate(45deg); }
+  .mini-box .bow-face .br { right: 0; transform: rotate(-45deg) scaleX(-1); }
+
+  /* ---------------- the hero (big) gift ---------------- */
+  #heroWrap {
+    position: absolute; left: 50%; top: 54%;
+    transform: translate(-50%, -50%);
+    perspective: 1100px;
+  }
+  #heroFly {
+    transition: transform 0.9s cubic-bezier(.3,.9,.25,1);
+    cursor: pointer;
+  }
+  #heroFly.disabled { cursor: default; }
+  #heroTilt {
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+    position: relative;
+  }
+  #heroTilt.open { transform: rotateX(46deg); }
+
+  #heroBox { position: relative; width: 220px; height: 200px; }
+  #heroBox .box-face { width: 100%; height: 150px; }
+  #heroBox .box-lid-face { width: 108%; height: 38px; top: 46px; }
+  #heroBox .ribbon-v-face { width: 24px; }
+  #heroBox .ribbon-h-face { width: 100%; height: 20px; top: 58px; }
+  #heroBox .bow-face { width: 64px; height: 36px; top: 20px; }
+  #heroBox .bow-face .bl, .bow-face .br { width: 30px; height: 30px; }
+  #heroBox .bow-face .bl { left: 2px; transform: rotate(45deg); }
+  #heroBox .bow-face .br { right: 2px; transform: rotate(-45deg) scaleX(-1); }
+
+  #heroFly.opening #heroBox .box-lid-face {
+    animation: hero-lid-fly 0.6s cubic-bezier(.3,1.4,.6,1) forwards;
+  }
+  @keyframes hero-lid-fly {
+    0%   { transform: translateX(-50%) translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(-200px) rotate(-60deg); opacity: 0; }
+  }
+  #heroFly.opening #heroBox .bow-face {
+    animation: hero-bow-fly 0.55s ease-out forwards;
+  }
+  @keyframes hero-bow-fly {
+    0%   { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateX(-20%) translateY(-220px) scale(0.5) rotate(40deg); opacity: 0; }
+  }
+  #heroFly.opening #heroBox .ribbon-v-face,
+  #heroFly.opening #heroBox .ribbon-h-face {
+    transition: opacity 0.3s; opacity: 0;
+  }
+  #heroFly.opening #heroBox .box-face {
+    transition: opacity 0.4s ease 0.25s;
+    opacity: 0.12;
+  }
+
+  /* interior "looking down into the box" well */
+  #heroInterior {
+    position: absolute; left: 50%; top: 46px;
+    width: 100%; transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease 0.35s;
+  }
+  #heroFly.opening #heroInterior { opacity: 1; pointer-events: auto; }
+  #heroInterior .well {
+    width: 100%; height: 150px;
+    border-radius: 6%;
+    background: radial-gradient(ellipse at 50% 20%, rgba(255,245,210,0.35), rgba(0,0,0,0.55) 70%);
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
+  }
+
+  /* ---------------- revealed card ("inside" the box) ---------------- */
+  #revealCard {
+    position: absolute; left: 50%; top: 50%;
+    width: 320px;
+    transform: translate(-50%, -40%) scale(0.3);
+    padding: 26px 24px;
+    border-radius: 14px;
+    background: rgba(18, 38, 24, 0.94);
+    border: 1px solid rgba(227,192,106,0.4);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+  #heroFly.opening #revealCard {
+    animation: card-rise 0.6s cubic-bezier(.25,1.6,.4,1) 0.45s forwards;
+    pointer-events: auto;
+  }
+  @keyframes card-rise {
+    0%   { opacity: 0; transform: translate(-50%, -20%) scale(0.25); }
+    70%  { opacity: 1; transform: translate(-50%, -52%) scale(1.05); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  #revealCard .kicker { font-family: -apple-system, 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--gold); margin: 0 0 8px; opacity: 0.85; }
+  #revealCard h2 { margin: 0 0 12px; font-size: 1.4rem; color: var(--cream); }
+  #revealCard p.sub { margin: 0 0 20px; font-size: 0.88rem; color: #cdbf9e; }
+  #revealCard button {
+    font-family: -apple-system, 'Segoe UI', sans-serif; font-weight: 600; font-size: 0.85rem;
+    padding: 10px 22px; border-radius: 999px; border: none; background: var(--gold); color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* glow burst + confetti (reused) */
+  .burst { position: absolute; left: 50%; top: 40%; width: 10px; height: 10px; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,245,210,0.95), rgba(255,245,210,0)); z-index: 10; pointer-events: none; animation: burst-grow 0.6s ease-out forwards; }
+  @keyframes burst-grow { 0% { width: 10px; height: 10px; opacity: 1; } 100% { width: 420px; height: 420px; opacity: 0; } }
+  .confetti { position: absolute; top: 40%; left: 50%; width: 8px; height: 14px; opacity: 0.95; z-index: 9; animation: confetti-fall linear forwards; }
+  @keyframes confetti-fall { 0% { transform: translate(-50%, 0) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--cx), 380px) rotate(var(--cr)); opacity: 0; } }
+
+  #hint {
+    position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%);
+    font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 0.9rem; color: var(--cream); opacity: 0.85;
+    text-align: center;
+  }
+  #hint b { color: var(--gold); }
+
+  #controls {
+    position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  #controls button {
+    font-size: 0.78rem; padding: 8px 15px; border-radius: 999px;
+    border: 1px solid rgba(227,192,106,0.4); background: transparent; color: var(--cream); cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div id="controls">
+    <button id="prevBtn">&larr; andere ronde kiezen</button>
+    <button id="resetBtn">Opnieuw vanaf de boom</button>
+  </div>
+
+  <div id="treeScene">
+    <p class="tree-star">&#11088;</p>
+    <div class="tree-tier"></div>
+    <div class="tree-tier"></div>
+    <div class="tree-tier"></div>
+    <div class="tree-trunk"></div>
+    <div class="tree-slots" id="treeSlots"></div>
+  </div>
+
+  <div id="heroWrap">
+    <div id="heroFly">
+      <div id="heroTilt">
+        <div id="heroBox" class="">
+          <div class="box-face"></div>
+          <div class="box-lid-face"></div>
+          <div class="ribbon-v-face"></div>
+          <div class="ribbon-h-face"></div>
+          <div class="bow-face"><span class="bl"></span><span class="br"></span></div>
+          <div id="heroInterior"><div class="well"></div></div>
+        </div>
+      </div>
+      <div id="revealCard">
+        <p class="kicker">Ronde</p>
+        <h2 id="revealTitle">—</h2>
+        <p class="sub" id="revealSub"></p>
+        <button id="startRoundBtn">Start ronde</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="hint">Klik op het gloeiende cadeau onder de boom om <b id="hintRound">Ronde 1</b> te openen</p>
+</div>
+
+<script>
+const rounds = [
+  { title: "Ronde 1", sub: "Algemene kennis", skin: "skin-stripes" },
+  { title: "Ronde 2", sub: "AI? Je bedoelt Si zeker?", skin: "skin-dots" },
+  { title: "Ronde 3", sub: "Woordketting", skin: "skin-foil" },
+  { title: "Ronde 4", sub: "Wie zei dat?", skin: "skin-damask" },
+  { title: "Ronde 5", sub: "We Didn't Start the Fire", skin: "skin-grand" },
+];
+let roundIndex = 0;
+
+const treeSlots = document.getElementById("treeSlots");
+const heroWrap = document.getElementById("heroWrap");
+const heroFly = document.getElementById("heroFly");
+const heroTilt = document.getElementById("heroTilt");
+const heroBox = document.getElementById("heroBox");
+const revealCard = document.getElementById("revealCard");
+const revealTitle = document.getElementById("revealTitle");
+const revealSub = document.getElementById("revealSub");
+const hint = document.getElementById("hint");
+const hintRound = document.getElementById("hintRound");
+
+function buildSlots() {
+  treeSlots.innerHTML = "";
+  const positions = [-240, -120, 0, 120, 240];
+  rounds.forEach((r, i) => {
+    const slot = document.createElement("div");
+    slot.className = "tree-slot";
+    slot.style.left = `calc(50% + ${positions[i]}px - 27px)`;
+    slot.dataset.index = i;
+    slot.innerHTML = `
+      <div class="mini-box ${r.skin}">
+        <div class="box-face"></div>
+        <div class="box-lid-face"></div>
+        <div class="ribbon-v-face"></div>
+        <div class="ribbon-h-face"></div>
+        <div class="bow-face"><span class="bl"></span><span class="br"></span></div>
+      </div>
+      <p class="mini-label">${r.title}</p>`;
+    slot.addEventListener("click", () => {
+      if (heroFly.classList.contains("opening")) return;
+      setRound(i);
+      placeHeroAtTree(i, false);
+      setTimeout(() => flyAndOpen(), 60);
+    });
+    treeSlots.appendChild(slot);
+  });
+  markCurrentSlot();
+}
+
+function markCurrentSlot() {
+  [...treeSlots.children].forEach((s) => s.classList.toggle("current", Number(s.dataset.index) === roundIndex));
+}
+
+function setRound(i) {
+  roundIndex = i;
+  const r = rounds[roundIndex];
+  heroBox.className = "";
+  heroBox.classList.add(r.skin);
+  hintRound.textContent = r.title;
+  markCurrentSlot();
+}
+
+function placeHeroAtTree(i, animate) {
+  const slot = treeSlots.children[i].querySelector(".mini-box");
+  const slotRect = slot.getBoundingClientRect();
+  const heroRect = heroBox.getBoundingClientRect();
+  const slotCenterX = slotRect.left + slotRect.width / 2;
+  const slotCenterY = slotRect.top + slotRect.height / 2;
+  const heroCenterX = heroRect.left + heroRect.width / 2;
+  const heroCenterY = heroRect.top + heroRect.height / 2;
+  const dx = slotCenterX - heroCenterX;
+  const dy = slotCenterY - heroCenterY;
+  const scale = slotRect.width / heroRect.width * 1.15;
+
+  heroFly.classList.remove("opening");
+  heroFly.classList.add("disabled");
+  heroTilt.classList.remove("open");
+  revealCard.style.transition = "none";
+  revealCard.classList.remove("show");
+
+  heroFly.style.transition = animate ? "transform 0.9s cubic-bezier(.3,.9,.25,1)" : "none";
+  heroFly.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+  heroFly.style.opacity = "1";
+
+  // reset ribbon/lid/bow inline leftovers from a previous opening
+  heroBox.querySelectorAll(".box-lid-face, .bow-face, .ribbon-v-face, .ribbon-h-face").forEach((el) => {
+    el.style.animation = "none";
+    el.style.opacity = "";
+    el.getBoundingClientRect();
+    el.style.animation = "";
+  });
+
+  requestAnimationFrame(() => { revealCard.style.transition = ""; });
+}
+
+function spawnBurstAndConfetti() {
+  const burst = document.createElement("div");
+  burst.className = "burst";
+  heroBox.appendChild(burst);
+  setTimeout(() => burst.remove(), 650);
+  const colors = ["#e3c06a", "#b5302f", "#f7efdc", "#6fae8a"];
+  for (let i = 0; i < 24; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 70 + Math.random() * 140;
+    c.style.setProperty("--cx", (Math.cos(angle) * dist) + "px");
+    c.style.setProperty("--cr", (Math.random() * 540 - 270) + "deg");
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (0.9 + Math.random() * 0.6) + "s";
+    c.style.left = (48 + Math.random() * 4) + "%";
+    heroBox.appendChild(c);
+    setTimeout(() => c.remove(), 1700);
+  }
+}
+
+function flyAndOpen() {
+  heroFly.classList.remove("disabled");
+  heroFly.style.transition = "transform 0.9s cubic-bezier(.3,.9,.25,1)";
+  heroFly.style.transform = "translate(0px, 0px) scale(1)";
+  hint.style.opacity = "0";
+
+  setTimeout(() => {
+    heroFly.classList.add("opening", "disabled");
+    heroTilt.classList.add("open");
+    spawnBurstAndConfetti();
+    const r = rounds[roundIndex];
+    revealTitle.textContent = r.title;
+    revealSub.textContent = r.sub;
+  }, 900);
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (heroFly.classList.contains("opening")) return;
+  const next = (roundIndex + 1) % rounds.length;
+  setRound(next);
+  placeHeroAtTree(next, false);
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  placeHeroAtTree(roundIndex, false);
+  hint.style.opacity = "0.85";
+});
+
+document.getElementById("startRoundBtn").addEventListener("click", () => {
+  const next = (roundIndex + 1) % rounds.length;
+  setRound(next);
+  placeHeroAtTree(next, false);
+  hint.style.opacity = "0.85";
+});
+
+buildSlots();
+setRound(0);
+requestAnimationFrame(() => placeHeroAtTree(0, false));
+</script>
+</body>
+</html>
