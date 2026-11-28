@@ -431,7 +431,7 @@ const QUIZ = {
           answer: "Dead Poets Society",
           points: 1,
           image: null,
-          audio: "audio/deadpoets.mp3",
+          audio: "audio/deadpoets_v2.mp3",
         },
         {
           question: "Uit welke film komt dit geluidsfragment?",
