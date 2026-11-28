@@ -110,8 +110,12 @@ const pendingButtonTimers = {};
 function armDelayedButton(btnId, delayMs = NEXT_BUTTON_DELAY_MS) {
   const btn = document.getElementById(btnId);
   if (!btn) return;
-  btn.disabled = true;
   if (pendingButtonTimers[btnId]) clearTimeout(pendingButtonTimers[btnId]);
+  if (typeof SKIP_DELAY !== "undefined" && SKIP_DELAY) {
+    btn.disabled = false;
+    return;
+  }
+  btn.disabled = true;
   pendingButtonTimers[btnId] = setTimeout(() => {
     btn.disabled = false;
   }, delayMs);
@@ -489,16 +493,21 @@ function restartQuiz() {
   startQuiz();
 }
 
-/* ---------- URL shortcuts: jump straight to a round ----------
+/* ---------- URL shortcuts: jump straight to a round/question, skip delays ----------
  * Works via ?round=<id|number> or #<id|number>, e.g.:
  *   ?round=2          -> round 2
  *   ?round=round-2     -> round 2 (id)
  *   ?round=tiebreaker  -> the tiebreaker
- * No UI buttons for this (deliberately not shown on the start screen) --
- * it's a convenience for the host to open/bookmark a specific round by URL.
+ * Optionally combine with ?question=<n> (1-based) to jump straight to a
+ * specific question within that round, e.g. ?round=2&question=3 -> round 2,
+ * question 3 (skips the round-intro screen and any decade interlude in between).
+ * Optionally add ?notimer=1 to disable the ~3s "Volgende"-button delay (and the
+ * decade play-button's 1s delay) everywhere -- handy for a host doing a dry run.
+ * No UI buttons for any of this (deliberately not shown on the start screen) --
+ * it's a convenience for the host to open/bookmark a specific spot by URL.
  */
 
-function jumpToRound(index) {
+function jumpToRound(index, questionIndex) {
   if (index < 0 || index >= QUIZ.rounds.length) return;
   pushHistory();
   state.roundIndex = index;
@@ -506,10 +515,22 @@ function jumpToRound(index) {
   document.getElementById("quiz-title").textContent = QUIZ.title;
   const round = QUIZ.rounds[index];
   const url = new URL(location.href);
-  url.search = `?round=${round.id}`;
+  const params = new URLSearchParams(url.search);
+  params.set("round", round.id);
+  const hasQuestion = questionIndex != null && questionIndex >= 0 && round.questions && questionIndex < round.questions.length;
+  if (hasQuestion) {
+    params.set("question", String(questionIndex + 1));
+  } else {
+    params.delete("question");
+  }
+  url.search = `?${params.toString()}`;
   url.hash = "";
   history.replaceState(null, "", url);
-  renderRoundIntro();
+  if (hasQuestion) {
+    goToQuestionOrDecade(questionIndex);
+  } else {
+    renderRoundIntro();
+  }
 }
 
 function findRoundIndexFromUrl() {
@@ -527,9 +548,23 @@ function findRoundIndexFromUrl() {
   });
 }
 
+function findQuestionIndexFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const value = params.get("question") || params.get("vraag");
+  if (!value) return -1;
+  const n = parseInt(value, 10);
+  if (Number.isNaN(n) || n < 1) return -1;
+  return n - 1; // URL is 1-based, internal state is 0-based
+}
+
+const SKIP_DELAY = (() => {
+  const v = (new URLSearchParams(location.search).get("notimer") || "").trim().toLowerCase();
+  return v === "1" || v === "true" || v === "yes" || v === "ja";
+})();
+
 const deepLinkRoundIndex = findRoundIndexFromUrl();
 if (deepLinkRoundIndex >= 0) {
-  jumpToRound(deepLinkRoundIndex);
+  jumpToRound(deepLinkRoundIndex, findQuestionIndexFromUrl());
 }
 
 /* ---------- wiring ---------- */
