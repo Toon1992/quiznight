@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quizmaster-overzicht -- De grote 'De True' quiz</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1a1a1a; background: #f4f4f2;
+  }
+  #toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 24px; background: #1a1a1a; color: #fff;
+  }
+  #toolbar h1 { font-size: 1rem; margin: 0; flex: 1; font-weight: 600; }
+  #toolbar button {
+    font-family: inherit; font-size: 0.9rem; font-weight: 600;
+    padding: 9px 18px; border-radius: 8px; border: none;
+    background: #c23b32; color: #fff; cursor: pointer;
+  }
+  #toolbar button:hover { background: #a8302a; }
+  #toolbar .note { font-size: 0.78rem; color: #c9c9c9; }
+
+  #doc {
+    max-width: 820px; margin: 0 auto; padding: 24px 28px 80px;
+  }
+  .doc-title { font-size: 1.8rem; margin: 0 0 4px; }
+  .doc-sub { color: #555; margin: 0 0 28px; font-size: 0.95rem; }
+
+  .round-block {
+    margin-bottom: 36px;
+    padding-bottom: 18px;
+    border-bottom: 2px dashed #ccc;
+  }
+  .round-heading {
+    display: flex; align-items: baseline; gap: 10px;
+    margin: 0 0 4px;
+  }
+  .round-heading .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #c23b32; color: #fff; font-weight: 700; font-size: 0.95rem;
+    flex: none;
+  }
+  .round-heading h2 { margin: 0; font-size: 1.35rem; }
+  .round-sub { margin: 0 0 16px 40px; color: #555; font-size: 0.9rem; }
+
+  .decade-marker {
+    margin: 14px 0 10px 0;
+    padding: 6px 12px;
+    background: #ffe9df;
+    border-left: 4px solid #c23b32;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .decade-marker .song { font-weight: 400; color: #555; }
+
+  .q-block {
+    margin: 0 0 14px 0;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    break-inside: avoid;
+  }
+  .q-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .q-num { font-weight: 700; font-size: 0.85rem; color: #c23b32; }
+  .q-points { font-size: 0.78rem; color: #888; }
+  .q-text { margin: 0 0 6px; font-size: 1rem; line-height: 1.4; }
+  .q-options {
+    margin: 0 0 6px; padding-left: 18px; font-size: 0.9rem; color: #444;
+  }
+  .q-media { font-size: 0.8rem; color: #888; margin: 0 0 6px; }
+  .q-answer {
+    font-size: 0.95rem; font-weight: 700; color: #1e6b3f;
+    background: #e8f5ec; display: inline-block;
+    padding: 3px 10px; border-radius: 6px;
+  }
+  .q-hostnote {
+    margin-top: 8px; padding: 8px 10px;
+    background: #fff7e0; border-left: 3px solid #d99a3f;
+    font-size: 0.85rem; font-style: italic; color: #5a4420;
+  }
+
+  #loading { padding: 40px 28px; color: #666; }
+
+  @media print {
+    #toolbar { display: none; }
+    body { background: #fff; }
+    .round-block { page-break-after: always; border-bottom: none; }
+    .round-block:last-child { page-break-after: auto; }
+    .q-block { border-color: #bbb; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <h1>Quizmaster-overzicht (print / PDF)</h1>
+  <span class="note">Gebruik je browser's "Afdrukken" -&gt; "Opslaan als PDF"</span>
+  <button id="btnPrint">Print / Exporteer PDF</button>
+</div>
+
+<div id="doc">
+  <div id="loading">Vragen laden uit data.json...</div>
+</div>
+
+<script>
+async function loadAndRender() {
+  const doc = document.getElementById("doc");
+  let quiz;
+  try {
+    const res = await fetch("data.json");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    quiz = await res.json();
+  } catch (err) {
+    doc.innerHTML = "<p style='color:#b00'>Kon data.json niet laden: " + err.message + "</p>";
+    return;
+  }
+
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  let html = "";
+  html += `<h1 class="doc-title">${esc(quiz.title)}</h1>`;
+  html += `<p class="doc-sub">Volledig quizmaster-overzicht -- alle rondes, vragen, antwoorden en begeleidende teksten. Gegenereerd op ${new Date().toLocaleString("nl-BE")}.</p>`;
+
+  quiz.rounds.forEach((round, ri) => {
+    const roundLabel = round.kind === "tiebreaker" ? "TB" : round.number;
+    html += `<section class="round-block">`;
+    html += `<div class="round-heading"><span class="num">${esc(roundLabel)}</span><h2>${esc(round.title)}</h2></div>`;
+    if (round.subtitle) {
+      html += `<p class="round-sub">${esc(round.subtitle)}</p>`;
+    }
+
+    // build a lookup of decade markers keyed by question index, if present
+    const decadeByIndex = {};
+    if (round.decades) {
+      round.decades.forEach((d) => { decadeByIndex[d.beforeIndex] = d; });
+    }
+
+    round.questions.forEach((q, qi) => {
+      if (decadeByIndex[qi]) {
+        const d = decadeByIndex[qi];
+        html += `<div class="decade-marker">${esc(d.emoji || "")} ${esc(d.label)} <span class="song">-- raadlied: ${esc(d.song)}</span></div>`;
+      }
+
+      html += `<div class="q-block">`;
+      html += `<div class="q-top"><span class="q-num">Vraag ${qi + 1}</span><span class="q-points">${esc(q.points)} punt${q.points === 1 ? "" : "en"}</span></div>`;
+      html += `<p class="q-text">${esc(q.question)}</p>`;
+
+      if (q.options && q.options.length) {
+        html += `<ol class="q-options">` + q.options.map((o) => `<li>${esc(o)}</li>`).join("") + `</ol>`;
+      }
+      if (q.matchImages && q.matchImages.length) {
+        html += `<p class="q-media">Koppel-afbeeldingen: ${q.matchImages.map((m) => esc(m.label)).join(", ")}</p>`;
+      }
+      if (q.image) {
+        html += `<p class="q-media">Afbeelding: ${esc(q.image)}</p>`;
+      }
+      if (q.audio) {
+        html += `<p class="q-media">Audiofragment: ${esc(q.audio)}</p>`;
+      }
+
+      html += `<div class="q-answer">Antwoord: ${esc(q.answer)}</div>`;
+
+      if (q.hostNote) {
+        html += `<div class="q-hostnote">Quizmaster-notitie: ${esc(q.hostNote)}</div>`;
+      }
+      html += `</div>`;
+    });
+
+    html += `</section>`;
+  });
+
+  doc.innerHTML = html;
+}
+
+document.getElementById("btnPrint").addEventListener("click", () => window.print());
+loadAndRender();
+</script>
+</body>
+</html>
