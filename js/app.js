@@ -17,6 +17,17 @@ const state = {
  * screen/state without pushing a new entry. */
 const navHistory = [];
 
+/* Fisher-Yates shuffle (non-mutating) -- used to randomize multiple-choice
+ * option order so the correct answer isn't always in the same spot. */
+function shuffled(array) {
+  const copy = array.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 const screens = {};
 
 /* Crisp SVG play/pause icons for the icon-only toggle buttons (decade audio,
@@ -211,7 +222,7 @@ function renderQuestion() {
   const optionsEl = document.getElementById("question-options");
   optionsEl.innerHTML = "";
   if (question.options && question.options.length) {
-    question.options.forEach((opt) => {
+    shuffled(question.options).forEach((opt) => {
       const div = document.createElement("div");
       div.className = "option";
       div.textContent = opt;
