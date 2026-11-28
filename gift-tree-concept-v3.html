@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiznight -- Kerstboom cadeau-concept v2</title>
+<style>
+  :root {
+    --pine: #0c2a18; --pine-deep: #04120a;
+    --cream: #f7efdc; --gold: #e3c06a; --crimson: #b5302f; --ink: #2a2015;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(circle at 50% 100%, var(--pine), var(--pine-deep) 75%);
+    color: var(--cream);
+    overflow: hidden;
+  }
+
+  #stage { position: relative; min-height: 100vh; }
+
+  /* ---------------- realistic-ish SVG tree ---------------- */
+  #treeScene {
+    position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%);
+    width: 620px; height: 560px;
+  }
+  #treeSvg { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4)); }
+  .tree-foliage {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 100px solid #1f5436;
+    border-right: 100px solid #17402a;
+    border-bottom: 130px solid #0f2e1c;
+  }
+  .tier-1 { bottom: 278px; border-left-width: 34px; border-right-width: 34px; border-bottom-width: 55px; }
+  .tier-2 { bottom: 234px; border-left-width: 53px; border-right-width: 53px; border-bottom-width: 78px; }
+  .tier-3 { bottom: 175px; border-left-width: 72px; border-right-width: 72px; border-bottom-width: 101px; }
+  .tier-4 { bottom: 101px; border-left-width: 90px; border-right-width: 90px; border-bottom-width: 123px; }
+  .tree-trunk2 { position: absolute; left: 50%; bottom: 59px; transform: translateX(-50%); width: 23px; height: 44px; background: linear-gradient(90deg,#4a2e14,#6b4424 60%,#4a2e14); border-radius: 3px; }
+  .tree-deco { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50%; }
+  .tree-star2 {
+    position: absolute; left: 50%; bottom: 326px; transform: translateX(-50%);
+    font-size: 1.7rem; filter: drop-shadow(0 0 12px rgba(227,192,106,0.85));
+    animation: star-twinkle 2s ease-in-out infinite; transform-origin: center;
+  }
+  .twinkle-light { animation: light-twinkle 2.4s ease-in-out infinite; }
+  .twinkle-light:nth-child(odd) { animation-delay: 0.6s; }
+  .twinkle-light:nth-child(3n) { animation-delay: 1.2s; }
+  @keyframes light-twinkle { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .star-glow { animation: star-twinkle 2s ease-in-out infinite; transform-origin: center; }
+  @keyframes star-twinkle { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+
+  /* fabric skirt under the tree */
+  #skirt {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 480px; height: 70px;
+  }
+
+  /* ---------------- gift slots nested at the base of the tree ---------------- */
+  .tree-slots { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: 520px; height: 130px; }
+  .tree-slot { position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: center; }
+  .tree-slot .mini-gift { opacity: 0.55; filter: saturate(0.55); transition: opacity 0.25s, filter 0.25s; }
+  .tree-slot.current .mini-gift { opacity: 1; filter: saturate(1); animation: slot-glow 1.6s ease-in-out infinite; }
+  @keyframes slot-glow { 0%, 100% { filter: saturate(1) drop-shadow(0 0 0px rgba(227,192,106,0)); } 50% { filter: saturate(1) drop-shadow(0 0 14px rgba(227,192,106,0.85)); } }
+  .tree-slot .mini-label { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 0.62rem; margin-top: 6px; opacity: 0.7; letter-spacing: 0.04em; }
+
+  /* ================= gift shape skins (box / ball / cylinder / sack / hatbox) ================= */
+  .gift { position: relative; }
+
+  /* -- box (Round 1, square wrapped box) -- */
+  .shape-box { width: 56px; height: 56px; }
+  .shape-box .wrap { position: absolute; inset: 0; border-radius: 10%; background: repeating-linear-gradient(45deg, #b5302f 0 9px, #e8dcc0 9px 18px); }
+  .shape-box .lid { position: absolute; left: -4%; right: -4%; top: 28%; height: 20%; border-radius: 10%; background: repeating-linear-gradient(45deg, #c9453c, #efe3c8); }
+  .shape-box .rv { position: absolute; left: 50%; top: 0; bottom: 0; width: 16%; transform: translateX(-50%); background: var(--gold); }
+  .shape-box .rh { position: absolute; left: 0; right: 0; top: 32%; height: 12%; background: var(--gold); }
+  .shape-box .knot { position: absolute; left: 50%; top: 14%; width: 26%; height: 20%; transform: translateX(-50%); background: var(--gold); border-radius: 50%; }
+
+  /* -- ball / ornament (Round 2) -- */
+  .shape-ball { width: 56px; height: 56px; }
+  .shape-ball .wrap { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe3a0, #1f5436 60%, #0e2b1c); }
+  .shape-ball .rv { position: absolute; left: 50%; top: 2%; bottom: 2%; width: 14%; transform: translateX(-50%); background: var(--crimson); border-radius: 40%; }
+  .shape-ball .rh { position: absolute; left: 2%; right: 2%; top: 42%; height: 14%; background: var(--crimson); border-radius: 40%; }
+  .shape-ball .cap { position: absolute; left: 50%; top: -8%; width: 20%; height: 16%; transform: translateX(-50%); background: #c9972f; border-radius: 3px; }
+
+  /* -- cylinder / wine-bottle gift (Round 3) -- */
+  .shape-cyl { width: 40px; height: 68px; }
+  .shape-cyl .wrap { position: absolute; inset: 0; border-radius: 45% 45% 18% 18% / 20% 20% 10% 10%; background: linear-gradient(135deg, #f3d98f, #d6a84a); }
+  .shape-cyl .band { position: absolute; left: 0; right: 0; top: 40%; height: 16%; background: #2f6b4f; }
+  .shape-cyl .bow { position: absolute; left: 50%; top: 30%; width: 70%; height: 20%; transform: translateX(-50%); }
+  .shape-cyl .bow::before, .shape-cyl .bow::after { content: ""; position: absolute; width: 46%; height: 100%; background: #2f6b4f; border-radius: 50% 50% 50% 0; top: 0; }
+  .shape-cyl .bow::before { left: 0; transform: rotate(35deg); }
+  .shape-cyl .bow::after { right: 0; transform: rotate(-35deg) scaleX(-1); }
+
+  /* -- gift sack (Round 4) -- */
+  .shape-sack { width: 56px; height: 58px; }
+  .shape-sack .wrap { position: absolute; left: 0; right: 0; bottom: 0; top: 22%; border-radius: 42% 42% 20% 20%; background: repeating-linear-gradient(45deg, rgba(227,192,106,0.35) 0 7px, transparent 7px 14px), #7a1f2b; }
+  .shape-sack .neck { position: absolute; left: 50%; top: 0; width: 46%; height: 30%; transform: translateX(-50%); background: #c9ccd4; border-radius: 40% 40% 10% 10%; }
+  .shape-sack .tie { position: absolute; left: 50%; top: 18%; width: 60%; height: 14%; transform: translateX(-50%) rotate(-4deg); background: #9aa3ad; border-radius: 40%; }
+
+  /* -- grand hatbox (Round 5) -- */
+  .shape-hat { width: 74px; height: 62px; }
+  .shape-hat .wrap { position: absolute; left: 0; right: 0; bottom: 0; top: 30%; border-radius: 50% 50% 18% 18% / 30% 30% 10% 10%; background: linear-gradient(135deg, #eef1f4, #c3c9d2); }
+  .shape-hat .lid { position: absolute; left: -6%; right: -6%; top: 14%; height: 34%; border-radius: 50%; background: linear-gradient(135deg, #f5f7f9, #d5dae1); }
+  .shape-hat .bow { position: absolute; left: 50%; top: -6%; width: 46%; height: 36%; transform: translateX(-50%); }
+  .shape-hat .bow::before, .shape-hat .bow::after { content: ""; position: absolute; width: 50%; height: 100%; background: linear-gradient(135deg, #f5d98a, #c9972f); border-radius: 50% 50% 50% 0; top: 0; }
+  .shape-hat .bow::before { left: 0; transform: rotate(40deg); }
+  .shape-hat .bow::after { right: 0; transform: rotate(-40deg) scaleX(-1); }
+
+  /* mini versions (scaled via transform on the slot wrapper) */
+  .tree-slot .mini-gift { transform-origin: bottom center; }
+
+  /* ---------------- the hero (big, interactive) gift ---------------- */
+  #heroWrap { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); perspective: 1100px; }
+  #heroFly { transition: transform 1s cubic-bezier(.22,.9,.2,1.1); cursor: pointer; }
+  #heroFly.disabled { cursor: default; }
+  #heroTilt { transform-style: preserve-3d; transition: transform 0.8s ease; position: relative; }
+  #heroTilt.open { transform: rotateX(46deg); }
+
+  #heroGift { position: relative; }
+  /* scale the shape parts up for the hero size via a CSS zoom-like transform */
+  #heroGift .gift { transform: scale(3.6); transform-origin: bottom center; }
+
+  #heroFly.opening #heroGift .lid,
+  #heroFly.opening #heroGift .cap,
+  #heroFly.opening #heroGift .neck {
+    animation: hero-lid-fly 0.6s cubic-bezier(.3,1.4,.6,1) forwards;
+  }
+  @keyframes hero-lid-fly {
+    0%   { transform: translateX(-50%) translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(-120px) rotate(-60deg); opacity: 0; }
+  }
+  #heroFly.opening #heroGift .bow,
+  #heroFly.opening #heroGift .knot,
+  #heroFly.opening #heroGift .tie {
+    animation: hero-bow-fly 0.55s ease-out forwards;
+  }
+  @keyframes hero-bow-fly {
+    0%   { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateX(-20%) translateY(-140px) scale(0.5) rotate(40deg); opacity: 0; }
+  }
+  #heroFly.opening #heroGift .rv,
+  #heroFly.opening #heroGift .rh,
+  #heroFly.opening #heroGift .band {
+    transition: opacity 0.3s; opacity: 0;
+  }
+  #heroFly.opening #heroGift .wrap {
+    transition: opacity 0.4s ease 0.25s;
+    opacity: 0.12;
+  }
+
+  #heroInterior {
+    position: absolute; left: 50%; top: 40%;
+    width: 220px; transform: translateX(-50%);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s ease 0.35s;
+  }
+  #heroFly.opening #heroInterior { opacity: 1; pointer-events: auto; }
+  #heroInterior .well {
+    width: 100%; height: 150px; border-radius: 6%;
+    background: radial-gradient(ellipse at 50% 20%, rgba(255,245,210,0.35), rgba(0,0,0,0.55) 70%);
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
+  }
+
+  /* ---------------- revealed card ---------------- */
+  #revealCard {
+    position: absolute; left: 50%; top: 50%; width: 320px;
+    transform: translate(-50%, -40%) scale(0.3);
+    padding: 26px 24px; border-radius: 14px;
+    background: rgba(18, 38, 24, 0.95);
+    border: 1px solid rgba(227,192,106,0.4);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    text-align: center; opacity: 0; pointer-events: none; z-index: 20;
+  }
+  #heroFly.opening #revealCard {
+    animation: card-rise 0.6s cubic-bezier(.25,1.6,.4,1) 0.45s forwards;
+    pointer-events: auto;
+  }
+  @keyframes card-rise {
+    0%   { opacity: 0; transform: translate(-50%, -20%) scale(0.25); }
+    70%  { opacity: 1; transform: translate(-50%, -52%) scale(1.05); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  #revealCard .kicker { font-family: -apple-system, 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--gold); margin: 0 0 8px; opacity: 0.85; }
+  #revealCard h2 { margin: 0 0 12px; font-size: 1.4rem; color: var(--cream); }
+  #revealCard p.sub { margin: 0 0 20px; font-size: 0.88rem; color: #cdbf9e; }
+  #revealCard button {
+    font-family: -apple-system, 'Segoe UI', sans-serif; font-weight: 600; font-size: 0.85rem;
+    padding: 10px 22px; border-radius: 999px; border: none; background: var(--gold); color: var(--ink);
+    cursor: pointer;
+  }
+
+  .burst { position: absolute; left: 50%; top: 40%; width: 10px; height: 10px; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,245,210,0.95), rgba(255,245,210,0)); z-index: 10; pointer-events: none; animation: burst-grow 0.6s ease-out forwards; }
+  @keyframes burst-grow { 0% { width: 10px; height: 10px; opacity: 1; } 100% { width: 420px; height: 420px; opacity: 0; } }
+  .confetti { position: absolute; top: 40%; left: 50%; width: 8px; height: 14px; opacity: 0.95; z-index: 9; animation: confetti-fall linear forwards; }
+  @keyframes confetti-fall { 0% { transform: translate(-50%, 0) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--cx), 380px) rotate(var(--cr)); opacity: 0; } }
+
+  #hint {
+    position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%);
+    font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 0.9rem; color: var(--cream); opacity: 0.85; text-align: center;
+  }
+  #hint b { color: var(--gold); }
+
+  #controls { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; font-family: -apple-system, 'Segoe UI', sans-serif; }
+  #controls button { font-size: 0.78rem; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(227,192,106,0.4); background: transparent; color: var(--cream); cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div id="controls">
+    <button id="prevBtn">&larr; andere ronde kiezen</button>
+    <button id="resetBtn">Opnieuw vanaf de boom</button>
+  </div>
+
+  <div id="treeScene">
+    <div class="tree-trunk2"></div>
+    <div class="tree-foliage tier-4"></div>
+    <div class="tree-foliage tier-3"></div>
+    <div class="tree-foliage tier-2"></div>
+    <div class="tree-foliage tier-1"></div>
+    <p class="tree-star2">&#11088;</p>
+
+    <!-- ornaments -->
+    <div class="tree-deco" style="bottom:140px; margin-left:-48px; width:14px; height:14px; background:#b5302f;"></div>
+    <div class="tree-deco" style="bottom:136px; margin-left:46px; width:14px; height:14px; background:#e3c06a;"></div>
+    <div class="tree-deco" style="bottom:196px; margin-left:-31px; width:12px; height:12px; background:#e3c06a;"></div>
+    <div class="tree-deco" style="bottom:192px; margin-left:33px; width:12px; height:12px; background:#b5302f;"></div>
+    <div class="tree-deco" style="bottom:244px; margin-left:-12px; width:10px; height:10px; background:#6fae8a;"></div>
+    <div class="tree-deco" style="bottom:240px; margin-left:16px; width:10px; height:10px; background:#e3c06a;"></div>
+    <div class="tree-deco" style="bottom:286px; margin-left:0px; width:9px; height:9px; background:#b5302f;"></div>
+
+    <!-- string lights -->
+    <div class="tree-deco twinkle-light" style="bottom:155px; margin-left:-62px; width:7px; height:7px; background:#ffe9a8;"></div>
+    <div class="tree-deco twinkle-light" style="bottom:150px; margin-left:60px; width:7px; height:7px; background:#ffe9a8;"></div>
+    <div class="tree-deco twinkle-light" style="bottom:205px; margin-left:-44px; width:7px; height:7px; background:#ffe9a8;"></div>
+    <div class="tree-deco twinkle-light" style="bottom:201px; margin-left:42px; width:7px; height:7px; background:#ffe9a8;"></div>
+    <div class="tree-deco twinkle-light" style="bottom:255px; margin-left:-22px; width:7px; height:7px; background:#ffe9a8;"></div>
+    <div class="tree-deco twinkle-light" style="bottom:251px; margin-left:20px; width:7px; height:7px; background:#ffe9a8;"></div>
+    <div class="tree-deco twinkle-light" style="bottom:296px; margin-left:0px; width:7px; height:7px; background:#ffe9a8;"></div>
+
+    <svg id="skirt" width="480" height="70" viewBox="0 0 480 70">
+      <ellipse cx="240" cy="30" rx="230" ry="38" fill="#8c1d1d"/>
+      <ellipse cx="240" cy="22" rx="230" ry="32" fill="#b5302f"/>
+      <path d="M10,22 Q240,55 470,22" stroke="#f7efdc" stroke-width="10" fill="none" opacity="0.9"/>
+    </svg>
+
+    <div class="tree-slots" id="treeSlots"></div>
+  </div>
+
+  <div id="heroWrap">
+    <div id="heroFly">
+      <div id="heroTilt">
+        <div id="heroGift">
+          <div class="gift"></div>
+          <div id="heroInterior"><div class="well"></div></div>
+        </div>
+      </div>
+      <div id="revealCard">
+        <p class="kicker">Ronde</p>
+        <h2 id="revealTitle">—</h2>
+        <p class="sub" id="revealSub"></p>
+        <button id="startRoundBtn">Start ronde</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="hint">Klik op het gloeiende cadeau onder de boom om <b id="hintRound">Ronde 1</b> te openen</p>
+</div>
+
+<script>
+const rounds = [
+  { title: "Ronde 1", sub: "Algemene kennis", shape: "shape-box",
+    html: '<div class="wrap"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="knot"></div>' },
+  { title: "Ronde 2", sub: "AI? Je bedoelt Si zeker?", shape: "shape-ball",
+    html: '<div class="wrap"></div><div class="rv"></div><div class="rh"></div><div class="cap"></div>' },
+  { title: "Ronde 3", sub: "Woordketting", shape: "shape-cyl",
+    html: '<div class="wrap"></div><div class="band"></div><div class="bow"></div>' },
+  { title: "Ronde 4", sub: "Wie zei dat?", shape: "shape-sack",
+    html: '<div class="wrap"></div><div class="neck"></div><div class="tie"></div>' },
+  { title: "Ronde 5", sub: "We Didn't Start the Fire", shape: "shape-hat",
+    html: '<div class="wrap"></div><div class="lid"></div><div class="bow"></div>' },
+];
+let roundIndex = 0;
+
+const treeSlots = document.getElementById("treeSlots");
+const heroWrap = document.getElementById("heroWrap");
+const heroFly = document.getElementById("heroFly");
+const heroTilt = document.getElementById("heroTilt");
+const heroGift = document.getElementById("heroGift");
+const revealCard = document.getElementById("revealCard");
+const revealTitle = document.getElementById("revealTitle");
+const revealSub = document.getElementById("revealSub");
+const hint = document.getElementById("hint");
+const hintRound = document.getElementById("hintRound");
+
+function buildSlots() {
+  treeSlots.innerHTML = "";
+  // scattered cluster under the tree instead of one straight row:
+  // front-row gifts sit lower/bigger, back-row gifts sit higher/smaller,
+  // each with a slight random-looking tilt for a "pile of presents" feel.
+  const placements = [
+    { x: -160, y: 2,   rot: -9,  scale: 0.85 },
+    { x: -72,  y: -22, rot: 6,   scale: 0.68 },
+    { x: 6,    y: 10,  rot: -3,  scale: 0.95 },
+    { x: 80,   y: -18, rot: -7,  scale: 0.74 },
+    { x: 158,  y: 0,   rot: 10,  scale: 0.84 },
+  ];
+  rounds.forEach((r, i) => {
+    const p = placements[i];
+    const slot = document.createElement("div");
+    slot.className = "tree-slot";
+    slot.style.left = `calc(50% + ${p.x}px - 28px)`;
+    slot.style.bottom = `${p.y}px`;
+    slot.style.zIndex = String(10 - Math.round(p.scale * 10));
+    slot.dataset.index = i;
+    slot.innerHTML = `
+      <div class="mini-gift gift ${r.shape}" style="transform: scale(${p.scale}) rotate(${p.rot}deg);">${r.html}</div>
+      <p class="mini-label">${r.title}</p>`;
+    slot.addEventListener("click", () => {
+      if (heroFly.classList.contains("opening")) return;
+      setRound(i);
+      placeHeroAtTree(i);
+      setTimeout(() => flyAndOpen(), 60);
+    });
+    treeSlots.appendChild(slot);
+  });
+  markCurrentSlot();
+}
+
+function markCurrentSlot() {
+  [...treeSlots.children].forEach((s) => s.classList.toggle("current", Number(s.dataset.index) === roundIndex));
+}
+
+function setRound(i) {
+  roundIndex = i;
+  const r = rounds[roundIndex];
+  heroGift.querySelector(".gift").className = "gift " + r.shape;
+  heroGift.querySelector(".gift").innerHTML = r.html;
+  hintRound.textContent = r.title;
+  markCurrentSlot();
+}
+
+function placeHeroAtTree(i) {
+  const slotGift = treeSlots.children[i].querySelector(".mini-gift");
+  const slotRect = slotGift.getBoundingClientRect();
+  const heroGiftRect = heroGift.querySelector(".gift").getBoundingClientRect();
+  const slotCenterX = slotRect.left + slotRect.width / 2;
+  const slotCenterY = slotRect.bottom;
+  const heroCenterX = heroGiftRect.left + heroGiftRect.width / 2;
+  const heroCenterY = heroGiftRect.bottom;
+  const dx = slotCenterX - heroCenterX;
+  const dy = slotCenterY - heroCenterY + 18; // start slightly lower, as if tucked under the tree
+  const scale = (slotRect.width / heroGiftRect.width) || 0.2;
+
+  heroFly.classList.remove("opening");
+  heroFly.classList.add("disabled");
+  heroTilt.classList.remove("open");
+  revealCard.style.transition = "none";
+  revealCard.classList.remove("show");
+
+  heroFly.style.transition = "none";
+  heroFly.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+  heroFly.style.opacity = "1";
+
+  heroGift.querySelectorAll(".lid, .cap, .neck, .bow, .knot, .tie, .rv, .rh, .band, .wrap").forEach((el) => {
+    el.style.animation = "none";
+    el.style.opacity = "";
+    el.getBoundingClientRect();
+    el.style.animation = "";
+  });
+
+  requestAnimationFrame(() => {
+    heroFly.style.transition = "";
+    revealCard.style.transition = "";
+  });
+}
+
+function spawnBurstAndConfetti() {
+  const burst = document.createElement("div");
+  burst.className = "burst";
+  heroGift.appendChild(burst);
+  setTimeout(() => burst.remove(), 650);
+  const colors = ["#e3c06a", "#b5302f", "#f7efdc", "#6fae8a"];
+  for (let i = 0; i < 24; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 70 + Math.random() * 140;
+    c.style.setProperty("--cx", (Math.cos(angle) * dist) + "px");
+    c.style.setProperty("--cr", (Math.random() * 540 - 270) + "deg");
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (0.9 + Math.random() * 0.6) + "s";
+    c.style.left = (48 + Math.random() * 4) + "%";
+    heroGift.appendChild(c);
+    setTimeout(() => c.remove(), 1700);
+  }
+}
+
+function flyAndOpen() {
+  heroFly.classList.remove("disabled");
+  heroFly.style.transform = "translate(0px, 0px) scale(1)";
+  hint.style.opacity = "0";
+
+  setTimeout(() => {
+    heroFly.classList.add("opening", "disabled");
+    heroTilt.classList.add("open");
+    spawnBurstAndConfetti();
+    const r = rounds[roundIndex];
+    revealTitle.textContent = r.title;
+    revealSub.textContent = r.sub;
+  }, 1000);
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (heroFly.classList.contains("opening")) return;
+  const next = (roundIndex + 1) % rounds.length;
+  setRound(next);
+  placeHeroAtTree(next);
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  placeHeroAtTree(roundIndex);
+  hint.style.opacity = "0.85";
+});
+
+document.getElementById("startRoundBtn").addEventListener("click", () => {
+  const next = (roundIndex + 1) % rounds.length;
+  setRound(next);
+  placeHeroAtTree(next);
+  hint.style.opacity = "0.85";
+});
+
+buildSlots();
+setRound(0);
+requestAnimationFrame(() => placeHeroAtTree(0));
+</script>
+</body>
+</html>
