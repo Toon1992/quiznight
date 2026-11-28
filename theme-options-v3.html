@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiznight -- Kerstthema's v3 (vergelijking)</title>
+<style>
+  :root { --panel-bg: #111; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    background: #15161a; color: #eee;
+  }
+  #picker {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 14px 18px; background: #0c0d10; border-bottom: 1px solid #2a2b31;
+  }
+  #picker button {
+    font-family: inherit; font-size: 0.85rem; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid #383943; background: #1c1d22; color: #cfd0d6; cursor: pointer;
+  }
+  #picker button.active { background: #eee; color: #111; border-color: #eee; font-weight: 600; }
+  #meta { padding: 10px 18px 0; color: #9a9ba3; font-size: 0.85rem; max-width: 900px; }
+  #meta b { color: #eee; }
+
+  #stage {
+    position: relative; min-height: 720px; overflow: hidden;
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center;
+    gap: 28px; padding: 48px 24px 72px; transition: background 0.25s;
+  }
+  #stage .fx-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  #stage .mocks { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+
+  .mock-card {
+    width: 300px; border-radius: var(--t-radius, 18px); padding: 28px 24px; text-align: center;
+    background: var(--t-card-bg); border: var(--t-card-border); box-shadow: var(--t-shadow);
+  }
+  .mock-label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin: 0 0 10px; }
+  .mock-title {
+    margin: 0 0 14px; font-family: var(--t-display-font); font-size: 1.5rem;
+    font-weight: var(--t-display-weight, 700); color: var(--t-accent); letter-spacing: var(--t-display-spacing, normal);
+  }
+  .mock-sub { margin: 0 0 18px; font-size: 0.92rem; color: var(--t-text-dim); font-family: var(--t-body-font); }
+  .mock-btn {
+    display: inline-block; font-family: var(--t-body-font); font-weight: 600; font-size: 0.9rem;
+    padding: 11px 22px; margin: 4px; border-radius: var(--t-btn-radius, 999px);
+    border: var(--t-btn-border, none); background: var(--t-btn-bg); color: var(--t-btn-text); cursor: default;
+  }
+  .mock-btn.ghost { background: transparent; border: 1px solid var(--t-card-border-color, rgba(255,255,255,0.25)); color: var(--t-text-dim); }
+  .mock-icon-btn {
+    width: 64px; height: 64px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--t-btn-bg); color: var(--t-btn-text); margin: 6px auto 14px;
+  }
+  .mock-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 18px; }
+  .mock-opt {
+    font-family: var(--t-body-font); font-size: 0.82rem; padding: 10px 6px; border-radius: 10px;
+    background: var(--t-opt-bg); border: var(--t-opt-border); color: var(--t-opt-text, var(--t-text));
+  }
+  .mock-emoji { font-size: 1.8rem; margin-bottom: 6px; }
+  .mock-points { font-size: 0.75rem; color: var(--t-accent-2, var(--t-accent)); margin: 0 0 10px; font-family: var(--t-body-font); }
+
+  .fx-snow span {
+    position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--fx-color, #fff); opacity: 0.8; animation: fx-fall linear infinite;
+  }
+  @keyframes fx-fall { to { transform: translateY(760px) translateX(var(--dx, 0px)); opacity: 0; } }
+  .fx-lights { display: flex; justify-content: space-around; padding: 10px 0 0; }
+  .fx-lights span {
+    width: 11px; height: 14px; border-radius: 50%; display: inline-block; margin-top: 6px;
+    animation: fx-twinkle 1.6s ease-in-out infinite; box-shadow: 0 0 10px 2px currentColor;
+  }
+  @keyframes fx-twinkle { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+  .fx-sparkle span { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--fx-color, #fff); animation: fx-twinkle 2.4s ease-in-out infinite; }
+
+  footer { padding: 20px 24px 60px; color: #74757e; font-size: 0.8rem; max-width: 900px; }
+</style>
+</head>
+<body>
+
+<div id="picker"></div>
+<div id="meta"></div>
+<div id="stage">
+  <div class="fx-layer" id="fxLayer"></div>
+  <div class="mocks">
+    <div class="mock-card" id="cardStart">
+      <p class="mock-label">Startscherm</p>
+      <h1 class="mock-title" style="font-size:1.9rem;" id="startTitle">De grote 'De&nbsp;True' quiz</h1>
+      <button class="mock-btn">Start de quiz</button>
+    </div>
+
+    <div class="mock-card" id="cardDecade">
+      <p class="mock-label">Decade-interlude</p>
+      <div class="mock-emoji">🎄🔔❄️</div>
+      <h2 class="mock-title">Jaren '80</h2>
+      <p class="mock-sub">Raad het nummer 1-nummer van deze periode!</p>
+      <div class="mock-icon-btn">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <button class="mock-btn ghost">Vorige</button>
+        <button class="mock-btn">Volgende</button>
+      </div>
+    </div>
+
+    <div class="mock-card" id="cardQuestion" style="width:340px;">
+      <p class="mock-label">Vraagscherm -- Ronde 2</p>
+      <p class="mock-points">1 punt</p>
+      <h2 class="mock-title" style="font-size:1.15rem; text-align:left;">In welk jaar werd de eerste iPhone gelanceerd?</h2>
+      <div class="mock-options">
+        <div class="mock-opt">2005</div>
+        <div class="mock-opt">2007</div>
+        <div class="mock-opt">2009</div>
+        <div class="mock-opt">2011</div>
+      </div>
+      <div>
+        <button class="mock-btn ghost">Vorige</button>
+        <button class="mock-btn">Volgende</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Statische vergelijking -- geen van deze thema's is al in de live quiz-app verwerkt.
+  Dit is een derde, volledig nieuwe reeks (geen overlap met de vorige 20 geopperde thema's).
+</footer>
+
+<script>
+const themes = [
+  {
+    id: "advent",
+    name: "1. Adventskalender",
+    blurb: "Speelse rij genummerde deurtjes in pastelkleuren -- telt-de-dagen-af sfeer, vrolijk en grafisch.",
+    vars: {
+      "--t-display-font": "'Trebuchet MS', sans-serif",
+      "--t-display-weight": "800",
+      "--t-body-font": "'Trebuchet MS', sans-serif",
+      "--t-accent": "#ff8fa3", "--t-accent-2": "#6fc8d8",
+      "--t-text": "#2e2a3a", "--t-text-dim": "#6a6478",
+      "--t-card-bg": "#fff7ec", "--t-card-border": "3px solid #2e2a3a",
+      "--t-shadow": "6px 6px 0 rgba(46,42,58,0.3)",
+      "--t-btn-bg": "#ff8fa3", "--t-btn-text": "#2e2a3a",
+      "--t-opt-bg": "#eef7f6", "--t-opt-border": "2px solid #6fc8d8",
+      "--t-radius": "16px", "--t-btn-radius": "10px",
+    },
+    bg: "repeating-linear-gradient(45deg, #ffd6e0 0 60px, #cdeef0 60px 120px, #fff2c9 120px 180px)",
+    fx: "none", fxColors: [],
+  },
+  {
+    id: "stainedglass",
+    name: "2. Glas-in-lood",
+    blurb: "Juweelkleurige geometrische vlakken met zwarte loodlijnen -- als kerklicht door een gebrandschilderd raam.",
+    vars: {
+      "--t-display-font": "Georgia, serif",
+      "--t-display-weight": "700",
+      "--t-body-font": "Georgia, serif",
+      "--t-accent": "#ffd23f", "--t-accent-2": "#2a7fd4",
+      "--t-text": "#f5f0e0", "--t-text-dim": "#c9c2a8",
+      "--t-card-bg": "rgba(42,127,212,0.1)", "--t-card-border": "3px solid #1a1a1a",
+      "--t-shadow": "0 0 60px rgba(255,210,63,0.2), 0 20px 50px rgba(0,0,0,0.6)",
+      "--t-btn-bg": "linear-gradient(135deg,#c2383a,#8c1d1d)", "--t-btn-text": "#f5f0e0",
+      "--t-opt-bg": "rgba(255,255,255,0.06)", "--t-opt-border": "2px solid #1a1a1a",
+      "--t-radius": "4px", "--t-btn-radius": "4px",
+    },
+    bg: "conic-gradient(from 90deg at 50% -10%, #8c1d1d, #2a7fd4, #2f6b4f, #ffd23f, #8c1d1d)",
+    fx: "sparkle", fxColors: ["#ffd23f", "#2a7fd4"],
+  },
+  {
+    id: "cracker",
+    name: "3. Kerstcracker Confetti",
+    blurb: "Felle bonbon-kleuren (goud, fuchsia, teal) met papieren cracker-twists en confetti -- feestelijk chaotisch.",
+    vars: {
+      "--t-display-font": "'Comic Sans MS', 'Trebuchet MS', sans-serif",
+      "--t-display-weight": "700",
+      "--t-body-font": "'Trebuchet MS', sans-serif",
+      "--t-accent": "#ffd23f", "--t-accent-2": "#ff3f8f",
+      "--t-text": "#fffdf7", "--t-text-dim": "#e8d9c0",
+      "--t-card-bg": "rgba(255,255,255,0.08)", "--t-card-border": "2px solid #ffd23f",
+      "--t-shadow": "0 0 50px rgba(255,63,143,0.25), 0 20px 50px rgba(0,0,0,0.5)",
+      "--t-btn-bg": "linear-gradient(135deg,#ff3f8f,#ffd23f)", "--t-btn-text": "#2a1030",
+      "--t-opt-bg": "rgba(255,255,255,0.08)", "--t-opt-border": "1px solid rgba(255,255,255,0.25)",
+      "--t-radius": "26px", "--t-btn-radius": "999px",
+    },
+    bg: "radial-gradient(circle at 30% 10%, #3f1a5c, #140830 70%)",
+    fx: "sparkle", fxColors: ["#ffd23f", "#ff3f8f", "#3fd8ff", "#7cff8f"],
+  },
+  {
+    id: "icicle",
+    name: "4. IJspegel Chroom",
+    blurb: "Ultramodern bevroren glas/chroom, koel blauw-wit metallic -- strak, futuristisch winters.",
+    vars: {
+      "--t-display-font": "'Segoe UI Light', 'Segoe UI', sans-serif",
+      "--t-display-weight": "200",
+      "--t-body-font": "'Segoe UI', sans-serif",
+      "--t-accent": "#d7ecf7", "--t-accent-2": "#5fa8c9",
+      "--t-text": "#eef8ff", "--t-text-dim": "#9fc2d6",
+      "--t-card-bg": "rgba(215,236,247,0.05)", "--t-card-border": "1px solid rgba(215,236,247,0.35)",
+      "--t-shadow": "0 0 60px rgba(150,210,240,0.2), 0 20px 50px rgba(0,0,0,0.45)",
+      "--t-btn-bg": "linear-gradient(135deg,#eef8ff,#9fc9dc)", "--t-btn-text": "#0c2230",
+      "--t-opt-bg": "rgba(215,236,247,0.05)", "--t-opt-border": "1px solid rgba(215,236,247,0.2)",
+      "--t-radius": "2px", "--t-btn-radius": "2px",
+    },
+    bg: "linear-gradient(160deg, #0a1c28, #061117 70%)",
+    fx: "snow", fxColors: ["#eef8ff", "#aee0f5"],
+  },
+  {
+    id: "felt",
+    name: "5. Vilt & Wol Knutsel",
+    blurb: "Zachte vilttinten (mosterd, roest, crème), handgenaaide steken -- knus knutseltafel-gevoel.",
+    vars: {
+      "--t-display-font": "'Trebuchet MS', sans-serif",
+      "--t-display-weight": "700",
+      "--t-body-font": "'Trebuchet MS', sans-serif",
+      "--t-accent": "#d99a3f", "--t-accent-2": "#b5452f",
+      "--t-text": "#3a2c1c", "--t-text-dim": "#6e5a3f",
+      "--t-card-bg": "#f3e4c8", "--t-card-border": "3px dashed #b5452f",
+      "--t-shadow": "0 15px 35px rgba(60,40,15,0.3)",
+      "--t-btn-bg": "#b5452f", "--t-btn-text": "#f3e4c8",
+      "--t-opt-bg": "#ead9b4", "--t-opt-border": "2px dashed #d99a3f",
+      "--t-radius": "20px", "--t-btn-radius": "999px",
+    },
+    bg: "linear-gradient(180deg, #e8cf9a, #cfae6e 70%)",
+    fx: "none", fxColors: [],
+  },
+  {
+    id: "lodge",
+    name: "6. Reindeer Lodge",
+    blurb: "Warm bruin/ruitpatroon jachthut-sfeer met gewei-motief -- stoer, landelijk, 'cabin'-gevoel.",
+    vars: {
+      "--t-display-font": "Georgia, serif",
+      "--t-display-weight": "700",
+      "--t-body-font": "Georgia, serif",
+      "--t-accent": "#c6472f", "--t-accent-2": "#6b4e2e",
+      "--t-text": "#f1e6d2", "--t-text-dim": "#c3ad8c",
+      "--t-card-bg": "rgba(198,71,47,0.1)", "--t-card-border": "1px solid rgba(198,71,47,0.35)",
+      "--t-shadow": "0 20px 50px rgba(0,0,0,0.55)",
+      "--t-btn-bg": "linear-gradient(135deg,#6b4e2e,#3e2c18)", "--t-btn-text": "#f1e6d2",
+      "--t-opt-bg": "rgba(198,71,47,0.06)", "--t-opt-border": "1px solid rgba(107,78,46,0.4)",
+      "--t-radius": "8px", "--t-btn-radius": "8px",
+    },
+    bg: "repeating-linear-gradient(135deg, #2e2014 0 40px, #241a10 40px 80px)",
+    fx: "none", fxColors: [],
+  },
+  {
+    id: "carolservice",
+    name: "7. Middernachtmis",
+    blurb: "Donker steenblauw/antraciet met warme kaarsjes-accenten -- plechtig, kerk/koorboek-gevoel.",
+    vars: {
+      "--t-display-font": "'Times New Roman', Georgia, serif",
+      "--t-display-weight": "400",
+      "--t-display-spacing": "0.03em",
+      "--t-body-font": "Georgia, serif",
+      "--t-accent": "#f0b65a", "--t-accent-2": "#5a7a9c",
+      "--t-text": "#e8e4d8", "--t-text-dim": "#9099a8",
+      "--t-card-bg": "rgba(90,122,156,0.08)", "--t-card-border": "1px solid rgba(240,182,90,0.3)",
+      "--t-shadow": "0 25px 60px rgba(0,0,0,0.65)",
+      "--t-btn-bg": "transparent", "--t-btn-border": "1px solid #f0b65a", "--t-btn-text": "#f0b65a",
+      "--t-opt-bg": "rgba(240,182,90,0.05)", "--t-opt-border": "1px solid rgba(240,182,90,0.2)",
+      "--t-radius": "2px", "--t-btn-radius": "2px",
+    },
+    bg: "radial-gradient(circle at 50% 100%, #1c2838, #0a0e16 75%)",
+    fx: "sparkle", fxColors: ["#f0b65a"],
+  },
+  {
+    id: "tropical",
+    name: "8. Tropische Kerst",
+    blurb: "Turquoise + zand + kerstrood -- zuidelijk halfrond kerst-op-het-strand, speels contrast.",
+    vars: {
+      "--t-display-font": "Verdana, sans-serif",
+      "--t-display-weight": "800",
+      "--t-body-font": "Verdana, sans-serif",
+      "--t-accent": "#ffd23f", "--t-accent-2": "#ff5c5c",
+      "--t-text": "#0c3b3e", "--t-text-dim": "#2a5c5f",
+      "--t-card-bg": "rgba(255,255,255,0.75)", "--t-card-border": "2px solid #0c3b3e",
+      "--t-shadow": "0 15px 40px rgba(0,60,60,0.25)",
+      "--t-btn-bg": "#ff5c5c", "--t-btn-text": "#fff8ec",
+      "--t-opt-bg": "rgba(12,59,62,0.06)", "--t-opt-border": "1px solid rgba(12,59,62,0.25)",
+      "--t-radius": "22px", "--t-btn-radius": "999px",
+    },
+    bg: "linear-gradient(180deg, #2ec4c0, #0c8f8a 70%)",
+    fx: "none", fxColors: [],
+  },
+  {
+    id: "nutcracker",
+    name: "9. Notenkraker Parade",
+    blurb: "Fel rood/marineblauw/goud met tinnen-soldaatjes-strepen -- parade, koper knopen, speels militair.",
+    vars: {
+      "--t-display-font": "'Arial Black', Verdana, sans-serif",
+      "--t-display-weight": "900",
+      "--t-body-font": "Verdana, sans-serif",
+      "--t-accent": "#d4af37", "--t-accent-2": "#c0262c",
+      "--t-text": "#f5f0df", "--t-text-dim": "#b9c2d4",
+      "--t-card-bg": "rgba(20,30,70,0.6)", "--t-card-border": "3px solid #d4af37",
+      "--t-shadow": "0 20px 50px rgba(0,0,0,0.6)",
+      "--t-btn-bg": "#c0262c", "--t-btn-text": "#f5f0df",
+      "--t-opt-bg": "rgba(212,175,55,0.08)", "--t-opt-border": "2px solid #d4af37",
+      "--t-radius": "4px", "--t-btn-radius": "4px",
+    },
+    bg: "repeating-linear-gradient(90deg, #0c1540 0 18px, #16214f 18px 36px)",
+    fx: "none", fxColors: [],
+  },
+  {
+    id: "tomte",
+    name: "10. Scandinavische Tomte",
+    blurb: "Zachte pastel (oudroze, salie, crème) met kabouter/tomte-folk-gevoel -- erg zacht en huiselijk.",
+    vars: {
+      "--t-display-font": "'Trebuchet MS', sans-serif",
+      "--t-display-weight": "600",
+      "--t-body-font": "'Trebuchet MS', sans-serif",
+      "--t-accent": "#d98a95", "--t-accent-2": "#8aa888",
+      "--t-text": "#4a3f3c", "--t-text-dim": "#7a6f6a",
+      "--t-card-bg": "rgba(255,255,255,0.65)", "--t-card-border": "1px solid rgba(217,138,149,0.4)",
+      "--t-shadow": "0 15px 35px rgba(100,80,80,0.2)",
+      "--t-btn-bg": "#8aa888", "--t-btn-text": "#fdf9f4",
+      "--t-opt-bg": "rgba(217,138,149,0.08)", "--t-opt-border": "1px solid rgba(138,168,136,0.3)",
+      "--t-radius": "24px", "--t-btn-radius": "999px",
+    },
+    bg: "linear-gradient(180deg, #f3e3d8, #d9c7bb 70%)",
+    fx: "none", fxColors: [],
+  },
+];
+
+const picker = document.getElementById("picker");
+const meta = document.getElementById("meta");
+const stage = document.getElementById("stage");
+const fxLayer = document.getElementById("fxLayer");
+
+function applyTheme(theme) {
+  const root = document.documentElement.style;
+  Object.entries(theme.vars).forEach(([k, v]) => root.setProperty(k, v));
+  stage.style.background = theme.bg;
+  meta.innerHTML = `<b>${theme.name}</b> -- ${theme.blurb}`;
+
+  fxLayer.innerHTML = "";
+  fxLayer.className = "fx-layer";
+  if (theme.fx === "snow") {
+    fxLayer.classList.add("fx-snow");
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement("span");
+      const left = Math.random() * 100;
+      const dur = 6 + Math.random() * 8;
+      const delay = Math.random() * 10;
+      const dx = (Math.random() * 60 - 30) + "px";
+      const color = theme.fxColors[Math.floor(Math.random() * theme.fxColors.length)];
+      s.style.left = left + "%";
+      s.style.setProperty("--dx", dx);
+      s.style.background = color;
+      s.style.width = s.style.height = (3 + Math.random() * 4) + "px";
+      s.style.animationDuration = dur + "s";
+      s.style.animationDelay = "-" + delay + "s";
+      fxLayer.appendChild(s);
+    }
+  } else if (theme.fx === "lights") {
+    const row = document.createElement("div");
+    row.className = "fx-lights";
+    row.style.position = "absolute";
+    row.style.top = "18px";
+    row.style.left = "0";
+    row.style.right = "0";
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement("span");
+      const color = theme.fxColors[i % theme.fxColors.length];
+      s.style.background = color;
+      s.style.color = color;
+      s.style.animationDelay = "-" + (Math.random() * 1.6).toFixed(2) + "s";
+      row.appendChild(s);
+    }
+    fxLayer.appendChild(row);
+  } else if (theme.fx === "sparkle") {
+    fxLayer.classList.add("fx-sparkle");
+    for (let i = 0; i < 50; i++) {
+      const s = document.createElement("span");
+      const color = theme.fxColors[Math.floor(Math.random() * theme.fxColors.length)];
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.background = color;
+      s.style.animationDelay = "-" + (Math.random() * 2.4).toFixed(2) + "s";
+      fxLayer.appendChild(s);
+    }
+  }
+}
+
+function render() {
+  picker.innerHTML = "";
+  themes.forEach((t) => {
+    const btn = document.createElement("button");
+    btn.textContent = t.name;
+    btn.dataset.id = t.id;
+    btn.addEventListener("click", () => select(t.id));
+    picker.appendChild(btn);
+  });
+  select(themes[0].id);
+}
+
+function select(id) {
+  const theme = themes.find((t) => t.id === id);
+  [...picker.children].forEach((b) => b.classList.toggle("active", b.dataset.id === id));
+  applyTheme(theme);
+}
+
+render();
+</script>
+</body>
+</html>
