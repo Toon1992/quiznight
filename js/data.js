@@ -232,7 +232,7 @@ const QUIZ = {
         },
         {
           question:
-            "Welk LLM uit China zorgde begin 2025 voor de eerste grote beurscrash in de AI-sector, goed voor zo'n 600 miljard dollar verlies aan beurswaarde bij Nvidia op één dag?",
+            "Welk LLM uit China zorgde begin 2025 voor de eerste grote beurscrash in de AI-sector, goed voor zo'n 600 miljard dollar verlies aan beurswaarde bij een grote Amerikaanse chipfabrikant op één dag?",
           options: null,
           answer: "DeepSeek R1",
           points: 1,
