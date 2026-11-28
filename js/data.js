@@ -420,10 +420,10 @@ const QUIZ = {
         {
           question: "Uit welke film komt dit geluidsfragment?",
           options: null,
-          answer: "The Wizard of Oz",
+          answer: "Good Will Hunting",
           points: 1,
           image: null,
-          audio: "audio/wizardofoz.wav",
+          audio: "audio/goodwillhunting.mp3",
         },
         {
           question: "Uit welke film komt dit geluidsfragment?",
