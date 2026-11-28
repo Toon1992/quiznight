@@ -8,7 +8,7 @@
   const layer = document.getElementById("bg-fx");
   if (!layer) return;
 
-  const fireworkColors = ["#ff6fae", "#ffd26a", "#6fd7ff", "#b06fff", "#6fffb0"];
+  const fireworkColors = ["#ffd23f", "#4fae79", "#ffffff", "#ff8f7a", "#ffb347"];
 
   function spawnStars(count) {
     for (let i = 0; i < count; i++) {
