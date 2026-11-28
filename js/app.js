@@ -190,6 +190,8 @@ function renderQuestion() {
     audioPlayer.src = question.audio;
     audioPlayer.currentTime = 0;
     audioWrap.classList.remove("hidden");
+    document.getElementById("btn-play-audio").innerHTML = "&#9658;";
+    document.getElementById("btn-play-audio").setAttribute("aria-label", "Afspelen");
     if (question.autoplay) {
       // Browsers may block autoplay-with-sound until the host has interacted
       // with the page at least once -- the manual play button is the fallback.
@@ -425,6 +427,8 @@ function renderReviewQuestion() {
     reviewAudioPlayer.src = question.audio;
     reviewAudioPlayer.currentTime = 0;
     reviewAudioWrap.classList.remove("hidden");
+    document.getElementById("btn-review-play-audio").innerHTML = "&#9658;";
+    document.getElementById("btn-review-play-audio").setAttribute("aria-label", "Afspelen");
   } else {
     reviewAudioWrap.classList.add("hidden");
     reviewAudioPlayer.removeAttribute("src");
@@ -606,12 +610,31 @@ document.getElementById("btn-review-next").addEventListener("click", reviewNext)
 document.getElementById("btn-review-back").addEventListener("click", goBack);
 document.getElementById("btn-restart").addEventListener("click", restartQuiz);
 document.getElementById("btn-end-back").addEventListener("click", goBack);
-document.getElementById("btn-play-audio").addEventListener("click", () => {
-  document.getElementById("audio-player").play();
-});
-document.getElementById("btn-review-play-audio").addEventListener("click", () => {
-  document.getElementById("review-audio-player").play();
-});
+function setupAudioToggle(toggleBtnId, audioId) {
+  const btn = document.getElementById(toggleBtnId);
+  const audio = document.getElementById(audioId);
+  if (!btn || !audio) return;
+  btn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play()?.catch(() => {});
+    } else {
+      audio.pause();
+    }
+  });
+  const setPlaying = () => {
+    btn.innerHTML = "&#10074;&#10074;";
+    btn.setAttribute("aria-label", "Stop");
+  };
+  const setStopped = () => {
+    btn.innerHTML = "&#9658;";
+    btn.setAttribute("aria-label", "Afspelen");
+  };
+  audio.addEventListener("play", setPlaying);
+  audio.addEventListener("pause", setStopped);
+  audio.addEventListener("ended", setStopped);
+}
+setupAudioToggle("btn-play-audio", "audio-player");
+setupAudioToggle("btn-review-play-audio", "review-audio-player");
 document.getElementById("btn-decade-toggle").addEventListener("click", toggleDecadeAudio);
 document.getElementById("btn-decade-back").addEventListener("click", goBack);
 document.getElementById("btn-decade-next").addEventListener("click", continueFromDecade);
