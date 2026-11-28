@@ -19,86 +19,16 @@
       </div>
     </section>
 
-    <!-- ROUND INTRO SCREEN (gift-under-the-tree reveal) -->
-    <section class="screen screen-round-intro" id="screen-round-intro" data-screen="round-intro">
-      <div class="ri-stage">
-        <div class="ri-tree-scene" aria-hidden="true">
-          <svg class="ri-tree-svg" width="260" height="364" viewBox="0 0 300 420">
-            <defs>
-              <linearGradient id="ri-needle-shade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2f7a48"/>
-                <stop offset="100%" stop-color="#0f2e1c"/>
-              </linearGradient>
-            </defs>
-            <rect x="138" y="366" width="24" height="40" rx="3" fill="#5c3b1e"/>
-            <path d="M150,30 L120,90 Q130,96 140,90 L128,120 Q150,135 172,120 L160,90 Q170,96 180,90 Z" fill="url(#ri-needle-shade)"/>
-            <path d="M150,70 L95,160 Q110,168 125,158 L108,195 Q130,210 150,198 Q170,210 192,195 L175,158 Q190,168 205,160 Z" fill="url(#ri-needle-shade)"/>
-            <path d="M150,150 L70,250 Q90,260 108,248 L88,290 Q120,308 150,292 Q180,308 212,290 L192,248 Q210,260 230,250 Z" fill="url(#ri-needle-shade)"/>
-            <path d="M150,250 L50,366 Q75,378 95,364 L72,366 L228,366 L205,364 Q225,378 250,366 Z" fill="url(#ri-needle-shade)"/>
-            <path d="M95,163 Q150,185 205,163" stroke="#e3c06a" stroke-width="3" fill="none" opacity="0.8"/>
-            <path d="M72,253 Q150,282 228,253" stroke="#e3c06a" stroke-width="3" fill="none" opacity="0.8"/>
-            <path d="M55,356 Q150,392 245,356" stroke="#e3c06a" stroke-width="3" fill="none" opacity="0.8"/>
-            <circle cx="140" cy="104" r="5" fill="#b5302f"/>
-            <circle cx="162" cy="110" r="5" fill="#e3c06a"/>
-            <circle cx="120" cy="178" r="7" fill="#e3c06a"/>
-            <circle cx="150" cy="190" r="7" fill="#6fae8a"/>
-            <circle cx="182" cy="178" r="7" fill="#b5302f"/>
-            <circle cx="100" cy="230" r="6" fill="#b5302f"/>
-            <circle cx="200" cy="230" r="6" fill="#e3c06a"/>
-            <circle cx="95"  cy="272" r="9" fill="#6fae8a"/>
-            <circle cx="130" cy="285" r="9" fill="#b5302f"/>
-            <circle cx="170" cy="285" r="9" fill="#e3c06a"/>
-            <circle cx="205" cy="272" r="9" fill="#6fae8a"/>
-            <circle cx="80"  cy="330" r="10" fill="#e3c06a"/>
-            <circle cx="120" cy="345" r="10" fill="#b5302f"/>
-            <circle cx="150" cy="352" r="10" fill="#6fae8a"/>
-            <circle cx="180" cy="345" r="10" fill="#e3c06a"/>
-            <circle cx="220" cy="330" r="10" fill="#b5302f"/>
-            <g>
-              <circle class="ri-twinkle" cx="130" cy="92"  r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="170" cy="92"  r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="108" cy="163" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="150" cy="172" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="192" cy="163" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="85"  cy="253" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="150" cy="262" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="215" cy="253" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="65"  cy="356" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="110" cy="366" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="150" cy="370" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="190" cy="366" r="4" fill="#ffe9a8"/>
-              <circle class="ri-twinkle" cx="235" cy="356" r="4" fill="#ffe9a8"/>
-            </g>
-            <polygon points="150,8 157,24 174,24 160,34 165,51 150,41 135,51 140,34 126,24 143,24" fill="#e3c06a" class="ri-star-glow"/>
-          </svg>
-          <svg class="ri-skirt" width="360" height="52" viewBox="0 0 480 70">
-            <ellipse cx="240" cy="30" rx="230" ry="38" fill="#8c1d1d"/>
-            <ellipse cx="240" cy="22" rx="230" ry="32" fill="#b5302f"/>
-            <path d="M10,22 Q240,55 470,22" stroke="#f7efdc" stroke-width="10" fill="none" opacity="0.9"/>
-          </svg>
+    <!-- ROUND INTRO SCREEN -->
+    <section class="screen" id="screen-round-intro" data-screen="round-intro">
+      <div class="card entrance">
+        <p class="round-kicker" id="round-kicker">Ronde</p>
+        <h2 class="title-round" id="round-title">—</h2>
+        <p class="subtitle" id="round-subtitle"></p>
+        <div class="question-nav">
+          <button class="btn btn-ghost" id="btn-round-intro-back">Vorige</button>
+          <button class="btn btn-primary" id="btn-round-start">Start ronde</button>
         </div>
-
-        <div class="ri-hero-wrap">
-          <div class="ri-hero-fly" id="ri-hero-fly">
-            <div class="ri-hero-tilt" id="ri-hero-tilt">
-              <div class="ri-hero-gift" id="ri-hero-gift">
-                <div class="ri-gift" id="ri-gift"></div>
-                <div class="ri-hero-interior"><div class="ri-well"></div></div>
-              </div>
-            </div>
-            <div class="ri-reveal-card" id="ri-reveal-card">
-              <p class="round-kicker" id="round-kicker">Ronde</p>
-              <h2 class="title-round" id="round-title">—</h2>
-              <p class="subtitle" id="round-subtitle"></p>
-              <button class="btn btn-primary" id="btn-round-start">Start ronde</button>
-            </div>
-          </div>
-        </div>
-
-        <p class="ri-hint" id="ri-hint">Klik op het cadeau onder de boom om de ronde te openen</p>
-      </div>
-      <div class="question-nav ri-back-nav">
-        <button class="btn btn-ghost" id="btn-round-intro-back">Vorige</button>
       </div>
     </section>
 
