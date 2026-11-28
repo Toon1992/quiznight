@@ -346,7 +346,7 @@ const QUIZ = {
         },
         {
           question:
-            "Welke Spaanse/Portugese term voor 'kust' duikt op in plaatsnamen zoals Costa del Sol en Costa Rica?",
+            "Welke Spaanse/Portugese term voor 'kust' duikt op in de naam van tal van zonnige vakantiebestemmingen aan de Spaanse en Midden-Amerikaanse kust?",
           options: null,
           answer: "Costa -- 5 letters",
           points: 1,
