@@ -453,6 +453,15 @@ function renderReviewQuestion() {
 
   document.getElementById("review-answer-text").textContent = question.answer || "";
 
+  const decadeAnswerBox = document.getElementById("review-decade-answer-box");
+  const decadeBeforeThis = decadeBefore(round, state.reviewIndex);
+  if (decadeBeforeThis && decadeBeforeThis.songAnswer) {
+    document.getElementById("review-decade-answer-text").textContent = decadeBeforeThis.songAnswer;
+    decadeAnswerBox.classList.remove("hidden");
+  } else {
+    decadeAnswerBox.classList.add("hidden");
+  }
+
   const reviewMatchImagesEl = document.getElementById("review-match-images");
   reviewMatchImagesEl.innerHTML = "";
   if (question.matchImages && question.matchImages.length) {

@@ -389,6 +389,14 @@ html, body {
   animation: reveal-in 0.4s ease both;
 }
 
+.decade-song-answer {
+  background: rgba(255, 210, 63, 0.18);
+  border: 1px solid rgba(255, 210, 63, 0.5);
+}
+.decade-song-answer .answer-text {
+  color: var(--accent);
+}
+
 @keyframes reveal-in {
   from { opacity: 0; transform: scale(0.9) translateY(8px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
