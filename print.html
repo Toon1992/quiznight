@@ -149,7 +149,7 @@ async function loadAndRender() {
     round.questions.forEach((q, qi) => {
       if (decadeByIndex[qi]) {
         const d = decadeByIndex[qi];
-        html += `<div class="decade-marker">${esc(d.emoji || "")} ${esc(d.label)} <span class="song">-- raadlied: ${esc(d.song)}</span></div>`;
+        html += `<div class="decade-marker">${esc(d.emoji || "")} ${esc(d.label)}<br><span class="song">Info over het nummer: ${esc(d.song)}</span></div>`;
       }
 
       html += `<div class="q-block">`;

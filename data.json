@@ -488,64 +488,64 @@
           "label": "Jaren '50",
           "theme": "50s",
           "emoji": "📻 🎙️ 🕰️",
-          "audio": "audio/decades/50s.m4a",
-          "song": "Rock Around the Clock -- Bill Haley & His Comets"
+          "audio": "audio/decades/50s.mp3",
+          "song": "Great Balls of Fire (1957) stond destijds vol dubbelzinnige teksten en werd in verschillende Amerikaanse radiostations geweigerd omwille van de 'te suggestieve' inhoud -- wat de plaat net extra populair maakte."
         },
         {
           "beforeIndex": 2,
           "label": "Jaren '60",
           "theme": "60s",
           "emoji": "☮️ 🌼 🎸",
-          "audio": "audio/decades/60s.m4a",
-          "song": "I Want to Hold Your Hand -- The Beatles"
+          "audio": "audio/decades/60s.mp3",
+          "song": "Dit nummer uit 1966 kostte destijds meer dan 50.000 dollar om op te nemen -- een absoluut record voor die tijd -- en er werd meer dan 90 uur studiotijd in gestoken, verspreid over verschillende studio's."
         },
         {
           "beforeIndex": 4,
           "label": "Jaren '70",
           "theme": "70s",
           "emoji": "🪩 🕺 ✨",
-          "audio": "audio/decades/70s.m4a",
-          "song": "Stayin' Alive -- Bee Gees"
+          "audio": "audio/decades/70s.mp3",
+          "song": "De titeltrack van het best verkopende album van de band uit 1976. De exacte betekenis van de tekst wordt al decennia betwist: van een kritiek op excessen in de muziekindustrie tot letterlijke spookverhalen."
         },
         {
           "beforeIndex": 6,
           "label": "Jaren '80",
           "theme": "80s",
           "emoji": "📼 🕹️ 💾",
-          "audio": "audio/decades/80s.m4a",
-          "song": "Billie Jean -- Michael Jackson"
+          "audio": "audio/decades/80s.mp3",
+          "song": "De videoclip van dit nummer uit 1984 combineerde live-action beelden met potloodtekening-animatie, werd een van de meest iconische clips van het MTV-tijdperk en won zes MTV Video Music Awards."
         },
         {
           "beforeIndex": 8,
           "label": "Jaren '90",
           "theme": "90s",
           "emoji": "📟 💿 📠",
-          "audio": "audio/decades/90s.m4a",
-          "song": "I Will Always Love You -- Whitney Houston"
+          "audio": "audio/decades/90s.mp3",
+          "song": "Dit debuutsingle uit 1998 lanceerde een wereldwijde popcarrière, en de bijhorende clip met schooluniform werd een van de meest aangehaalde popcultuurbeelden van het einde van de jaren '90."
         },
         {
           "beforeIndex": 10,
           "label": "Jaren '00",
           "theme": "00s",
           "emoji": "📱 🖥️ 💽",
-          "audio": "audio/decades/00s.m4a",
-          "song": "Crazy in Love -- Beyoncé"
+          "audio": "audio/decades/00s.mp3",
+          "song": "Dit nummer uit 2007 stond zeven weken op rij op nummer 1 in de UK-hitlijsten -- destijds een record -- en het herkenbare refrein werd een van de meest geparodieerde oorwurmen van het decennium."
         },
         {
           "beforeIndex": 12,
           "label": "Jaren '10",
           "theme": "10s",
           "emoji": "🤳 📲 ✨",
-          "audio": "audio/decades/10s.m4a",
-          "song": "Uptown Funk -- Mark Ronson ft. Bruno Mars"
+          "audio": "audio/decades/10s.mp3",
+          "song": "Dit nummer uit 2011 gaat over een dakloze vrouw met een drugsverslaving die de artiest leerde kennen tijdens vrijwilligerswerk in een opvangcentrum -- een opvallend donker onderwerp voor een rustige akoestische doorbraaksingle."
         },
         {
           "beforeIndex": 14,
           "label": "Jaren '20",
           "theme": "20s",
           "emoji": "🤖 🎧 📺",
-          "audio": "audio/decades/20s.m4a",
-          "song": "Blinding Lights -- The Weeknd"
+          "audio": "audio/decades/20s.mp3",
+          "song": "Dit nummer brak records voor het langst noteren in de Billboard Hot 100 en werd uitgeroepen tot het best presterende nummer van het volledige decennium op de Billboard-jaaroverzichten."
         }
       ],
       "questions": [
