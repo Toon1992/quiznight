@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Santa sleigh -- designopties</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at 50% 30%, #c23b32, #6e1414 85%);
+    color: #fff8ec;
+  }
+  h1 { text-align: center; padding: 24px 16px 4px; margin: 0; font-size: 1.5rem; }
+  p.sub { text-align: center; margin: 0 0 24px; color: #ffe9df; opacity: 0.85; font-size: 0.9rem; }
+  .lane {
+    position: relative;
+    width: min(900px, 94vw);
+    height: 110px;
+    margin: 0 auto 26px;
+    border: 2px dashed rgba(255,255,255,0.4);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  .lane-label {
+    position: absolute; top: 8px; left: 14px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; color: #ffd23f; z-index: 2;
+  }
+  .lane-blurb {
+    position: absolute; bottom: 8px; left: 14px; right: 14px;
+    font-size: 0.78rem; color: #ffe9df; opacity: 0.8; z-index: 2;
+  }
+  .flyer {
+    position: absolute;
+    top: 30px;
+    left: -170px;
+    animation: fly linear infinite;
+  }
+  @keyframes fly {
+    0%   { transform: translateX(0) translateY(0); }
+    50%  { transform: translateX(calc(50vw + 100px)) translateY(-14px); }
+    100% { transform: translateX(calc(100vw + 300px)) translateY(4px); }
+  }
+  footer { text-align: center; padding: 10px 16px 60px; color: #ffe9df; opacity: 0.7; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<h1>Kerstman &amp; slee -- 6 designrichtingen</h1>
+<p class="sub">Elke variant vliegt continu voor vergelijking. Zeg welk nummer je kiest (of mix elementen).</p>
+
+<div id="lanes"></div>
+
+<footer>Statische vergelijking -- nog niet in de live app verwerkt.</footer>
+
+<script>
+const variants = [
+  {
+    name: "1. Silhouet (huidig)",
+    blurb: "Solide zwart silhouet, rode accenten voor Kerstman en slee -- subtiel, leest als schaduwbeeld tegen de lucht.",
+    svg: `
+      <g fill="#140d0d">
+        <path d="M6,46 Q14,30 26,36 Q34,40 30,48 Q24,54 14,52 Q6,50 6,46 Z"/>
+        <path d="M12,36 L8,24 M12,36 L16,24" stroke="#140d0d" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="12" y1="50" x2="10" y2="62" stroke="#140d0d" stroke-width="3" stroke-linecap="round"/>
+        <line x1="24" y1="52" x2="24" y2="64" stroke="#140d0d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M34,38 Q44,22 58,28 Q66,32 62,40 Q54,46 44,44 Q34,42 34,38 Z"/>
+        <path d="M42,28 L38,16 M42,28 L46,16" stroke="#140d0d" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="42" y1="42" x2="40" y2="56" stroke="#140d0d" stroke-width="3" stroke-linecap="round"/>
+        <line x1="56" y1="44" x2="56" y2="58" stroke="#140d0d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30,46 Q50,52 70,50" stroke="#140d0d" stroke-width="1.6" fill="none"/>
+        <path d="M66,46 Q92,20 118,34 L118,58 Q96,52 76,58 Q64,60 60,52 Q60,48 66,46 Z"/>
+        <path d="M60,58 Q90,66 120,58 L120,64 Q90,72 58,64 Z"/>
+        <path d="M118,34 Q128,28 130,18 Q126,24 118,28 Z"/>
+        <circle cx="94" cy="30" r="11" fill="#c23b32"/>
+        <path d="M86,22 Q92,6 104,12 Q98,10 92,18 Z" fill="#c23b32"/>
+        <circle cx="103" cy="12" r="3" fill="#f5f5f5"/>
+        <rect x="84" y="28" width="20" height="4" fill="#f5f5f5"/>
+      </g>`,
+  },
+  {
+    name: "2. Vol-kleur flat icon",
+    blurb: "Volledig ingekleurd: bruine rendieren, rode slee met gouden rand, Kerstman in rood/wit -- speels en direct herkenbaar, ook op kleinere schermen.",
+    svg: `
+      <g>
+        <path d="M6,46 Q14,30 26,36 Q34,40 30,48 Q24,54 14,52 Q6,50 6,46 Z" fill="#8a5a2e"/>
+        <path d="M12,36 L8,24 M12,36 L16,24" stroke="#5c3a1a" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="12" y1="50" x2="10" y2="62" stroke="#5c3a1a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="24" y1="52" x2="24" y2="64" stroke="#5c3a1a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M34,38 Q44,22 58,28 Q66,32 62,40 Q54,46 44,44 Q34,42 34,38 Z" fill="#a06a36"/>
+        <path d="M42,28 L38,16 M42,28 L46,16" stroke="#5c3a1a" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="42" y1="42" x2="40" y2="56" stroke="#5c3a1a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="56" y1="44" x2="56" y2="58" stroke="#5c3a1a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30,46 Q50,52 70,50" stroke="#5c3a1a" stroke-width="1.6" fill="none"/>
+        <path d="M66,46 Q92,20 118,34 L118,58 Q96,52 76,58 Q64,60 60,52 Q60,48 66,46 Z" fill="#c23b32" stroke="#ffd23f" stroke-width="1.6"/>
+        <path d="M60,58 Q90,66 120,58 L120,64 Q90,72 58,64 Z" fill="#8c1d1d"/>
+        <path d="M118,34 Q128,28 130,18 Q126,24 118,28 Z" fill="#ffd23f"/>
+        <circle cx="94" cy="30" r="11" fill="#e8c39e"/>
+        <path d="M86,22 Q92,6 104,12 Q98,10 92,18 Z" fill="#c23b32"/>
+        <circle cx="103" cy="12" r="3" fill="#f5f5f5"/>
+        <rect x="84" y="28" width="20" height="4" fill="#f5f5f5"/>
+      </g>`,
+  },
+  {
+    name: "3. Lijntekening / outline",
+    blurb: "Enkel een dunne gouden contourlijn, geen vlakken -- elegant en subtiel, oogt als een lichtgevende lijntekening in de lucht.",
+    svg: `
+      <g fill="none" stroke="#ffd23f" stroke-width="2">
+        <path d="M6,46 Q14,30 26,36 Q34,40 30,48 Q24,54 14,52 Q6,50 6,46 Z"/>
+        <path d="M12,36 L8,24 M12,36 L16,24" stroke-linecap="round"/>
+        <line x1="12" y1="50" x2="10" y2="62" stroke-linecap="round"/>
+        <line x1="24" y1="52" x2="24" y2="64" stroke-linecap="round"/>
+        <path d="M34,38 Q44,22 58,28 Q66,32 62,40 Q54,46 44,44 Q34,42 34,38 Z"/>
+        <path d="M42,28 L38,16 M42,28 L46,16" stroke-linecap="round"/>
+        <line x1="42" y1="42" x2="40" y2="56" stroke-linecap="round"/>
+        <line x1="56" y1="44" x2="56" y2="58" stroke-linecap="round"/>
+        <path d="M30,46 Q50,52 70,50" stroke-width="1.3"/>
+        <path d="M66,46 Q92,20 118,34 L118,58 Q96,52 76,58 Q64,60 60,52 Q60,48 66,46 Z"/>
+        <path d="M60,58 Q90,66 120,58 L120,64 Q90,72 58,64 Z"/>
+        <path d="M118,34 Q128,28 130,18 Q126,24 118,28 Z"/>
+        <circle cx="94" cy="30" r="11"/>
+        <path d="M86,22 Q92,6 104,12 Q98,10 92,18 Z"/>
+        <circle cx="103" cy="12" r="3"/>
+        <rect x="84" y="28" width="20" height="4"/>
+      </g>`,
+  },
+  {
+    name: "4. Pixel-art / 8-bit",
+    blurb: "Blokkerige retro-game stijl -- speels knipoog-effect, springt er juist uit doordat het zo anders is dan de rest van de UI.",
+    svg: `
+      <g shape-rendering="crispEdges">
+        <rect x="8" y="40" width="8" height="8" fill="#8a5a2e"/>
+        <rect x="16" y="40" width="8" height="8" fill="#8a5a2e"/>
+        <rect x="24" y="48" width="8" height="8" fill="#8a5a2e"/>
+        <rect x="12" y="24" width="4" height="8" fill="#5c3a1a"/>
+        <rect x="12" y="56" width="4" height="10" fill="#5c3a1a"/>
+        <rect x="24" y="56" width="4" height="10" fill="#5c3a1a"/>
+        <rect x="40" y="32" width="8" height="8" fill="#a06a36"/>
+        <rect x="48" y="32" width="8" height="8" fill="#a06a36"/>
+        <rect x="56" y="40" width="8" height="8" fill="#a06a36"/>
+        <rect x="44" y="16" width="4" height="8" fill="#5c3a1a"/>
+        <rect x="44" y="48" width="4" height="10" fill="#5c3a1a"/>
+        <rect x="56" y="48" width="4" height="10" fill="#5c3a1a"/>
+        <rect x="68" y="32" width="48" height="24" fill="#c23b32"/>
+        <rect x="68" y="56" width="48" height="8" fill="#8c1d1d"/>
+        <rect x="80" y="20" width="24" height="16" fill="#e8c39e"/>
+        <rect x="76" y="8" width="24" height="12" fill="#c23b32"/>
+        <rect x="96" y="4" width="8" height="8" fill="#f5f5f5"/>
+        <rect x="76" y="32" width="24" height="4" fill="#f5f5f5"/>
+      </g>`,
+  },
+  {
+    name: "5. Vintage kerstkaart",
+    blurb: "Warme sepia/cr\u00e8metinten en een gravure-achtige lijnstijl, zoals op een oude Victoriaanse kerstkaart -- rijk en nostalgisch.",
+    svg: `
+      <g>
+        <path d="M6,46 Q14,30 26,36 Q34,40 30,48 Q24,54 14,52 Q6,50 6,46 Z" fill="#7a5a3a" stroke="#3a2a1a" stroke-width="1"/>
+        <path d="M12,36 L8,24 M12,36 L16,24" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="12" y1="50" x2="10" y2="62" stroke="#3a2a1a" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="24" y1="52" x2="24" y2="64" stroke="#3a2a1a" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M34,38 Q44,22 58,28 Q66,32 62,40 Q54,46 44,44 Q34,42 34,38 Z" fill="#8a6a46" stroke="#3a2a1a" stroke-width="1"/>
+        <path d="M42,28 L38,16 M42,28 L46,16" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="42" y1="42" x2="40" y2="56" stroke="#3a2a1a" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="56" y1="44" x2="56" y2="58" stroke="#3a2a1a" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M30,46 Q50,52 70,50" stroke="#3a2a1a" stroke-width="1.3" fill="none"/>
+        <path d="M66,46 Q92,20 118,34 L118,58 Q96,52 76,58 Q64,60 60,52 Q60,48 66,46 Z" fill="#9c3a2e" stroke="#3a2a1a" stroke-width="1"/>
+        <path d="M60,58 Q90,66 120,58 L120,64 Q90,72 58,64 Z" fill="#6e2a1e"/>
+        <path d="M118,34 Q128,28 130,18 Q126,24 118,28 Z" fill="#c9a24a"/>
+        <circle cx="94" cy="30" r="11" fill="#e4c9a0"/>
+        <path d="M86,22 Q92,6 104,12 Q98,10 92,18 Z" fill="#9c3a2e"/>
+        <circle cx="103" cy="12" r="3" fill="#f0e6d2"/>
+        <rect x="84" y="28" width="20" height="4" fill="#f0e6d2"/>
+      </g>`,
+  },
+  {
+    name: "6. Gloeiend / magisch",
+    blurb: "Goudgele gloeiende contour met sterrenstof-sliert erachter -- voelt als een magisch, feestelijk lichtspoor in plaats van een vlak silhouet.",
+    svg: `
+      <defs>
+        <filter id="glow6" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="2.4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g fill="none" stroke="#ffe9a0" stroke-width="2.4" filter="url(#glow6)">
+        <path d="M6,46 Q14,30 26,36 Q34,40 30,48 Q24,54 14,52 Q6,50 6,46 Z"/>
+        <path d="M12,36 L8,24 M12,36 L16,24" stroke-linecap="round"/>
+        <line x1="12" y1="50" x2="10" y2="62" stroke-linecap="round"/>
+        <line x1="24" y1="52" x2="24" y2="64" stroke-linecap="round"/>
+        <path d="M34,38 Q44,22 58,28 Q66,32 62,40 Q54,46 44,44 Q34,42 34,38 Z"/>
+        <path d="M42,28 L38,16 M42,28 L46,16" stroke-linecap="round"/>
+        <line x1="42" y1="42" x2="40" y2="56" stroke-linecap="round"/>
+        <line x1="56" y1="44" x2="56" y2="58" stroke-linecap="round"/>
+        <path d="M66,46 Q92,20 118,34 L118,58 Q96,52 76,58 Q64,60 60,52 Q60,48 66,46 Z" stroke="#ffd23f"/>
+        <path d="M60,58 Q90,66 120,58 L120,64 Q90,72 58,64 Z" stroke="#ffd23f"/>
+        <circle cx="94" cy="30" r="11" stroke="#ff8f7a"/>
+        <path d="M86,22 Q92,6 104,12 Q98,10 92,18 Z" stroke="#ff8f7a"/>
+      </g>
+      <g fill="#ffe9a0" opacity="0.8">
+        <circle cx="-10" cy="54" r="2"/>
+        <circle cx="-20" cy="48" r="1.4"/>
+        <circle cx="-28" cy="58" r="1.8"/>
+      </g>`,
+  },
+];
+
+const lanes = document.getElementById("lanes");
+variants.forEach((v, i) => {
+  const lane = document.createElement("div");
+  lane.className = "lane";
+  const label = document.createElement("div");
+  label.className = "lane-label";
+  label.textContent = v.name;
+  const blurb = document.createElement("div");
+  blurb.className = "lane-blurb";
+  blurb.textContent = v.blurb;
+  const flyer = document.createElement("div");
+  flyer.className = "flyer";
+  flyer.style.animationDuration = `${7 + i * 0.6}s`;
+  flyer.style.animationDelay = `-${i * 0.9}s`;
+  flyer.innerHTML = `<svg viewBox="0 0 220 80" width="150" height="55" xmlns="http://www.w3.org/2000/svg">${v.svg}</svg>`;
+  lane.appendChild(label);
+  lane.appendChild(flyer);
+  lane.appendChild(blurb);
+  lanes.appendChild(lane);
+});
+</script>
+</body>
+</html>
