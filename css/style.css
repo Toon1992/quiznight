@@ -240,25 +240,38 @@ html, body {
   }
 }
 
-#bg-fx .firework {
+#bg-fx .bg-garland-strand {
   position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  animation: fw-burst 1.7s ease-out infinite;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 46px;
+  display: block;
 }
 
-#bg-fx .firework-big {
-  width: 7px;
-  height: 7px;
-  box-shadow: 0 0 10px 2px currentColor;
-  animation: fw-burst 2.1s ease-out infinite;
+#bg-fx .bg-bulb {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 3px currentColor;
+  animation: twinkle-star 2.4s ease-in-out infinite;
+}
+
+#bg-fx .bg-sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 3px currentColor;
+  animation: fw-burst 1.1s ease-out forwards;
 }
 
 @keyframes fw-burst {
-  0%   { transform: scale(0) translate(0, 0); opacity: 1; }
-  65%  { opacity: 1; }
-  100% { transform: scale(1) translate(var(--dx), var(--dy)); opacity: 0; }
+  0%   { transform: scale(0); opacity: 1; }
+  60%  { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
 }
 
 #bg-fx .star {

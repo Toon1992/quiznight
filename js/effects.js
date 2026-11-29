@@ -1,14 +1,15 @@
 /**
- * Ambient background effects for the "Nieuwjaar Vuurwerk" theme:
- * periodic firework bursts + a static field of twinkling stars.
- * Purely decorative, runs once on load.
+ * Ambient background effects for the Christmas theme: a twinkling fairy-light
+ * garland swagged across the top of the page, a soft field of twinkling
+ * stars, and -- for the end screen -- a festive shower of light-sparkles
+ * (replacing the old fireworks). Purely decorative, runs once on load.
  */
 
 (function initBackgroundEffects() {
   const layer = document.getElementById("bg-fx");
   if (!layer) return;
 
-  const fireworkColors = ["#ffd23f", "#4fae79", "#ffffff", "#ff8f7a", "#ffb347"];
+  const lightColors = ["#ffd23f", "#4fae79", "#ffffff", "#ff8f7a", "#ffb347", "#6fd7ff"];
 
   function spawnStars(count) {
     for (let i = 0; i < count; i++) {
@@ -21,74 +22,87 @@
     }
   }
 
-  function spawnFirework() {
-    const burst = document.createElement("div");
-    burst.style.position = "absolute";
-    burst.style.left = `${10 + Math.random() * 80}%`;
-    burst.style.top = `${10 + Math.random() * 55}%`;
-    const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
-    const particleCount = 14;
+  /* A swagged garland strand across the top: an SVG scalloped wire with a
+     pine-green tint, and a string of twinkling bulbs hanging at each low
+     point of the swag. */
+  function buildTopGarland() {
+    const wrap = document.createElement("div");
+    wrap.className = "bg-garland-strand";
 
-    for (let j = 0; j < particleCount; j++) {
-      const dot = document.createElement("span");
-      dot.className = "firework";
-      const angle = (Math.PI * 2 * j) / particleCount;
-      const dist = 50 + Math.random() * 40;
-      dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-      dot.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
-      dot.style.background = color;
-      burst.appendChild(dot);
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 1000 46");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.style.width = "100%";
+    svg.style.height = "100%";
+
+    const scallops = 10;
+    const segment = 1000 / scallops;
+    let d = `M 0 4`;
+    for (let i = 0; i < scallops; i++) {
+      const x1 = segment * i + segment * 0.5;
+      const x2 = segment * (i + 1);
+      d += ` Q ${x1} 40, ${x2} 4`;
+    }
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", d);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#2f6b4f");
+    path.setAttribute("stroke-width", "3");
+    path.setAttribute("opacity", "0.8");
+    svg.appendChild(path);
+    wrap.appendChild(svg);
+
+    for (let i = 0; i < scallops; i++) {
+      const bulb = document.createElement("span");
+      bulb.className = "bg-bulb";
+      const color = lightColors[i % lightColors.length];
+      bulb.style.background = color;
+      bulb.style.color = color;
+      bulb.style.left = `${((segment * i + segment * 0.5) / 1000) * 100}%`;
+      bulb.style.top = "34px";
+      bulb.style.animationDelay = `-${(i % 6) * 0.4}s`;
+      wrap.appendChild(bulb);
     }
 
-    layer.appendChild(burst);
-    // bursts are a single 1.7s animation cycle (not infinite per-instance);
-    // remove the DOM node once it's done to avoid unbounded growth.
-    setTimeout(() => burst.remove(), 1800);
+    layer.appendChild(wrap);
   }
 
   spawnStars(40);
-  spawnFirework();
-  setInterval(spawnFirework, 2200);
+  buildTopGarland();
 
-  /* Bigger, denser finale burst sequence for the end screen. */
-  function spawnBigFirework() {
-    const burst = document.createElement("div");
-    burst.style.position = "absolute";
-    burst.style.left = `${10 + Math.random() * 80}%`;
-    burst.style.top = `${8 + Math.random() * 50}%`;
-    const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
-    const particleCount = 26;
-
-    for (let j = 0; j < particleCount; j++) {
+  /* Festive "lights" celebration for the end screen -- a shower of
+     twinkling sparkle-bulbs popping in across the screen, instead of the
+     old exploding firework bursts. */
+  function spawnSparkleCluster() {
+    const count = 10;
+    for (let j = 0; j < count; j++) {
       const dot = document.createElement("span");
-      dot.className = "firework firework-big";
-      const angle = (Math.PI * 2 * j) / particleCount;
-      const dist = 80 + Math.random() * 70;
-      dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-      dot.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+      dot.className = "bg-sparkle";
+      const color = lightColors[Math.floor(Math.random() * lightColors.length)];
       dot.style.background = color;
       dot.style.color = color;
-      burst.appendChild(dot);
+      dot.style.left = `${5 + Math.random() * 90}%`;
+      dot.style.top = `${5 + Math.random() * 70}%`;
+      dot.style.animationDelay = `${Math.random() * 0.4}s`;
+      layer.appendChild(dot);
+      setTimeout(() => dot.remove(), 1600);
     }
-
-    layer.appendChild(burst);
-    setTimeout(() => burst.remove(), 2200);
   }
 
   let finaleTimer = null;
   window.triggerFireworksFinale = function triggerFireworksFinale() {
     if (finaleTimer) clearInterval(finaleTimer);
     let bursts = 0;
-    spawnBigFirework();
+    spawnSparkleCluster();
     finaleTimer = setInterval(() => {
-      spawnBigFirework();
-      if (Math.random() > 0.5) spawnFirework();
+      spawnSparkleCluster();
       bursts += 1;
-      if (bursts >= 14) {
+      if (bursts >= 10) {
         clearInterval(finaleTimer);
         finaleTimer = null;
       }
-    }, 350);
+    }, 450);
   };
 })();
 
