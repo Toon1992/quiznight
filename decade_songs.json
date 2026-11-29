@@ -1,0 +1,242 @@
+[
+  {
+    "decade": "Jaren '50",
+    "songs": [
+      {
+        "song": "Rock Around the Clock",
+        "artist": "Bill Haley & His Comets",
+        "youtubeUrl": "https://www.youtube.com/watch?v=pek4i5FOgdw"
+      },
+      {
+        "song": "Heartbreak Hotel",
+        "artist": "Elvis Presley",
+        "youtubeUrl": "https://www.youtube.com/watch?v=e9BLw4W5KU8"
+      },
+      {
+        "song": "Que Sera, Sera",
+        "artist": "Doris Day",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xZbKHDPPrrc"
+      },
+      {
+        "song": "Great Balls of Fire",
+        "artist": "Jerry Lee Lewis",
+        "youtubeUrl": "https://www.youtube.com/watch?v=M4rD1AsoyO0"
+      },
+      {
+        "song": "Mack the Knife",
+        "artist": "Bobby Darin",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ygVgxGSQIsw"
+      }
+    ]
+  },
+  {
+    "decade": "Jaren '60",
+    "songs": [
+      {
+        "song": "I Want to Hold Your Hand",
+        "artist": "The Beatles",
+        "youtubeUrl": "https://www.youtube.com/watch?v=v1HDt1tknTc"
+      },
+      {
+        "song": "(I Can't Get No) Satisfaction",
+        "artist": "The Rolling Stones",
+        "youtubeUrl": "https://www.youtube.com/watch?v=nrIPxlFzDi0"
+      },
+      {
+        "song": "Respect",
+        "artist": "Aretha Franklin",
+        "youtubeUrl": "https://www.youtube.com/watch?v=U0yIf9Tkgu4"
+      },
+      {
+        "song": "Good Vibrations",
+        "artist": "The Beach Boys",
+        "youtubeUrl": "https://www.youtube.com/watch?v=apBWI6xrbLY"
+      },
+      {
+        "song": "House of the Rising Sun",
+        "artist": "The Animals",
+        "youtubeUrl": "https://www.youtube.com/watch?v=N4bFqW_eu2I"
+      }
+    ]
+  },
+  {
+    "decade": "Jaren '70",
+    "songs": [
+      {
+        "song": "Stayin' Alive",
+        "artist": "Bee Gees",
+        "youtubeUrl": "https://www.youtube.com/watch?v=I_izvAbhExY"
+      },
+      {
+        "song": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "youtubeUrl": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ"
+      },
+      {
+        "song": "Hotel California",
+        "artist": "Eagles",
+        "youtubeUrl": "https://www.youtube.com/watch?v=dLl4PZtxia8"
+      },
+      {
+        "song": "Dancing Queen",
+        "artist": "ABBA",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xFrGuyw1V8s"
+      },
+      {
+        "song": "Imagine",
+        "artist": "John Lennon",
+        "youtubeUrl": "https://www.youtube.com/watch?v=yRhq-yO1KN8"
+      }
+    ]
+  },
+  {
+    "decade": "Jaren '80",
+    "songs": [
+      {
+        "song": "Billie Jean",
+        "artist": "Michael Jackson",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y"
+      },
+      {
+        "song": "Like a Virgin",
+        "artist": "Madonna",
+        "youtubeUrl": "https://www.youtube.com/watch?v=4u6UkngBufI"
+      },
+      {
+        "song": "Every Breath You Take",
+        "artist": "The Police",
+        "youtubeUrl": "https://www.youtube.com/watch?v=OMOGaugKpzs"
+      },
+      {
+        "song": "Take On Me",
+        "artist": "a-ha",
+        "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914"
+      },
+      {
+        "song": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "youtubeUrl": "https://www.youtube.com/watch?v=1w7OgIMMRc4"
+      }
+    ]
+  },
+  {
+    "decade": "Jaren '90",
+    "songs": [
+      {
+        "song": "I Will Always Love You",
+        "artist": "Whitney Houston",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xVAoXXVijUY"
+      },
+      {
+        "song": "Smells Like Teen Spirit",
+        "artist": "Nirvana",
+        "youtubeUrl": "https://www.youtube.com/watch?v=hTWKbfoikeg"
+      },
+      {
+        "song": "Wannabe",
+        "artist": "Spice Girls",
+        "youtubeUrl": "https://www.youtube.com/watch?v=gJLIiF15wjQ"
+      },
+      {
+        "song": "...Baby One More Time",
+        "artist": "Britney Spears",
+        "youtubeUrl": "https://www.youtube.com/watch?v=C-u5WLJ9Yk4"
+      },
+      {
+        "song": "My Heart Will Go On",
+        "artist": "Celine Dion",
+        "youtubeUrl": "https://www.youtube.com/watch?v=CUmOFqQRkco"
+      }
+    ]
+  },
+  {
+    "decade": "Jaren '00",
+    "songs": [
+      {
+        "song": "Crazy in Love",
+        "artist": "Beyonce ft. JAY-Z",
+        "youtubeUrl": "https://www.youtube.com/watch?v=clctiRyeXrI"
+      },
+      {
+        "song": "Hey Ya!",
+        "artist": "OutKast",
+        "youtubeUrl": "https://www.youtube.com/watch?v=PWgvGjAhvIw"
+      },
+      {
+        "song": "Hips Don't Lie",
+        "artist": "Shakira ft. Wyclef Jean",
+        "youtubeUrl": "https://www.youtube.com/watch?v=DUT5rEU6pqM"
+      },
+      {
+        "song": "Umbrella",
+        "artist": "Rihanna ft. JAY-Z",
+        "youtubeUrl": "https://www.youtube.com/watch?v=CvBfHwUxHIk"
+      },
+      {
+        "song": "Boulevard of Broken Dreams",
+        "artist": "Green Day",
+        "youtubeUrl": "https://www.youtube.com/watch?v=QW8bWHtnOOg"
+      }
+    ]
+  },
+  {
+    "decade": "Jaren '10",
+    "songs": [
+      {
+        "song": "Uptown Funk",
+        "artist": "Mark Ronson ft. Bruno Mars",
+        "youtubeUrl": "https://www.youtube.com/watch?v=OPf0YbXqDm0"
+      },
+      {
+        "song": "Rolling in the Deep",
+        "artist": "Adele",
+        "youtubeUrl": "https://www.youtube.com/watch?v=rYEDA3JcQqw"
+      },
+      {
+        "song": "Despacito",
+        "artist": "Luis Fonsi ft. Daddy Yankee",
+        "youtubeUrl": "https://www.youtube.com/watch?v=kJQP7kiw5Fk"
+      },
+      {
+        "song": "Shape of You",
+        "artist": "Ed Sheeran",
+        "youtubeUrl": "https://www.youtube.com/watch?v=JGwWNGJdvx8"
+      },
+      {
+        "song": "Gangnam Style",
+        "artist": "PSY",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9bZkp7q19f0"
+      }
+    ]
+  },
+  {
+    "decade": "Jaren '20",
+    "songs": [
+      {
+        "song": "Blinding Lights",
+        "artist": "The Weeknd",
+        "youtubeUrl": "https://www.youtube.com/watch?v=4NRXx6U8ABQ"
+      },
+      {
+        "song": "Levitating",
+        "artist": "Dua Lipa",
+        "youtubeUrl": "https://www.youtube.com/watch?v=TUVcZfQe-Kw"
+      },
+      {
+        "song": "As It Was",
+        "artist": "Harry Styles",
+        "youtubeUrl": "https://www.youtube.com/watch?v=H5v3kku4y6Q"
+      },
+      {
+        "song": "drivers license",
+        "artist": "Olivia Rodrigo",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ZmDBbnmKpqQ"
+      },
+      {
+        "song": "Flowers",
+        "artist": "Miley Cyrus",
+        "youtubeUrl": "https://www.youtube.com/watch?v=G7KNmW9a75Y"
+      }
+    ]
+  }
+]
