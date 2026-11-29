@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Santa sleigh -- echte afbeeldingen vergelijken</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at 50% 30%, #c23b32, #6e1414 85%);
+    color: #fff8ec;
+  }
+  h1 { text-align: center; padding: 24px 16px 4px; margin: 0; font-size: 1.4rem; }
+  p.sub { text-align: center; margin: 0 0 24px; color: #ffe9df; opacity: 0.85; font-size: 0.9rem; }
+  .lane {
+    position: relative;
+    width: min(900px, 94vw);
+    height: 140px;
+    margin: 0 auto 26px;
+    border: 2px dashed rgba(255,255,255,0.4);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  .lane-label {
+    position: absolute; top: 8px; left: 14px;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.03em;
+    color: #ffd23f; z-index: 2;
+  }
+  .lane-blurb {
+    position: absolute; bottom: 8px; left: 14px; right: 14px;
+    font-size: 0.78rem; color: #ffe9df; opacity: 0.8; z-index: 2;
+  }
+  .flyer {
+    position: absolute;
+    top: 46px;
+    left: -220px;
+    animation: fly linear infinite;
+  }
+  .flyer img { display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+  @keyframes fly {
+    0%   { transform: translateX(0) translateY(0); }
+    50%  { transform: translateX(calc(50vw + 140px)) translateY(-12px); }
+    100% { transform: translateX(calc(100vw + 400px)) translateY(4px); }
+  }
+  footer { text-align: center; padding: 10px 16px 60px; color: #ffe9df; opacity: 0.7; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<h1>Echte gedownloade Santa-slee afbeeldingen (CC0, openclipart.org)</h1>
+<p class="sub">Dit zijn echte illustraties van kunstenaars, geen zelfgetekende CSS/SVG-vormen. Zeg welke je wil, of ik zoek nog meer.</p>
+
+<div id="lanes"></div>
+
+<footer>Statische vergelijking -- nog niet in de live app verwerkt. Bron: openclipart.org (CC0, publiek domein).</footer>
+
+<script>
+const variants = [
+  {
+    name: "A. Klassieke graveer-stijl (volledig team + maan)",
+    blurb: "Gedetailleerde hand-getekende gravure/ets-stijl: Kerstman, slee en 6 rendieren die door een maansikkel springen. Heel herkenbaar, wat drukker in detail.",
+    src: "img/santa-candidates/classic-team.svg",
+    height: 70,
+  },
+  {
+    name: "B. Strak modern silhouet",
+    blurb: "Vlak zwart silhouet, 4 springende rendieren -- blijft haarscherp en rustig leesbaar ook heel klein, past bij de andere silhouet-decoraties.",
+    src: "img/santa-candidates/clean-silhouette.svg",
+    height: 60,
+  },
+];
+
+const lanes = document.getElementById("lanes");
+variants.forEach((v, i) => {
+  const lane = document.createElement("div");
+  lane.className = "lane";
+  const label = document.createElement("div");
+  label.className = "lane-label";
+  label.textContent = v.name;
+  const blurb = document.createElement("div");
+  blurb.className = "lane-blurb";
+  blurb.textContent = v.blurb;
+  const flyer = document.createElement("div");
+  flyer.className = "flyer";
+  flyer.style.animationDuration = `${9 + i * 1.4}s`;
+  flyer.style.animationDelay = `-${i * 2}s`;
+  const img = document.createElement("img");
+  img.src = v.src;
+  img.style.height = v.height + "px";
+  img.style.width = "auto";
+  flyer.appendChild(img);
+  lane.appendChild(label);
+  lane.appendChild(flyer);
+  lane.appendChild(blurb);
+  lanes.appendChild(lane);
+});
+</script>
+</body>
+</html>
