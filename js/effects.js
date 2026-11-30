@@ -107,7 +107,7 @@
 
   /* A little Santa sleigh that occasionally flies across the background,
      purely for fun. Random direction, random height, random interval. */
-  const SANTA_IMG_HTML = `<img src="img/santa-sleigh.png" alt="" width="150" height="82" draggable="false" />`;
+  const SANTA_IMG_HTML = `<span class="bg-santa-inner"><img src="img/santa-sleigh.png" alt="" width="150" height="82" draggable="false" /></span>`;
 
   function spawnSanta() {
     const wrap = document.createElement("div");

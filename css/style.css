@@ -137,22 +137,27 @@ html, body {
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
   will-change: transform;
 }
+#bg-fx .bg-santa-inner {
+  display: block;
+}
+/* the path (travel direction) and the mirror (visual orientation) are kept
+   on two separate elements so they don't compose into one matrix -- mixing
+   scaleX(-1) into the same transform as the translateX keyframes silently
+   flips the sign of the translation too, which made the "right-to-left"
+   flight secretly travel left-to-right as well (just mirrored-looking). */
 #bg-fx .bg-santa.fly-ltr {
-  animation: santa-fly-ltr linear forwards;
+  animation: santa-fly-path linear forwards;
 }
 #bg-fx .bg-santa.fly-rtl {
-  animation: santa-fly-rtl linear forwards;
+  animation: santa-fly-path linear forwards reverse;
+}
+#bg-fx .bg-santa.fly-rtl .bg-santa-inner {
   transform: scaleX(-1);
 }
-@keyframes santa-fly-ltr {
+@keyframes santa-fly-path {
   0%   { transform: translateX(-180px) translateY(-50px) rotate(-10deg); }
   50%  { transform: translateX(50vw) translateY(70px) rotate(6deg); }
   100% { transform: translateX(calc(100vw + 180px)) translateY(190px) rotate(14deg); }
-}
-@keyframes santa-fly-rtl {
-  0%   { transform: scaleX(-1) translateX(180px) translateY(-50px) rotate(-10deg); }
-  50%  { transform: scaleX(-1) translateX(-50vw) translateY(70px) rotate(6deg); }
-  100% { transform: scaleX(-1) translateX(calc(-100vw - 180px)) translateY(190px) rotate(14deg); }
 }
 
 #app {
