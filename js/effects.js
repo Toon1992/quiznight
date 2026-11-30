@@ -107,39 +107,12 @@
 
   /* A little Santa sleigh that occasionally flies across the background,
      purely for fun. Random direction, random height, random interval. */
-  const SANTA_SVG = `
-    <svg viewBox="0 0 220 80" width="150" height="55" xmlns="http://www.w3.org/2000/svg">
-      <!-- the artwork is drawn with the sleigh on the local-right and the
-           reindeer on the local-left; this outer flip puts the reindeer on
-           local-right instead, so they lead (pull) rather than trail behind
-           the sleigh once the fly-ltr/fly-rtl CSS animations move/mirror it. -->
-      <g transform="translate(220,0) scale(-1,1)">
-        <g fill="#140d0d">
-          <path d="M6,46 Q14,30 26,36 Q34,40 30,48 Q24,54 14,52 Q6,50 6,46 Z"/>
-          <path d="M12,36 L8,24 M12,36 L16,24" stroke="#140d0d" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="12" y1="50" x2="10" y2="62" stroke="#140d0d" stroke-width="3" stroke-linecap="round"/>
-          <line x1="24" y1="52" x2="24" y2="64" stroke="#140d0d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M34,38 Q44,22 58,28 Q66,32 62,40 Q54,46 44,44 Q34,42 34,38 Z"/>
-          <path d="M42,28 L38,16 M42,28 L46,16" stroke="#140d0d" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="42" y1="42" x2="40" y2="56" stroke="#140d0d" stroke-width="3" stroke-linecap="round"/>
-          <line x1="56" y1="44" x2="56" y2="58" stroke="#140d0d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M30,46 Q50,52 70,50" stroke="#140d0d" stroke-width="1.6" fill="none"/>
-          <path d="M66,46 Q92,20 118,34 L118,58 Q96,52 76,58 Q64,60 60,52 Q60,48 66,46 Z"/>
-          <path d="M60,58 Q90,66 120,58 L120,64 Q90,72 58,64 Z"/>
-          <path d="M118,34 Q128,28 130,18 Q126,24 118,28 Z"/>
-          <circle cx="94" cy="30" r="11" fill="#c23b32"/>
-          <path d="M86,22 Q92,6 104,12 Q98,10 92,18 Z" fill="#c23b32"/>
-          <circle cx="103" cy="12" r="3" fill="#f5f5f5"/>
-          <rect x="84" y="28" width="20" height="4" fill="#f5f5f5"/>
-        </g>
-      </g>
-    </svg>
-  `;
+  const SANTA_IMG_HTML = `<img src="img/santa-sleigh.png" alt="" width="150" height="82" draggable="false" />`;
 
   function spawnSanta() {
     const wrap = document.createElement("div");
     wrap.className = "bg-santa";
-    wrap.innerHTML = SANTA_SVG;
+    wrap.innerHTML = SANTA_IMG_HTML;
 
     const topPct = 2 + Math.random() * 14;
     wrap.style.top = `${topPct}%`;
