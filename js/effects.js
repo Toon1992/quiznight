@@ -114,7 +114,7 @@
     wrap.className = "bg-santa";
     wrap.innerHTML = SANTA_IMG_HTML;
 
-    const topPct = 2 + Math.random() * 14;
+    const topPct = 4 + Math.random() * 68;
     wrap.style.top = `${topPct}%`;
 
     const rightToLeft = Math.random() > 0.5;
