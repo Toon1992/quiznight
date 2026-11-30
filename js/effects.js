@@ -135,10 +135,10 @@
   }
   scheduleSanta();
 
-  /* Testing shortcut: press Space to trigger a Santa flyby on demand,
+  /* Testing shortcut: press K to trigger a Santa flyby on demand,
      without disturbing the random ~25-60s schedule above. */
   document.addEventListener("keydown", (event) => {
-    if (event.key !== " " && event.code !== "Space") return;
+    if (event.key !== "k" && event.key !== "K" && event.code !== "KeyK") return;
     const tag = document.activeElement && document.activeElement.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
     spawnSanta();
