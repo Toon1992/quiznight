@@ -51,9 +51,9 @@
         {
           "question": "Welke vogel is dit?",
           "options": null,
-          "answer": "Fitis",
+          "answer": "Tjiftjaf",
           "points": 1,
-          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Willow_warbler_UK09.JPG/960px-Willow_warbler_UK09.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Chiffchaff_(Phylloscopus_collybita).jpg/960px-Chiffchaff_(Phylloscopus_collybita).jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "hostNote": ""
         },
         {
@@ -77,7 +77,7 @@
           "options": null,
           "answer": "Korhoen",
           "points": 1,
-          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/016_Wild_Black_Grouse_Riederalp_Switzerland_Photo_by_Giles_Laurent.jpg/960px-016_Wild_Black_Grouse_Riederalp_Switzerland_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Flickr_-_Rainbirder_-_Black_Grouse_(Tetrao_tetrix)_Male_(cropped).jpg",
           "hostNote": ""
         }
       ]
