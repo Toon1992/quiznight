@@ -432,10 +432,10 @@
         {
           "question": "Uit welke film komt dit geluidsfragment?",
           "options": null,
-          "answer": "Dead Poets Society",
+          "answer": "Home Alone 2: Lost in New York",
           "points": 1,
           "image": null,
-          "audio": "audio/deadpoets_v2.mp3",
+          "audio": "audio/homealone2.mp3",
           "hostNote": ""
         },
         {
