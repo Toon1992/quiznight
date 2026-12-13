@@ -162,12 +162,12 @@
           "hostNote": ""
         },
         {
-          "question": "Welke Britse komiek werd deze maand veroordeeld voor verkrachting en aanranding, en kreeg daarvoor 10 jaar en 6 maanden cel?",
+          "question": "Deze maand bewees een onderzoeker, met hulp van een AI-model, een eeuwenoude wiskundige stelling die al 167 jaar onopgelost stond. Welke wiskundige hypothese ging het om?",
           "options": null,
-          "answer": "Russell Brand",
+          "answer": "De Riemann-hypothese",
           "points": 1,
           "image": null,
-          "hostNote": ""
+          "hostNote": "Bewezen door Levent Alpöge, werkzaam bij Anthropic, met behulp van Claude. Aangekondigd op 20 november 2026, geformaliseerd in Lean en daarna geverifieerd door de Lean- en Mathlib-gemeenschap."
         }
       ]
     },
