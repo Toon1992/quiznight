@@ -255,14 +255,6 @@
           "hostNote": ""
         },
         {
-          "question": "Welke chatbot bereikte in 2022 als eerste 1 miljoen gebruikers in slechts 5 dagen tijd?",
-          "options": null,
-          "answer": "ChatGPT",
-          "points": 1,
-          "image": null,
-          "hostNote": ""
-        },
-        {
           "question": "Wat was de AI-blunder van Google die wereldwijd voor controverse zorgde en waardoor de beeldgenerator van Gemini tijdelijk offline werd gehaald?",
           "options": null,
           "answer": "De beeldgenerator toonde zwarte en Aziatische mensen in nazi-uniformen bij historische prompts",
@@ -285,6 +277,14 @@
           "points": 1,
           "image": null,
           "hostNote": ""
+        },
+        {
+          "question": "Begin december 2026 riep de Amerikaanse NSA bedrijven en overheidsinstanties dringend op om zo snel mogelijk over te schakelen op post-quantum encryptie. Wat was de directe aanleiding voor deze oproep?",
+          "options": ["Een AI-model vond een theoretische wiskundige zwakte in de huidige post-quantum encryptiestandaarden", "Wetenschappers bouwden de eerste werkende kwantumcomputer die RSA-2048 binnen enkele seconden kraakte", "Een groep hackers haalde via een achterpoortje in post-quantum encryptie miljoenen bankrekeningen leeg", "Een rivaliserend land kondigde aan alle westerse encryptiestandaarden al jaren te kunnen kraken"],
+          "answer": "Een AI-model vond een theoretische wiskundige zwakte in de huidige post-quantum encryptiestandaarden",
+          "points": 1,
+          "image": null,
+          "hostNote": "Anthropic publiceerde op 30 november 2026 vier papers over lattice-cryptografie, ontdekt met behulp van nog ongepubliceerde Claude-modellen: een quasi-polynomiaal kwantumalgoritme tegen gestructureerde lattices, dat de huidige ML-KEM/ML-DSA-standaarden theoretisch verzwakt maar nog lang niet praktisch breekt. Dit zette NSA, CISA en NIST ertoe aan om op 1-2 december 2026 een versnelde overstap naar post-quantum cryptografie te adviseren."
         }
       ]
     },
