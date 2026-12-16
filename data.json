@@ -280,7 +280,12 @@
         },
         {
           "question": "Begin december 2026 riep de Amerikaanse NSA bedrijven en overheidsinstanties dringend op om zo snel mogelijk over te schakelen op post-quantum encryptie. Wat was de directe aanleiding voor deze oproep?",
-          "options": ["Een AI-model vond een theoretische wiskundige zwakte in de huidige encryptiestandaarden", "Wetenschappers bouwden de eerste werkende kwantumcomputer die RSA-2048 binnen enkele seconden kraakte", "Een groep hackers haalde via een achterpoortje in post-quantum encryptie miljoenen bankrekeningen leeg", "Een rivaliserend land kondigde aan alle westerse encryptiestandaarden al jaren te kunnen kraken"],
+          "options": [
+            "Een AI-model vond een theoretische wiskundige zwakte in de huidige encryptiestandaarden",
+            "Wetenschappers bouwden de eerste werkende kwantumcomputer die RSA-2048 binnen enkele seconden kraakte",
+            "Een groep hackers haalde via een achterpoortje in post-quantum encryptie miljoenen bankrekeningen leeg",
+            "Een rivaliserend land kondigde aan alle westerse encryptiestandaarden al jaren te kunnen kraken"
+          ],
           "answer": "Een AI-model vond een theoretische wiskundige zwakte in de huidige encryptiestandaarden",
           "points": 1,
           "image": null,
@@ -558,40 +563,40 @@
       ],
       "questions": [
         {
-          "question": "In 1953 overleed de Sovjetleider die de Sovjet-Unie decennialang met harde hand had geregeerd. Wie was dit?",
+          "question": "In 1957 lanceerde de Sovjet-Unie 's werelds eerste kunstmaan en luidde daarmee de ruimtewedloop in. Hoe heette deze satelliet?",
           "options": [
-            "Jozef Stalin",
-            "Vladimir Lenin",
-            "Nikita Chroesjtsjov",
-            "Leonid Brezjnev"
+            "Spoetnik 1",
+            "Explorer 1",
+            "Vostok 1",
+            "Loena 1"
           ],
-          "answer": "Jozef Stalin",
+          "answer": "Spoetnik 1",
           "points": 1,
           "image": null,
           "hostNote": ""
         },
         {
-          "question": "Welk Europees voetbalelftal verraste in 1954 de wereld door tegen alle verwachtingen in wereldkampioen te worden, een moment dat bekend staat als 'Das Wunder von Bern'?",
+          "question": "Welke Britse vorstin besteeg in 1952 de troon na de dood van haar vader George VI?",
           "options": [
-            "West-Duitsland",
-            "Hongarije",
-            "Brazilië",
-            "Uruguay"
+            "Elizabeth II",
+            "Margaret",
+            "Mary",
+            "Victoria"
           ],
-          "answer": "West-Duitsland",
+          "answer": "Elizabeth II",
           "points": 1,
           "image": null,
           "hostNote": ""
         },
         {
-          "question": "In oktober 1962 stonden de VS en de Sovjet-Unie op de rand van een kernoorlog door de plaatsing van Sovjetraketten op een Caribisch eiland. Welk eiland?",
+          "question": "Tijdens de Apollo 11-missie in juli 1969 zette een Amerikaanse astronaut als tweede mens ooit voet op de maan, enkele minuten na zijn collega. Wie was deze astronaut?",
           "options": [
-            "Cuba",
-            "Jamaica",
-            "Puerto Rico",
-            "Haïti"
+            "Buzz Aldrin",
+            "Neil Armstrong",
+            "Michael Collins",
+            "John Glenn"
           ],
-          "answer": "Cuba",
+          "answer": "Buzz Aldrin",
           "points": 1,
           "image": null,
           "hostNote": ""
@@ -610,53 +615,53 @@
           "hostNote": ""
         },
         {
-          "question": "Welke film van Steven Spielberg uit 1975 wordt vaak gezien als de eerste echte Hollywood-blockbuster?",
+          "question": "Welke Amerikaanse president trad in 1974 af na het Watergate-schandaal?",
           "options": [
-            "Jaws",
-            "Close Encounters of the Third Kind",
-            "E.T.",
-            "Duel"
+            "Richard Nixon",
+            "Gerald Ford",
+            "Lyndon B. Johnson",
+            "Jimmy Carter"
           ],
-          "answer": "Jaws",
+          "answer": "Richard Nixon",
           "points": 1,
           "image": null,
           "hostNote": ""
         },
         {
-          "question": "Wie werd in 1979 de eerste vrouwelijke premier van het Verenigd Koninkrijk?",
+          "question": "In 1978 werd in Engeland het eerste mensenkind geboren via een medische techniek buiten het lichaam. Hoe noemen we zo'n baby in de volksmond?",
           "options": [
-            "Margaret Thatcher",
-            "Golda Meir",
-            "Indira Gandhi",
-            "Angela Merkel"
+            "Reageerbuisbaby",
+            "Couveusebaby",
+            "Proefbuiskind",
+            "Donorbaby"
           ],
-          "answer": "Margaret Thatcher",
+          "answer": "Reageerbuisbaby",
           "points": 1,
           "image": null,
           "hostNote": ""
         },
         {
-          "question": "Tijdens het WK voetbal van 1986 in Mexico scoorde Diego Maradona een van de beroemdste doelpunten ooit, na zowat het hele veld afgelegd te hebben. Tegen welk land was dat?",
+          "question": "Welke twee landen voerden in 1982 oorlog om een eilandengroep in de Zuid-Atlantische Oceaan?",
           "options": [
-            "Engeland",
-            "Duitsland",
-            "Brazilië",
-            "Italië"
+            "Verenigd Koninkrijk en Argentinië",
+            "Verenigd Koninkrijk en Chili",
+            "Spanje en Argentinië",
+            "Frankrijk en Argentinië"
           ],
-          "answer": "Engeland",
+          "answer": "Verenigd Koninkrijk en Argentinië",
           "points": 1,
           "image": null,
           "hostNote": ""
         },
         {
-          "question": "In 1986 explodeerde kort na de lancering een Amerikaanse spaceshuttle, met het verlies van alle zeven bemanningsleden. Hoe heette deze shuttle?",
+          "question": "Welk liefdadigheidsconcert vond in 1985 gelijktijdig plaats in Londen en Philadelphia voor de hongersnood in Ethiopië?",
           "options": [
-            "Challenger",
-            "Columbia",
-            "Discovery",
-            "Atlantis"
+            "Live Aid",
+            "Band Aid",
+            "Farm Aid",
+            "Live 8"
           ],
-          "answer": "Challenger",
+          "answer": "Live Aid",
           "points": 1,
           "image": null,
           "hostNote": ""
@@ -675,27 +680,27 @@
           "hostNote": ""
         },
         {
-          "question": "Welke Amerikaanse grunge-zanger van Nirvana overleed in 1994?",
+          "question": "In 1998 werd een akkoord gesloten dat decennia van geweld in Noord-Ierland moest beëindigen. Hoe heet dit akkoord?",
           "options": [
-            "Kurt Cobain",
-            "Chris Cornell",
-            "Scott Weiland",
-            "Layne Staley"
+            "Goedevrijdagakkoord",
+            "Verdrag van Belfast",
+            "Akkoord van Dublin",
+            "Vrede van Ulster"
           ],
-          "answer": "Kurt Cobain",
+          "answer": "Goedevrijdagakkoord",
           "points": 1,
           "image": null,
           "hostNote": ""
         },
         {
-          "question": "Op 26 december 2004 trof een verwoestende vloedgolf de kusten van onder meer Indonesië, Thailand en Sri Lanka, met meer dan 200.000 slachtoffers. Hoe wordt deze natuurramp genoemd?",
+          "question": "Welke Amerikaanse stad werd in 2005 zwaar getroffen door orkaan Katrina?",
           "options": [
-            "De Tsunami in de Indische Oceaan",
-            "Orkaan Katrina",
-            "De aardbeving van Haïti",
-            "Orkaan Sandy"
+            "New Orleans",
+            "Miami",
+            "Houston",
+            "Atlanta"
           ],
-          "answer": "De Tsunami in de Indische Oceaan",
+          "answer": "New Orleans",
           "points": 1,
           "image": null,
           "hostNote": ""
@@ -727,27 +732,27 @@
           "hostNote": ""
         },
         {
-          "question": "Welke Zuid-Koreaanse film won in 2020 als eerste niet-Engelstalige film de Oscar voor Beste Film?",
+          "question": "In april 2019 stond een iconische middeleeuwse kathedraal in Parijs in brand, waarbij de torenspits instortte. Welke kathedraal?",
           "options": [
-            "Parasite",
-            "Oldboy",
-            "Train to Busan",
-            "The Handmaiden"
+            "Notre-Dame",
+            "Sacré-Cœur",
+            "Chartres",
+            "Reims"
           ],
-          "answer": "Parasite",
+          "answer": "Notre-Dame",
           "points": 1,
           "image": null,
           "hostNote": ""
         },
         {
-          "question": "Welk land viel in februari 2022 Ukraine binnen, wat leidde tot de grootste oorlog in Europa sinds de Tweede Wereldoorlog?",
+          "question": "Op 6 januari 2021 bestormden aanhangers van de verkiezingsverliezer een belangrijk overheidsgebouw in Washington. Welk gebouw?",
           "options": [
-            "Rusland",
-            "Wit-Rusland",
-            "Polen",
-            "Hongarije"
+            "Het Capitool",
+            "Het Witte Huis",
+            "Het Pentagon",
+            "Het Lincoln Memorial"
           ],
-          "answer": "Rusland",
+          "answer": "Het Capitool",
           "points": 1,
           "image": null,
           "hostNote": ""
