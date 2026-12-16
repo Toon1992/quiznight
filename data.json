@@ -98,15 +98,15 @@
           "hostNote": ""
         },
         {
-          "question": "Dit jaar, 2026, ging het WK voetbal naar Canada, Mexico en de Verenigde Staten. Welke drie landen organiseren samen het WK voetbal van 2030?",
+          "question": "Eind oktober 2026 overleed op 86-jarige leeftijd een Britse acteur die begon bij de Royal Shakespeare Company. Hij werd wereldberoemd als kapitein Jean-Luc Picard in Star Trek: The Next Generation en als professor Charles Xavier in de X-Men-films. Wie was hij?",
           "options": null,
-          "answer": "Spanje, Portugal en Marokko",
+          "answer": "Patrick stewart",
           "points": 1,
           "image": null,
           "hostNote": ""
         },
         {
-          "question": "Welke acteur werd deze maand aangekondigd als de nieuwe James Bond?",
+          "question": "Welke Britse acteur werd op 16 november 2026 bekendgemaakt als de nieuwe James Bond, de zevende 007 in de officiële filmreeks?",
           "options": null,
           "answer": "Robert Pattinson",
           "points": 1,
@@ -130,9 +130,9 @@
           "hostNote": ""
         },
         {
-          "question": "Welke Britse royal werd in 2025 gestript van al zijn titels, waaronder prins en Hertog van York, na duidelijke connecties met Jeffrey Epstein?",
+          "question": "Op 28 febrauri verklaard VS de oorlog met Iran. Hoe heette de hoogste leider die op de eerste dag werd gedood?",
           "options": null,
-          "answer": "Andrew Mountbatten-Windsor",
+          "answer": "Ali Khamenei",
           "points": 1,
           "image": null,
           "hostNote": ""
@@ -233,7 +233,7 @@
         {
           "question": "Welk LLM uit China zorgde begin 2025 voor de eerste grote beurscrash in de AI-sector, goed voor zo'n 600 miljard dollar verlies aan beurswaarde op één dag?",
           "options": null,
-          "answer": "DeepSeek R1",
+          "answer": "DeepSeek",
           "points": 1,
           "image": null,
           "hostNote": ""
@@ -241,7 +241,7 @@
         {
           "question": "Welke CEO moest in november 2026 aftreden nadat bleek dat hij een relatie had met een vermoedelijke Chinese spion?",
           "options": null,
-          "answer": "Jensen Huang, CEO van Nvidia",
+          "answer": "Jensen Huang",
           "points": 1,
           "image": null,
           "hostNote": ""
@@ -280,8 +280,8 @@
         },
         {
           "question": "Begin december 2026 riep de Amerikaanse NSA bedrijven en overheidsinstanties dringend op om zo snel mogelijk over te schakelen op post-quantum encryptie. Wat was de directe aanleiding voor deze oproep?",
-          "options": ["Een AI-model vond een theoretische wiskundige zwakte in de huidige post-quantum encryptiestandaarden", "Wetenschappers bouwden de eerste werkende kwantumcomputer die RSA-2048 binnen enkele seconden kraakte", "Een groep hackers haalde via een achterpoortje in post-quantum encryptie miljoenen bankrekeningen leeg", "Een rivaliserend land kondigde aan alle westerse encryptiestandaarden al jaren te kunnen kraken"],
-          "answer": "Een AI-model vond een theoretische wiskundige zwakte in de huidige post-quantum encryptiestandaarden",
+          "options": ["Een AI-model vond een theoretische wiskundige zwakte in de huidige encryptiestandaarden", "Wetenschappers bouwden de eerste werkende kwantumcomputer die RSA-2048 binnen enkele seconden kraakte", "Een groep hackers haalde via een achterpoortje in post-quantum encryptie miljoenen bankrekeningen leeg", "Een rivaliserend land kondigde aan alle westerse encryptiestandaarden al jaren te kunnen kraken"],
+          "answer": "Een AI-model vond een theoretische wiskundige zwakte in de huidige encryptiestandaarden",
           "points": 1,
           "image": null,
           "hostNote": "Anthropic publiceerde op 30 november 2026 vier papers over lattice-cryptografie, ontdekt met behulp van nog ongepubliceerde Claude-modellen: een quasi-polynomiaal kwantumalgoritme tegen gestructureerde lattices, dat de huidige ML-KEM/ML-DSA-standaarden theoretisch verzwakt maar nog lang niet praktisch breekt. Dit zette NSA, CISA en NIST ertoe aan om op 1-2 december 2026 een versnelde overstap naar post-quantum cryptografie te adviseren."
